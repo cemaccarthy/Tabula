@@ -1,5 +1,12 @@
 # Tabula
 
+**New in v3.0:** **Spreadsheet and dashboard on one page, dashboard styles, and far more settings for every chart.**
+- **Read** and the **PDF** can show the dashboard and the table together: above, below or side by side.
+- **Style…** in Dashboard changes the look of all cards at once, with 9 styles and 9 colour sets.
+- **Timelines start where you want**: set the start, end and step, or use **your own labels**. Enter how many you want and the first one, and the rest carry on.
+- **Every kind of chart has more settings**, and there are six new kinds: Points, Radar, Heatmap, Funnel, Table and Text. See [Charts](#charts).
+- Update Tabula on every device before you use these. An older version can remove them when it saves.
+
 **New in v2.2:** **Whole rows and columns are coloured all the way.**
 - Colours and other formatting on a whole row, or on the whole sheet, now reach every cell, including empty ones and any you fill in later. Before, they stopped at the last column with something in it.
 - Selecting a whole row or column highlights all of it, including the first cell.
@@ -62,7 +69,7 @@ As in mdnotes, up to **three** repositories can be linked, and you switch betwee
 | Resize a column | Drag its edge. Double-click the edge to fit the contents. |
 | Keep rows at the top in view | The **Headers & footers** button (a table with a filled top), then set **Header rows** |
 | Keep columns on the left in view | The same button, then set **Footer columns** |
-| See a clean table | **Read** |
+| See a clean table, with its dashboard | **Read**. The small buttons at the top choose where each goes |
 | Merge cells | Select them, then **Merge** (next to Chart). Press it again to split them. Only the first value is kept. |
 | Make a chart | Select a table, or any cell in it, then **Chart** |
 | Export a PDF | The PDF button or `⌘⇧P` |
@@ -74,24 +81,41 @@ A chart gets its numbers in one of two ways:
 - **Typed here** (the default for **Add chart**): type or paste a small table in the chart's settings. `$1,200`, `58%` and `2026-12-31` work as in cells.
 - **Spreadsheet**: the chart follows cells you choose. With several header rows or footer columns, their names are joined, for example "2028 Q1".
 
-| Kind | Cells it needs |
-|---|---|
-| Columns (grouped, stacked, or against a target) | names, then a column of numbers for each series |
-| Line (straight or smooth, shaded, with numbers in bubbles) | names or dates, then a column of numbers for each series |
-| Bars, Donut, People | names, then numbers |
-| Number (with a small chart behind it and the latest change) | one number, or a column |
-| Progress, Ring, Gauge | one number, and optionally a goal |
-| Timeline | names, starts, ends (numbers or dates) |
-| Compare | names, then two columns |
-| Buttons | the values to filter by. Typed ones work on rows or series with the same names; ones from a column work on charts made from the same table |
+| Kind | Cells it needs | Some of its settings |
+|---|---|---|
+| Columns | names, then a column of numbers for each series | stacked, adding up to 100%, last series as a target or a line |
+| Line | names or dates, then a column of numbers for each series | smooth, steps, stacked, forecast (dashed) |
+| Bars | the same as Columns | stacked, adding up to 100% |
+| Donut | names, then numbers | pie, thin ring, half circle, your own text in the middle |
+| Number | one number, or a column | change since the previous one, the first one or the goal |
+| Progress, Ring, Gauge | one number, and optionally a goal | one for each row, red/yellow/green, where counting starts |
+| Timeline | names, starts and ends, and optionally how much is done | see below |
+| People | names, then numbers | people, circles, squares or stars; how many each one stands for |
+| Compare | names, then two columns | the change in % |
+| Points | names, then two columns: across and up. A third sets the size | names beside the points, trend line |
+| Radar | at least three names, then a column of numbers for each series | numbers on the rings |
+| Heatmap | names, then a column of numbers for each series | where the lightest and darkest colours are |
+| Funnel | the steps' names, then a count for each | a colour for each step |
+| Table | the cells to show | text size, shaded rows |
+| Text | nothing; you write it in the settings | `#` makes a heading, `-` a bullet |
+| Buttons | the values to filter by. Typed ones work on rows or series with the same names; ones from a column work on charts made from the same table | one at a time |
+
+**The x axis.** In a timeline's settings, **X axis** offers:
+- **What fits the bars**: chosen for you.
+- **A start and an end**: numbers or dates, and the step between the marks. Dates can count in days, weeks, months, quarters or years.
+- **My own labels**: enter how many and the first one. `January`, `Mon`, `Q3 2026`, `Week 1`, `2027` and `10` all carry on by themselves, and **Count by** changes the step. You can then rewrite any label. A bar's start and end can be a label, or its number in the list. Up to 100 labels.
+
+Other charts with named rows can have their own labels too. A row goes to the label with the same name; if none match, the rows are used in order.
+
+**The numbers' axis** can also have its own start, end and step, a name, and a line across at a value or at the average. Numbers can have text before and after them, such as `$` or ` kg`, and a set number of decimals.
 
 - Charts from the spreadsheet follow their cells, and keep pointing at them when you insert or delete rows and columns.
 - On a card, the **pencil** opens its settings, the **grip** moves it and the **bottom right corner** resizes it. Point at or tap a mark to see its numbers.
-- Colours come from the app theme. Each card can **glow**, be **filled** or be **plain**.
+- **Style…** sets the look, colours and page layout of the whole dashboard. Each card can still be **filled** or **plain**, and have its own colours.
 - Filter buttons last until you close the app. They change which rows the charts use, not the results of formulas.
 
 ### PDF
-Choose the paper, direction, colours (for paper, or the app theme), typeface and text size, and whether to include the dashboard, the table or both. Wide tables shrink to fit or continue on more pages, and header rows and footer columns repeat on every page. The file is made on your device and works offline. Text can be selected and searched, except in alphabets such as Greek, Cyrillic or Japanese, which are drawn as pictures.
+Choose the paper, direction, colours (for paper, or the app theme), typeface and text size, and how the dashboard and the table share the page. **As in Read** uses the layout chosen in Read; you can also pick another, or put them on separate pages. If a table is too wide to be read beside the dashboard, it goes below it. Wide tables shrink to fit or continue on more pages, and header rows and footer columns repeat on every page. The file is made on your device and works offline. Text can be selected and searched, except in alphabets such as Greek, Cyrillic or Japanese, which are drawn as pictures.
 
 ### Functions
 There are 95, listed with examples in the **Functions** tab:
@@ -117,7 +141,7 @@ There are 95, listed with examples in the **Functions** tab:
 |---|---|
 | A folder | A folder. An empty one gets a hidden `.gitkeep` file. |
 | A sheet | A `.csv` file. Formulas are kept as you typed them (`=SUM(A1:A9)`). |
-| Colours, number formats, column widths, header rows, footer columns, merged cells, charts and the numbers typed into them | `.tabula.json` at the top of the master folder |
+| Colours, number formats, column widths, header rows, footer columns, merged cells, charts, the numbers typed into them and the dashboard style | `.tabula.json` at the top of the master folder |
 | Pins, manual order, dates | `.tabula.json` too |
 | Deleting a sheet | The file is removed. It can still be recovered from the repository's history. |
 
