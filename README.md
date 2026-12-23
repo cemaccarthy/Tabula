@@ -1,5 +1,8 @@
 # Tabula
 
+**New in v3.5:**
+- Fixed: a line beside or below merged cells could be twice as thick along part of its length.
+
 **New in v3.4:** **Choose which empty cells to hide.**
 - Pick the first column to hide, the first row to hide, or both. Everything after it is hidden in Edit.
 - Update Tabula on every device before you use this. An older version can remove the choice when it saves.

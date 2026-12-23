@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Tabula — a spreadsheet console for iPad  ·  v3.4
+  Tabula — a spreadsheet console for iPad  ·  v3.5
   ─────────────────────────────────────────────────────────────
   INSTALL (GitHub Pages + iPad Home Screen):
   1. Repo → Settings → Pages → Deploy from branch → / root.
@@ -1107,6 +1107,8 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
 #popTrim{width:290px;}.tr-in{width:64px;text-align:center;font-family:var(--mono);font-size:16px;color:var(--text);background:var(--raised);border:1px solid var(--border);border-radius:8px;padding:4px;text-transform:uppercase;}.tr-in:focus{border-color:var(--accent);outline:none;}
 @media (hover:hover){.tr-in{font-size:12px;}}.tr-hint{padding:4px 10px 8px;font-size:11px;line-height:1.5;color:var(--muted);}
 
+.mg-ln{position:absolute;pointer-events:none;}
+
 /* ---------- responsive ---------- */
 @media (max-width:899.98px){
   #sidebar{position:fixed;left:0;top:0;bottom:0;z-index:60;width:min(320px,86vw);margin-left:0 !important;transform:translateX(0);transition:transform .24s ease;padding-top:env(safe-area-inset-top);box-shadow:14px 0 44px rgba(0,0,0,.4);}
@@ -1141,7 +1143,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
 <div id="app" data-mode="write" class="sb-closed">
   <aside id="sidebar" aria-label="Sheets and folders">
     <div class="sb-top">
-      <div class="brand"><span class="pr">❯</span>Tabula<span class="cursor">▍</span><span class="ver">v3.4</span></div>
+      <div class="brand"><span class="pr">❯</span>Tabula<span class="cursor">▍</span><span class="ver">v3.5</span></div>
       <button id="sbClose" class="ib" aria-label="Close sidebar"></button>
     </div>
     <div class="sb-tools">
@@ -1422,7 +1424,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
     <button class="menu-row" id="setExportPDF" type="button"><span id="setPdfIco"></span><span class="mlab">Export all sheets as PDF</span></button>
     <div class="pop-div"></div>
     <button class="menu-row" id="setReset" type="button"><span id="setResetIco"></span><span class="mlab">Reset preferences</span></button>
-    <div class="pop-foot" id="setStats">Tabula v3.4 · sheets stored in GitHub</div>
+    <div class="pop-foot" id="setStats">Tabula v3.5 · sheets stored in GitHub</div>
   </div>
 </div>
 <div id="popSheet" class="pop" hidden></div>
@@ -1639,7 +1641,7 @@ function ensureWebFonts(){
 }
 
 /* ============================== STATE ============================== */
-const KEY="tabula.v1",VERSION="v3.4";
+const KEY="tabula.v1",VERSION="v3.5";
 const DEF_PREFS={theme:"midnight",mode:"write",fontSize:15,lineNumbers:true,gridLines:true,crt:true,sound:true,type:false,mixAudio:true,sort:"edited",filter:"folder",font:"sf",lastFolder:null,readMargin:3,pdf:{},myCols:[],edW:0};
 let sheets=[],folders=[],activeId=null,prefs={...DEF_PREFS},storageOK=true;
 const ui={query:"",folderId:null,selectMode:false,selection:new Set(),sbOpen:window.innerWidth>=900,mode:"write",slices:{},fns:false,fnGroup:"Sums & statistics",focus:false,setTab:"appearance"};
@@ -3375,14 +3377,21 @@ function edgesOf(F,mg,r1,c1,r2,c2){
   const at=(r,c,s)=>{if(r<0||c<0)return null;const m=mg.length&&mg.find(m=>r>=m.r1&&r<=m.r2&&c>=m.c1&&c<=m.c2);return m?lineOf(F,m.r1,m.c1,s):lineOf(F,r,c,s);};
   return{t:edgeOf(at(r1-1,c1,"b"),at(r1,c1,"t")),l:edgeOf(at(r1,c1-1,"r"),at(r1,c1,"l")),r:edgeOf(at(r1,c1,"r"),at(r1,c2+1,"l")),b:edgeOf(at(r1,c1,"b"),at(r2+1,c1,"t"))};
 }
-/* beside a merged block, a cell draws the line between them itself */
-const byMerge=(mg,r,c)=>{if(!mg.length)return{};const L=mg.find(m=>m.c2===c-1&&r>m.r1&&r<=m.r2),T=mg.find(m=>m.r2===r-1&&c>m.c1&&c<=m.c2);return{l:!!L,t:!!T};};
+/* one side of a merged block can lie beside several cells, each with a line of its own: its stretches, from a to b */
+function mergeSegs(F,mg,m,s){
+  const o=[],H=s==="t"||s==="b",before=s==="t"||s==="l",mine=lineOf(F,m.r1,m.c1,s);
+  for(let i=H?m.c1:m.r1;i<=(H?m.c2:m.r2);i++){
+    const r=s==="t"?m.r1-1:s==="b"?m.r2+1:i,c=s==="l"?m.c1-1:s==="r"?m.c2+1:i,q=r<0||c<0?null:mg.find(q=>r>=q.r1&&r<=q.r2&&c>=q.c1&&c<=q.c2)||{r1:r,c1:c},n=q&&lineOf(F,q.r1,q.c1,ACROSS[s]);
+    const e=before?edgeOf(n,mine):edgeOf(mine,n),k=edgeCss(e,"hidden"),l=o[o.length-1];if(l&&l.k===k)l.b=i;else o.push({a:i,b:i,e,k});
+  }
+  return o;
+}
 const plainEdge=e=>!e||!e.lc&&!e.lw;
 const edgeCss=(e,none)=>plainEdge(e)?"":e.lw===-1?none:`${e.lw||1}px solid ${e.lc?inkCss(e.lc):"var(--border)"}`;
 /* in the grid each cell draws the line on its right and below it; the first ones also at the top and left */
 function gridEdges(r1,c1,r2,c2,sp){
-  if(!G.lines)return"";const by=byMerge(S.mg,r1,c1),e=edgesOf(S.look.cells,S.mg,r1,c1,r2,c2),q=(side,x)=>{const v=edgeCss(x,"1px solid transparent");return v?`border-${side}:${v};`:"";};
-  return(sp?"":q("right",e.r))+q("bottom",e.b)+(c1===0||by.l?q("left",e.l):"")+(r1===0||by.t?q("top",e.t):"");
+  if(!G.lines)return"";const e=edgesOf(S.look.cells,S.mg,r1,c1,r2,c2),q=(side,x)=>{const v=edgeCss(x,"1px solid transparent");return v?`border-${side}:${v};`:"";};
+  return(sp?"":q("right",e.r))+q("bottom",e.b)+(c1===0?q("left",e.l):"")+(r1===0?q("top",e.t):"");
 }
 const cellCls=f=>f?(f.b?" b":"")+(f.i?" i":"")+(f.u&&f.s?" us":f.u?" u":f.s?" s":""):"";
 const oneLine=t=>t.replace(/\r?\n/g," ↵ ");
@@ -3411,6 +3420,16 @@ function rowHTML(r,top,R,a=G.c1,z=G.c2){
   }
   return h;
 }
+/* the lines right of and below a merged block: borders where they are the same all along, else a strip for each stretch */
+function mergedEdges(m,c2){
+  let css=gridEdges(m.r1,m.c1,m.r2,m.c2),strips="";if(!G.lines)return{css,strips};
+  for(const s of["r","b"]){const L=mergeSegs(S.look.cells,S.mg,{...m,c2},s);if(L.length<2)continue;
+    css+=`border-${s==="r"?"right":"bottom"}:0;`;
+    for(const g of L){const e=g.e,plain=plainEdge(e),w=plain?1:e.lw===-1?0:e.lw||1;if(!w)continue;const col=plain?"var(--line)":e.lc?inkCss(e.lc):"var(--border)";
+      strips+=`<i class="mg-ln" style="background:${col};${s==="r"?`right:0;width:${w}px;top:${(g.a-m.r1)*G.rh}px;height:${(g.b-g.a+1)*G.rh}px`:`bottom:0;height:${w}px;left:${G.x[g.a]-G.x[m.c1]}px;width:${G.x[g.b+1]-G.x[g.a]}px`}"></i>`;}
+  }
+  return{css,strips};
+}
 /* merged cells that touch the drawn part, each as one big cell */
 function mergedHTML(R,q,top){
   let h="";const s=S.sel;
@@ -3419,8 +3438,8 @@ function mergedHTML(R,q,top){
     const c2=Math.min(m.c2,S.nC-1),x=cellView(m.r1,m.c1),w=G.x[c2+1]-G.x[m.c1],H=(m.r2-m.r1+1)*G.rh;let t=x?x.t:"",cls="c mg"+(m.r1<S.look.head?" hd":"")+(m.c1<S.look.side?" sd":"");
     if(x&&x.num&&t.length*G.ch>w-13)t="#".repeat(Math.max(1,Math.floor((w-13)/G.ch)));
     if(x)cls+=" a"+x.al+(x.err?" e":typeof x.v==="boolean"?" bo":"")+cellCls(x.f);
-    if(meets(m,R))cls+=" sel";if(!s.full&&mergeAt(s.ar,s.ac)===m)cls+=" cur";
-    h+=`<div class="${cls}" style="left:${G.x[m.c1]}px;top:${top(m.r1)}px;width:${w}px;height:${H}px;${cellStyle(x&&x.f)}${gridEdges(m.r1,m.c1,m.r2,m.c2)}">${t?`<span>${esc(t)}</span>`:""}</div>`;
+    const ln=mergedEdges(m,c2);if(meets(m,R))cls+=" sel";if(!s.full&&mergeAt(s.ar,s.ac)===m)cls+=" cur";
+    h+=`<div class="${cls}" style="left:${G.x[m.c1]}px;top:${top(m.r1)}px;width:${w}px;height:${H}px;${cellStyle(x&&x.f)}${ln.css}">${t?`<span>${esc(t)}</span>`:""}${ln.strips}</div>`;
   }
   return h;
 }
@@ -4226,7 +4245,8 @@ function sheetHTML(n,title=true){
   let o=title?`<h1>${esc(titleOf(n))}</h1>`:"";
   if(!h)return o+`<p class="pv-empty">Nothing here yet — switch to Edit.</p>`;
   o+=`<table>`;
-  const mg=mergeList(look),ln=hasLines(F),sides=(r1,c1,r2,c2)=>{const e=edgesOf(F,mg,r1,c1,r2,c2);return[["top",e.t],["left",e.l],["right",e.r],["bottom",e.b]].map(([k,x])=>{const v=edgeCss(x,"hidden");return v?`border-${k}:${v};`:"";}).join("");};
+  const mg=mergeList(look),ln=hasLines(F),sides=(r1,c1,r2,c2)=>{const e=edgesOf(F,mg,r1,c1,r2,c2);if(r2>r1||c2>c1)for(const s of"tlrb")if(mergeSegs(F,mg,{r1,c1,r2,c2},s).length>1)e[s]=null;   /* lines that differ along a merged block are drawn by the cells beside it */
+    return[["top",e.t],["left",e.l],["right",e.r],["bottom",e.b]].map(([k,x])=>{const v=edgeCss(x,"hidden");return v?`border-${k}:${v};`:"";}).join("");};
   for(let r=0;r<Math.min(h,READ_MAX);r++){
     const th=r<hN;let q="";
     for(let c=0;c<w;c++){
@@ -5441,7 +5461,7 @@ function pdfTable(n,X,o,P,tw,F,x0,room,at0,ask,fix){
     const row=(r,y)=>{let x=x0;for(const c of cols){const m=byRow.size&&at(r,c);let cwid=W[c],hh=H[r];
         if(m){if(m.r1!==r||m.c1!==c){x+=W[c];continue;}cwid=wOf(c,Math.min(m.c2,c<c1?sd-1:c2));hh=0;for(let i=m.r1;i<=m.r2;i++)hh+=H[i];}
         const v=V[r][c],f=v&&v.f,bg=f&&f.bg?hlOf(P.hl,f.bg).bg:r<hd||c<sd?P.raised:fix?P.bg:null,ln=L[r][c];
-        if(!LN){if(bg||o.lines)D.rect(x,y,cwid,hh,{fill:bg,stroke:o.lines?P.border:null,sw:.6});}else{if(bg)D.rect(x,y,cwid,hh,{fill:bg});const z=m||{r2:r,c2:c},e=edgesOf(X.look.cells,mg,r,c,z.r2,z.c2),X2=x+cwid,Y2=y+hh;EQ.push([X2,y,X2,Y2,e.r],[x,Y2,X2,Y2,e.b]);const by=byMerge(mg,r,c);if(c===cols[0]||by.l)EQ.push([x,y,x,Y2,e.l]);if(r===0||y<=M+.1||y===top||by.t)EQ.push([x,y,X2,y,e.t]);}
+        if(!LN){if(bg||o.lines)D.rect(x,y,cwid,hh,{fill:bg,stroke:o.lines?P.border:null,sw:.6});}else{if(bg)D.rect(x,y,cwid,hh,{fill:bg});const z=m||{r2:r,c2:c},e=edgesOf(X.look.cells,mg,r,c,z.r2,z.c2),X2=x+cwid,Y2=y+hh;if(m){let yy=y;for(const g of mergeSegs(X.look.cells,mg,m,"r")){let q=yy;for(let i=g.a;i<=g.b;i++)q+=H[i];EQ.push([X2,yy,X2,q,g.e]);yy=q;}for(const g of mergeSegs(X.look.cells,mg,m,"b")){const a=x+(g.a>c?wOf(c,g.a-1):0),b=Math.min(X2,x+wOf(c,g.b));if(a<X2)EQ.push([a,Y2,b,Y2,g.e]);}}else EQ.push([X2,y,X2,Y2,e.r],[x,Y2,X2,Y2,e.b]);if(c===cols[0])EQ.push([x,y,x,Y2,e.l]);if(r===0||y<=M+.1||y===top)EQ.push([x,y,X2,y,e.t]);}
         if(ln){const at=bg||P.bg,cc=v.err?P.c.red:f&&f.fg?hlOf(P.hl,f.fg).ink:f&&f.bg?hlOf(P.hl,f.bg).fg:P.text,col=f&&own(f.fg)&&contrast(hx(cc),hx(at))<1.35?inkOn(at):cc,bd=bold(r,v,c),it=!!(f&&f.i);let yy=y+(hh-ln.length*lh)/2+fs*.98;const url=/^https?:\/\/\S+$/i.test(v.t)?v.t:null;if(url)D.links.push([x,y,cwid,hh,url]);
           for(const s of ln){const wd=tw(s,fs,bd,it),tx=v.al==="r"?x+cwid-px-wd:v.al==="c"?x+(cwid-wd)/2:x+px;D.text(s,tx,yy,{size:fs,b:bd,i:it,col});
             if(f&&f.u||url)D.line(tx,yy+fs*.14,tx+wd,yy+fs*.14,{stroke:col,sw:fs*.06});if(f&&f.s)D.line(tx,yy-fs*.28,tx+wd,yy-fs*.28,{stroke:col,sw:fs*.06});yy+=lh;}}
