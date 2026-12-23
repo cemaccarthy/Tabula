@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Tabula — a spreadsheet console for iPad  ·  v3.6
+  Tabula — a spreadsheet console for iPad  ·  v3.7
   ─────────────────────────────────────────────────────────────
   INSTALL (GitHub Pages + iPad Home Screen):
   1. Repo → Settings → Pages → Deploy from branch → / root.
@@ -874,7 +874,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
 #editorPane.editing .fx-btns{display:flex;}
 #fxOk{color:var(--green);}#fxNo{color:var(--red);}
 .tk-op{color:var(--syn-punc);}.tk-str{color:var(--syn-str);}.tk-num{color:var(--syn-num);}.tk-fn{color:var(--syn-fn);}.tk-kw{color:var(--syn-kw);}.tk-err{color:var(--red);}
-#grid{flex:1;min-height:0;overflow:auto;position:relative;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;cursor:cell;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-size:calc(var(--fs) - 2px);
+#grid{flex:1;min-height:0;overflow:auto;position:relative;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;cursor:cell;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-size:calc((var(--fs) - 2px)*var(--z,1));
   --line:var(--border);font-kerning:none;}
 @supports (color:color-mix(in srgb,red 50%,blue)){#grid{--line:color-mix(in srgb,var(--border) 62%,transparent);}}
 #grid.no-lines{--line:transparent;}
@@ -882,7 +882,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
 #gHead{position:sticky;top:0;z-index:4;height:var(--hh);width:100%;background:var(--panel);border-bottom:1px solid var(--border);}
 .g-corner{position:sticky;left:0;z-index:2;width:var(--gw);height:100%;background:var(--panel);border-right:1px solid var(--border);}
 .g-corner.on{background:var(--sel);}
-.g-col{position:absolute;top:0;height:100%;display:flex;align-items:center;justify-content:center;font-size:10.5px;color:var(--gutter-fg);border-right:1px solid var(--line);cursor:default;}
+.g-col{position:absolute;top:0;height:100%;display:flex;align-items:center;justify-content:center;font-size:calc(10.5px*var(--z,1));color:var(--gutter-fg);border-right:1px solid var(--line);cursor:default;}
 .g-col.on,.g-num.on{color:var(--accent);font-weight:700;background:var(--curline);}
 .g-col.full,.g-num.full{background:var(--sel);}
 .g-col i{position:absolute;right:-5px;top:0;bottom:0;width:10px;z-index:1;cursor:col-resize;touch-action:none;}
@@ -899,11 +899,11 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
 .stepper button{width:32px;height:29px;font-size:15px;color:var(--text);}.stepper button:hover{color:var(--accent);background:var(--sel);}.stepper button:disabled{opacity:.3;pointer-events:none;}
 .stepper output{min-width:24px;text-align:center;font-size:12.5px;font-weight:700;color:var(--accent);}
 #gLeft{position:sticky;left:0;z-index:2;width:var(--gw);height:0;}
-.g-num{position:absolute;left:0;width:var(--gw);height:var(--rh);display:flex;align-items:center;justify-content:center;font-size:10.5px;color:var(--gutter-fg);background:var(--panel);border-right:1px solid var(--border);cursor:default;overflow:hidden;}
+.g-num{position:absolute;left:0;width:var(--gw);height:var(--rh);display:flex;align-items:center;justify-content:center;font-size:calc(10.5px*var(--z,1));color:var(--gutter-fg);background:var(--panel);border-right:1px solid var(--border);cursor:default;overflow:hidden;}
 .g-num.on{background:linear-gradient(var(--curline),var(--curline)),var(--panel);}
 .g-num.full{background:linear-gradient(var(--sel),var(--sel)),var(--panel);}
 #gCells{position:absolute;left:var(--gw);top:0;}
-.c{position:absolute;height:var(--rh);line-height:calc(var(--rh) - 1px);padding:0 6px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);white-space:pre;overflow:hidden;}
+.c{position:absolute;height:var(--rh);line-height:calc(var(--rh) - 1px);padding:0 calc(6px*var(--z,1));border-right:1px solid var(--line);border-bottom:1px solid var(--line);white-space:pre;overflow:hidden;}
 .c.sp{border-right-color:transparent;}
 .c>span{display:block;overflow:hidden;text-overflow:ellipsis;}
 .c>span[style]{position:relative;z-index:1;}
@@ -922,7 +922,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
 #selBox.nofill #fillDot{display:none;}
 .refbox{position:absolute;z-index:1;pointer-events:none;border:1.5px dashed var(--rc);border-radius:2px;}
 .refbox::after{content:"";position:absolute;inset:0;background:var(--rc);opacity:.1;}
-#cellEd{position:absolute;margin:0;padding:4px 6px;font-family:var(--mono);font-size:calc(var(--fs) - 2px);line-height:calc(var(--rh) - 10px);letter-spacing:0;color:var(--text);background:var(--raised);border:2px solid var(--accent);border-radius:3px;box-shadow:0 6px 22px rgba(0,0,0,.35);resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;caret-color:var(--accent);appearance:none;-webkit-appearance:none;user-select:text;-webkit-user-select:text;cursor:text;}
+#cellEd{position:absolute;margin:0;padding:calc(4px*var(--z,1)) calc(6px*var(--z,1));font-family:var(--mono);font-size:calc((var(--fs) - 2px)*var(--z,1));line-height:calc(var(--rh) - 10px*var(--z,1));letter-spacing:0;color:var(--text);background:var(--raised);border:2px solid var(--accent);border-radius:3px;box-shadow:0 6px 22px rgba(0,0,0,.35);resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;caret-color:var(--accent);appearance:none;-webkit-appearance:none;user-select:text;-webkit-user-select:text;cursor:text;}
 #fxSug{width:330px;padding:4px;z-index:150;}
 #fxSug .menu-row{padding:5px 9px;font-size:11.5px;}
 #fxSug .menu-row b{color:var(--syn-fn);flex:none;min-width:84px;}
@@ -1102,7 +1102,9 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
 /* an outline in pieces, where it crosses from headers or footers into the other cells */
 #selBox.split,.selpart{border-radius:0;box-shadow:none;}
 .no-t{border-top:0 !important;}.no-b{border-bottom:0 !important;}.no-l{border-left:0 !important;}.no-r{border-right:0 !important;}
-#gMore{position:absolute;z-index:1;white-space:nowrap;}
+#zoomTip{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:140;padding:7px 14px;border-radius:10px;border:1px solid var(--border);background:var(--raised);color:var(--accent);font-size:13px;font-weight:700;pointer-events:none;opacity:0;transition:opacity .2s;}#zoomTip.on{opacity:1;}
+#stZoom{font-size:inherit;color:inherit;padding:4px 5px;margin:-4px -3px;border-radius:5px;}#stZoom:hover,#stZoom.on{color:var(--accent);}#stZoom[hidden],#stZoomSep[hidden]{display:none;}
+#grid,#previewPane{touch-action:pan-x pan-y;}#rd{transform-origin:0 0;}
 
 #popTrim{width:290px;}.tr-in{width:64px;text-align:center;font-family:var(--mono);font-size:16px;color:var(--text);background:var(--raised);border:1px solid var(--border);border-radius:8px;padding:4px;text-transform:uppercase;}.tr-in:focus{border-color:var(--accent);outline:none;}
 @media (hover:hover){.tr-in{font-size:12px;}}.tr-hint{padding:4px 10px 8px;font-size:11px;line-height:1.5;color:var(--muted);}
@@ -1143,7 +1145,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
 <div id="app" data-mode="write" class="sb-closed">
   <aside id="sidebar" aria-label="Sheets and folders">
     <div class="sb-top">
-      <div class="brand"><span class="pr">❯</span>Tabula<span class="cursor">▍</span><span class="ver">v3.6</span></div>
+      <div class="brand"><span class="pr">❯</span>Tabula<span class="cursor">▍</span><span class="ver">v3.7</span></div>
       <button id="sbClose" class="ib" aria-label="Close sidebar"></button>
     </div>
     <div class="sb-tools">
@@ -1260,7 +1262,6 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
             <div id="gTop" hidden></div>
             <div id="gLeft"></div>
             <div id="gCells"></div>
-            <button id="gMore" class="mini" type="button" hidden>Show hidden cells</button>
             <div id="selBox"><i id="fillDot"></i></div>
             <textarea id="cellEd" hidden rows="1" aria-label="Edit cell" autocorrect="off" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
           </div>
@@ -1308,6 +1309,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
       <span class="st-right">
         <span id="stPos">—</span><span class="st-sep">·</span>
         <span id="stSum"></span><span class="st-sep">·</span>
+        <button id="stZoom" type="button" title="Zoom. Tap for 100%" aria-label="Zoom, back to 100%">100%</button><span id="stZoomSep" class="st-sep">·</span>
         <span id="stClock">00:00</span>
       </span>
     </footer>
@@ -1334,7 +1336,9 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
     <dd><code>$A$1</code> stays put when the formula is copied; <b>F4</b> switches the dollars.</dd>
     <dd>Every function is in the <b>Functions</b> tab at the top.</dd>
     <dt>Empty cells</dt>
-    <dd>The crop button, next to Headers &amp; footers, hides empty cells. Choose the first <b>column</b> to hide, the first <b>row</b> to hide, or both. <b>Show hidden cells</b> brings them all back.</dd>
+    <dd>The crop button, next to Headers &amp; footers, hides empty cells. Choose the first <b>column</b> to hide, the first <b>row</b> to hide, or both. <b>Show hidden cells</b>, in the same menu, brings them all back.</dd>
+    <dt>Zoom</dt>
+    <dd>In Edit and Read: pinch with two fingers, or hold <b>Shift</b> and scroll. Tap the percentage at the bottom to go back to 100%.</dd>
     <dt>Colours &amp; lines</dt>
     <dd>The fill and text colour buttons offer the theme’s colours, and below them <b>your colours</b>: tap + for any colour, or write its code. They are kept on this device, and in the sheets that use them.</dd>
     <dd>The button with three lines changes the lines between cells, for the selected cells or the whole sheet. Pick the <b>sides</b> first: all, the outline, the inside, or single sides. Then pick a <b>number</b> for the thickness, from 0 (hidden) and 1 (usual) to 10, and a colour.</dd>
@@ -1425,7 +1429,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
     <button class="menu-row" id="setExportPDF" type="button"><span id="setPdfIco"></span><span class="mlab">Export all sheets as PDF</span></button>
     <div class="pop-div"></div>
     <button class="menu-row" id="setReset" type="button"><span id="setResetIco"></span><span class="mlab">Reset preferences</span></button>
-    <div class="pop-foot" id="setStats">Tabula v3.6 · sheets stored in GitHub</div>
+    <div class="pop-foot" id="setStats">Tabula v3.7 · sheets stored in GitHub</div>
   </div>
 </div>
 <div id="popSheet" class="pop" hidden></div>
@@ -1453,6 +1457,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
   </div>
 </div>
 
+<div id="zoomTip" aria-hidden="true"></div>
 <button id="focusExit" type="button" aria-label="Exit full screen" title="Exit (Esc)"></button>
 <div id="toasts" role="status" aria-live="polite"></div>
 <div id="fxVig"></div><div id="fxScan"></div><div id="fxGrain"></div>
@@ -1642,8 +1647,8 @@ function ensureWebFonts(){
 }
 
 /* ============================== STATE ============================== */
-const KEY="tabula.v1",VERSION="v3.6";
-const DEF_PREFS={theme:"midnight",mode:"write",fontSize:15,lineNumbers:true,gridLines:true,crt:true,sound:true,type:false,mixAudio:true,sort:"edited",filter:"folder",font:"sf",lastFolder:null,readMargin:3,pdf:{},myCols:[],edW:0};
+const KEY="tabula.v1",VERSION="v3.7";
+const DEF_PREFS={theme:"midnight",mode:"write",fontSize:15,lineNumbers:true,gridLines:true,crt:true,sound:true,type:false,mixAudio:true,sort:"edited",filter:"folder",font:"sf",lastFolder:null,readMargin:3,pdf:{},myCols:[],edW:0,zw:1,zr:1};
 let sheets=[],folders=[],activeId=null,prefs={...DEF_PREFS},storageOK=true;
 const ui={query:"",folderId:null,selectMode:false,selection:new Set(),sbOpen:window.innerWidth>=900,mode:"write",slices:{},fns:false,fnGroup:"Sums & statistics",focus:false,setTab:"appearance"};
 let dragging=null,saveT=null,dlgSubmit=null;
@@ -2545,6 +2550,7 @@ function updateStats(){
 }
 function updateCounts(){updatePos();}
 function updatePos(){
+  syncZoom();
   if(!S||!activeSheet()){$("stPos").textContent="—";$("stSum").textContent="";return;}
   if(ui.mode!=="write"){$("stPos").textContent=ui.mode==="board"?plural(Object.keys(S.look.charts).length,"chart"):"table";$("stSum").textContent=`${S.used.h} × ${S.used.w}`;return;}
   $("stPos").textContent=$("fxRef").textContent||"—";
@@ -3299,8 +3305,7 @@ function syncUndo(){const h=S&&HIST.get(S.id);$("fbUndo").disabled=!h||!h.u.leng
 
 /* ============================== GRID: LAYOUT & DRAWING ==============================
    Only the cells near the visible part are in the page, so long sheets scroll freely. */
-const gMore=$("gMore");
-const G={hr:0,sc:0,sw:0,rh:29,hh:26,gw:44,ch:8,x:[0],r1:0,r2:-1,c1:0,c2:-1};
+const G={z:1,hr:0,sc:0,sw:0,rh:29,hh:26,gw:44,ch:8,x:[0],r1:0,r2:-1,c1:0,c2:-1};
 const DEF_W=()=>Math.round(G.ch*11+14);
 const colW=c=>S.look.cols[colName(c)]||DEF_W();
 let chCtx=null;
@@ -3309,11 +3314,16 @@ function measureCh(){
   try{chCtx=chCtx||document.createElement("canvas").getContext("2d");chCtx.font=`${fs}px ${getComputedStyle(document.documentElement).getPropertyValue("--mono")}`;G.ch=chCtx.measureText("0".repeat(50)).width/50||fs*.6;}catch(e){G.ch=fs*.6;}
 }
 function layout(){
-  G.rh=(prefs.fontSize||15)+14;G.hh=26;
-  G.gw=prefs.lineNumbers?Math.max(38,Math.round(String(S.nR).length*7.2+18)):0;
-  const x=[0];for(let c=0;c<S.nC;c++)x.push(x[c]+colW(c));G.x=x;
+  const z=G.z=zClamp(+prefs.zw);G.rh=Math.round(((prefs.fontSize||15)+14)*z);G.hh=Math.round(26*z);
+  /* zoomed out, there is room for more rows and columns */
+  if(z<1){
+    const T=S.look.trim||{},n=Math.min(MAXR,Math.ceil(gridEl.clientHeight/G.rh)+12);if(!T.r&&S.nR<n)S.nR=S.growR=n;
+    if(!T.c){let w=0;for(let c=0;c<S.nC;c++)w+=colW(c)*z;const m=gridEl.clientWidth+80;while(w<m&&S.nC<MAXC)w+=colW(S.nC++)*z;S.growC=Math.max(S.growC,S.nC);}
+  }
+  G.gw=prefs.lineNumbers?Math.round(Math.max(38,String(S.nR).length*7.2+18)*z):0;
+  const x=[0];for(let c=0;c<S.nC;c++)x.push(x[c]+Math.round(colW(c)*z));G.x=x;
   gSize.style.width=(G.gw+x[S.nC])+"px";gSize.style.height=(G.hh+S.nR*G.rh+60)+"px";
-  editorPane.style.setProperty("--rh",G.rh+"px");editorPane.style.setProperty("--hh",G.hh+"px");editorPane.style.setProperty("--gw",G.gw+"px");
+  editorPane.style.setProperty("--z",z);editorPane.style.setProperty("--rh",G.rh+"px");editorPane.style.setProperty("--hh",G.hh+"px");editorPane.style.setProperty("--gw",G.gw+"px");
   frozen();
 }
 /* how many header rows and footer columns stay in view: all of them, unless they'd fill the window */
@@ -3390,12 +3400,15 @@ function mergeSegs(F,mg,m,s){
 const plainEdge=e=>!e||!e.lc&&!e.lw;
 const edgeCss=(e,none)=>plainEdge(e)?"":e.lw===-1?none:`${e.lw||1}px solid ${e.lc?inkCss(e.lc):"var(--border)"}`;
 /* in the grid each cell draws the line on its right and below it; the first ones also at the top and left */
+const lineZ=n=>n>1?Math.max(1,Math.round(n*G.z)):+n;
 function gridEdges(r1,c1,r2,c2,sp){
-  if(!G.lines)return"";const e=edgesOf(S.look.cells,S.mg,r1,c1,r2,c2),q=(side,x)=>{const v=edgeCss(x,"1px solid transparent");return v?`border-${side}:${v};`:"";};
+  if(!G.lines)return"";const e=edgesOf(S.look.cells,S.mg,r1,c1,r2,c2),q=(side,x)=>{const v=edgeCss(x,"1px solid transparent").replace(/^\d+/,lineZ);return v?`border-${side}:${v};`:"";};
   return(sp?"":q("right",e.r))+q("bottom",e.b)+(c1===0?q("left",e.l):"")+(r1===0?q("top",e.t):"");
 }
 const cellCls=f=>f?(f.b?" b":"")+(f.i?" i":"")+(f.u&&f.s?" us":f.u?" u":f.s?" s":""):"";
 const oneLine=t=>t.replace(/\r?\n/g," ↵ ");
+/* how much text fits a width, as if there were no zoom */
+const roomIn=w=>w/G.z-13+(G.z===1?0:.6);
 function rowHTML(r,top,R,a=G.c1,z=G.c2){
   const s=S.sel;let h="",skip=-1;
   const mg=S.mg.filter(m=>r>=m.r1&&r<=m.r2);
@@ -3405,11 +3418,11 @@ function rowHTML(r,top,R,a=G.c1,z=G.c2){
     const x=cellView(r,c),w=G.x[c+1]-G.x[c];let t=x?x.t:"",cls="c"+kind+(c<S.look.side?" sd":""),span="";
     if(t&&!x.num&&!x.err)t=oneLine(t);
     if(t){
-      const room=w-13,need=t.length*G.ch;
+      const room=roomIn(w),need=t.length*G.ch;
       if(need>room&&x.num)t="#".repeat(Math.max(1,Math.floor(room/G.ch)));
       else if(need>room&&x.al==="l"&&!(x.f&&x.f.bg)){   /* long text runs on over empty cells beside it */
-        let e=c;while(e+1<end&&G.x[e+1]-G.x[c]-13<need&&!rawAt(r,e+1)&&e-c<40&&!mg.some(m=>e+1>=m.c1&&e+1<=m.c2))e++;
-        if(e>c){skip=e;span=` style="width:${G.x[e+1]-G.x[c]-13}px"`;}
+        let e=c;while(e+1<end&&roomIn(G.x[e+1]-G.x[c])<need&&!rawAt(r,e+1)&&e-c<40&&!mg.some(m=>e+1>=m.c1&&e+1<=m.c2))e++;
+        if(e>c){skip=e;span=` style="width:${G.x[e+1]-G.x[c]-12*G.z-1}px"`;}
       }
       cls+=" a"+x.al+(x.num||t.length<=24?" n":"")+(x.err?" e":typeof x.v==="boolean"?" bo":"");
     }
@@ -3426,7 +3439,7 @@ function mergedEdges(m,c2){
   let css=gridEdges(m.r1,m.c1,m.r2,m.c2),strips="";if(!G.lines)return{css,strips};
   for(const s of["r","b"]){const L=mergeSegs(S.look.cells,S.mg,{...m,c2},s);if(L.length<2)continue;
     css+=`border-${s==="r"?"right":"bottom"}:0;`;
-    for(const g of L){const e=g.e,plain=plainEdge(e),w=plain?1:e.lw===-1?0:e.lw||1;if(!w)continue;const col=plain?"var(--line)":e.lc?inkCss(e.lc):"var(--border)";
+    for(const g of L){const e=g.e,plain=plainEdge(e),w=plain?1:e.lw===-1?0:lineZ(e.lw||1);if(!w)continue;const col=plain?"var(--line)":e.lc?inkCss(e.lc):"var(--border)";
       strips+=`<i class="mg-ln" style="background:${col};${s==="r"?`right:0;width:${w}px;top:${(g.a-m.r1)*G.rh}px;height:${(g.b-g.a+1)*G.rh}px`:`bottom:0;height:${w}px;left:${G.x[g.a]-G.x[m.c1]}px;width:${G.x[g.b+1]-G.x[g.a]}px`}"></i>`;}
   }
   return{css,strips};
@@ -3437,7 +3450,7 @@ function mergedHTML(R,q,top){
   for(const m of S.mg){
     if(!meets(m,q))continue;
     const c2=Math.min(m.c2,S.nC-1),x=cellView(m.r1,m.c1),w=G.x[c2+1]-G.x[m.c1],H=(m.r2-m.r1+1)*G.rh;let t=x?x.t:"",cls="c mg"+(m.r1<S.look.head?" hd":"")+(m.c1<S.look.side?" sd":"");
-    if(x&&x.num&&t.length*G.ch>w-13)t="#".repeat(Math.max(1,Math.floor((w-13)/G.ch)));
+    if(x&&x.num&&t.length*G.ch>roomIn(w))t="#".repeat(Math.max(1,Math.floor(roomIn(w)/G.ch)));
     if(x)cls+=" a"+x.al+(x.err?" e":typeof x.v==="boolean"?" bo":"")+cellCls(x.f);
     const ln=mergedEdges(m,c2);if(meets(m,R))cls+=" sel";if(!s.full&&!s.none&&mergeAt(s.ar,s.ac)===m)cls+=" cur";
     h+=`<div class="${cls}" style="left:${G.x[m.c1]}px;top:${top(m.r1)}px;width:${w}px;height:${H}px;${cellStyle(x&&x.f)}${ln.css}">${t?`<span>${esc(t)}</span>`:""}${ln.strips}</div>`;
@@ -3465,7 +3478,6 @@ function renderGrid(){
   gLeft.innerHTML=nums+side(G.r1,G.r2,(G.r1-hr)*G.rh);gCells.innerHTML=cells+mergedHTML(R,{r1:G.r1,r2:G.r2,c1:G.c1,c2:G.c2},topOf);
   if(!hr)gTop.innerHTML="";else{let a="",b="";for(let r=0;r<hr;r++){a+=num(r,r*G.rh);b+=rowHTML(r,r*G.rh,R);}
     gTop.innerHTML=`<div class="g-tl">${a+side(0,hr-1,0)}</div><div class="g-tc">${b+mergedHTML(R,{r1:0,r2:hr-1,c1:G.c1,c2:G.c2},r=>r*G.rh)}</div>`;}
-  gMore.hidden=!S.look.trim;if(S.look.trim)gMore.style.cssText=S.look.trim.r?`top:${topOf(S.nR)+12}px;left:${sl+12}px`:`top:${st+G.hh+12}px;left:${G.gw+G.x[S.nC]+12}px`;
   drawSel();drawRefs();
   if(ED)placeEd();
 }
@@ -3596,10 +3608,10 @@ function startEdit(src,initial){
 }
 function placeEd(){
   const{r,c,val}=ED,M=mergeAt(r,c),at=boxAt(M||{r1:r,r2:r,c1:c,c2:c}),top=at.y,x=at.x,w=G.x[(M?Math.min(M.c2,S.nC-1):c)+1]-G.x[c];
-  const lines=val.split("\n"),need=Math.max(...lines.map(l=>l.length))*G.ch+22,max=Math.max(w,gridEl.scrollLeft+gridEl.clientWidth-x-8);
-  const ww=Math.min(max,Math.max(w,need)),nl=lines.reduce((a,l)=>a+Math.max(1,Math.ceil((l.length*G.ch+4)/(ww-16))),0);
+  const lines=val.split("\n"),need=Math.max(...lines.map(l=>l.length))*G.ch*G.z+(G.z===1?22:12*G.z+12),max=Math.max(w,gridEl.scrollLeft+gridEl.clientWidth-x-8);
+  const ww=Math.min(max,Math.max(w,need)),nl=lines.reduce((a,l)=>a+Math.max(1,Math.ceil((l.length*G.ch*G.z+4)/(ww-12*G.z-4))),0);
   const f=fmtOf(r,c);
-  cellEd.style.cssText=`left:${x}px;top:${top}px;width:${ww}px;height:${Math.max(Math.min(8,nl)*(G.rh-10)+10,M?(M.r2-M.r1+1)*G.rh:0)}px;z-index:${[0,1,3,5][at.z]};${f&&f.b?"font-weight:700;":""}`;
+  cellEd.style.cssText=`left:${x}px;top:${top}px;width:${ww}px;height:${Math.max(Math.min(8,nl)*(G.rh-10*G.z)+8*G.z+(G.z===1?2:4),M?(M.r2-M.r1+1)*G.rh:0)}px;z-index:${[0,1,3,5][at.z]};${f&&f.b?"font-weight:700;":""}`;
 }
 function edInput(box){
   if(!ED)startEdit(box===fx?"fx":"cell",box.value);
@@ -4076,7 +4088,7 @@ function drag(e,onMove,onEnd){
     if(x>r.right-24){gridEl.scrollLeft+=24;m=true;}else if(x<r.left+G.gw+G.sw&&gridEl.scrollLeft>0){gridEl.scrollLeft-=24;m=true;}
     if(m)onMove(last);
   },50);
-  const mv=ev=>{if(ev.pointerId!==e.pointerId)return;last=ev;onMove(ev);};
+  const mv=ev=>{if(ev.pointerId!==e.pointerId||PINCH)return;last=ev;onMove(ev);};
   const up=ev=>{if(ev.pointerId!==e.pointerId)return;clearInterval(t);window.removeEventListener("pointermove",mv);window.removeEventListener("pointerup",up);window.removeEventListener("pointercancel",up);if(onEnd)onEnd(ev);};
   window.addEventListener("pointermove",mv);window.addEventListener("pointerup",up);window.addEventListener("pointercancel",up);
 }
@@ -4101,7 +4113,6 @@ function tapAt(o,{shift=false,touch=false}={}){
   select(o.r,o.c,{extend:shift});focusGrid();return"cell";
 }
 function wireGrid(){
-  gMore.addEventListener("click",()=>{showAll();focusGrid();});
   gridEl.addEventListener("scroll",onGridScroll,{passive:true});
   gridEl.addEventListener("mousedown",e=>{if(ED&&e.target!==cellEd)e.preventDefault();});   /* the cell being written keeps the keyboard */
   gridEl.addEventListener("pointerdown",e=>{
@@ -4110,7 +4121,6 @@ function wireGrid(){
     if(rz){e.preventDefault();resizeCol(+rz.dataset.rz,e);return;}
     if(e.target.id==="fillDot"){e.preventDefault();dotDrag(e);return;}
     if(e.pointerType==="touch")return;       /* touch: a tap comes as a click, a swipe scrolls */
-    if(e.target===gMore)return;
     const o=hitCell(e);if(!o.zone){if(o.out)deselect();return;}
     /* a click on what is selected lets go of it; a drag from there begins a new selection */
     if(!e.shiftKey&&!ED&&inSel(o)){
@@ -4172,7 +4182,7 @@ function wireGrid(){
   document.addEventListener("copy",e=>{if(!inGrid())return;if(S.sel.none)return;const t=copySel(false);if(t!=null){e.clipboardData.setData("text/plain",t);e.preventDefault();sfx("tick");}});
   document.addEventListener("cut",e=>{if(!inGrid())return;if(S.sel.none)return;const t=copySel(true);if(t!=null){e.clipboardData.setData("text/plain",t);e.preventDefault();sfx("tick");}});
   document.addEventListener("paste",e=>{if(!inGrid())return;e.preventDefault();if(needSel())return;pasteText(e.clipboardData.getData("text/plain"));});
-  if(window.ResizeObserver)new ResizeObserver(()=>renderGrid()).observe(gridEl);
+  if(window.ResizeObserver)new ResizeObserver(()=>{if(S&&G.z<1&&gridEl.clientWidth)layout();renderGrid();}).observe(gridEl);
 }
 function edKey(e,b){
   if(e.isComposing)return;e.stopPropagation();
@@ -4241,7 +4251,7 @@ function resizeCol(c,e){
   const w0=colW(c),x0=e.clientX,R=selR(),many=S.sel.full==="col"&&c>=R.c1&&c<=R.c2,look=JSON.stringify(S.look);let w=w0;
   const set=()=>{for(let i=many?R.c1:c;i<=(many?R.c2:c);i++)S.look.cols[colName(i)]=w;};
   if(ED)commitEdit(0,0);
-  drag(e,ev=>{w=Math.max(36,Math.min(900,Math.round(w0+ev.clientX-x0)));set();layout();renderGrid();},()=>{
+  drag(e,ev=>{w=Math.max(36,Math.min(900,Math.round(w0+(ev.clientX-x0)/G.z)));set();layout();renderGrid();},()=>{
     S.look=JSON.parse(look);if(w!==w0)edit(set);
   });
 }
@@ -4307,10 +4317,70 @@ function renderPreview(){
   const side=board&&table&&(at==="left"||at==="right"),rd=$("rd");rd.className=side?"side "+at:at;rd.style.setProperty("--part",b.part||50);previewPane.classList.toggle("has-board",!!board);
   $("rdBar").hidden=!list.length;if(list.length)$("rdBar").innerHTML=pageRow(at,b.part);
   $("rdTitle").textContent=titleOf(n);preview.hidden=!table;preview.innerHTML=table?sheetHTML(n,false):"";
-  $("rdBoard").hidden=!board;if(board)paintRead();else $("rdBoard").innerHTML="";previewPane.scrollTop=st;
+  $("rdBoard").hidden=!board;if(board)paintRead();else $("rdBoard").innerHTML="";readZoom();previewPane.scrollTop=st;
 }
 let readW=0;
 function paintRead(){if(S&&ui.mode==="read")readW=paintCards($("rdBoard"),chartsOf(S.look),false);}
+
+/* ============================== ZOOM ==============================
+   Edit and Read each have a zoom of their own, kept on this device. Pinch with two fingers (or on a trackpad),
+   or hold Shift and scroll. What is under the fingers or the pointer stays there. */
+const ZMIN=.5,ZMAX=3,zClamp=z=>Math.max(ZMIN,Math.min(ZMAX,z||1)),zSnap=z=>{z=zClamp(z);return Math.abs(z-1)<.03?1:Math.round(z*100)/100;};
+const zKey=()=>ui.mode==="read"?"zr":"zw",zNow=()=>zClamp(+prefs[zKey()]);
+const zOK=()=>!!S&&!ui.fns&&(ui.mode==="write"||ui.mode==="read");
+let PINCH=null,ztT=0;
+function syncZoom(){const b=$("stZoom"),on=zOK(),z=zNow();b.hidden=!on;$("stZoomSep").hidden=!on;b.textContent=Math.round(z*100)+"%";b.classList.toggle("on",z!==1);}
+/* the place in the sheet at a point of the screen, whatever the zoom */
+function zPoint(x,y){
+  if(ui.mode==="read"){const r=$("rd").getBoundingClientRect(),z=zNow();return{x:(x-r.left)/z,y:(y-r.top)/z};}
+  const r=gridEl.getBoundingClientRect();return{x:(gridEl.scrollLeft+Math.max(0,x-r.left-G.gw))/G.z,y:(gridEl.scrollTop+Math.max(0,y-r.top-G.hh))/G.z};
+}
+function readZoom(){const z=zClamp(+prefs.zr),rd=$("rd"),s=rd.style;s.transform=z===1?"":`scale(${z})`;s.width=z<1?100/z+"%":"";s.marginBottom=z===1?"":rd.offsetHeight*(z-1)+"px";}
+/* zoom so that the place p comes to lie at x, y */
+function setZoom(z,x,y,p=zPoint(x,y)){
+  if(!zOK())return;z=zSnap(z);const same=z===zNow();
+  if(same&&!PINCH)return;
+  prefs[zKey()]=z;
+  if(ui.mode==="read"){
+    if(!same)readZoom();const r=$("rd").getBoundingClientRect();previewPane.scrollLeft+=r.left+p.x*z-x;previewPane.scrollTop+=r.top+p.y*z-y;
+  }else{
+    if(!same)layout();const r=gridEl.getBoundingClientRect();
+    gridEl.scrollLeft=p.x*z-Math.max(0,x-r.left-G.gw);gridEl.scrollTop=p.y*z-Math.max(0,y-r.top-G.hh);renderGrid();
+  }
+  if(same)return;
+  syncZoom();const t=$("zoomTip");t.textContent=Math.round(z*100)+"%";t.classList.add("on");clearTimeout(ztT);ztT=setTimeout(()=>t.classList.remove("on"),800);
+  markDirty();
+}
+function wireZoom(){
+  new ResizeObserver(()=>{if(ui.mode==="read"&&zClamp(+prefs.zr)!==1)readZoom();}).observe($("rd"));
+  for(const el of[gridEl,previewPane]){
+    /* Shift and the wheel; a pinch on a trackpad arrives as Ctrl and the wheel */
+    let raw=0,rawT=0,raf=0,at=null;
+    el.addEventListener("wheel",e=>{
+      if(!(e.shiftKey||e.ctrlKey)||!zOK())return;e.preventDefault();
+      const d=(e.deltaY||e.deltaX)*(e.deltaMode===1?33:e.deltaMode===2?400:1),t=performance.now();
+      if(!raf&&(t-rawT>400||zSnap(raw)!==zNow()))raw=zNow();rawT=t;raw=zClamp(raw*Math.exp(-Math.max(-.2,Math.min(.2,d*(e.ctrlKey?.01:.001)))));at=[e.clientX,e.clientY];
+      if(!raf)raf=requestAnimationFrame(()=>{raf=0;setZoom(raw,...at);});
+    },{passive:false});
+    /* two fingers. The cells under them are drawn anew meanwhile, so the fingers' own elements are listened to */
+    const two=e=>{const a=e.touches[0],b=e.touches[1];return{x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2,d:Math.max(20,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY))};};
+    el.addEventListener("touchstart",e=>{
+      if(e.touches.length!==2||!zOK()||PINCH)return;if(e.cancelable)e.preventDefault();
+      const m=two(e),P=PINCH={d:m.d,z:zNow(),p:zPoint(m.x,m.y),m,raf:0},on=[...new Set([...e.touches].map(t=>t.target))];
+      const draw=()=>{P.raf=0;setZoom(P.z*P.m.d/P.d,P.m.x,P.m.y,P.p);};
+      const mv=e=>{if(e.touches.length<2)return;if(e.cancelable)e.preventDefault();P.m=two(e);if(!P.raf)P.raf=requestAnimationFrame(draw);};
+      const up=e=>{if(e.touches.length>1)return;if(P.raf){cancelAnimationFrame(P.raf);draw();}for(const t of on){t.removeEventListener("touchmove",mv);t.removeEventListener("touchend",up);t.removeEventListener("touchcancel",up);}PINCH=null;};
+      for(const t of on){t.addEventListener("touchmove",mv,{passive:false});t.addEventListener("touchend",up);t.addEventListener("touchcancel",up);}
+    },{passive:false});
+    /* Safari: keeps the whole page from zooming, and tells of a trackpad pinch in its own way */
+    let g=null;
+    el.addEventListener("gesturestart",e=>{e.preventDefault();g=!PINCH&&zOK()?zNow():null;});
+    el.addEventListener("gesturechange",e=>{e.preventDefault();if(g&&!PINCH)setZoom(g*e.scale,e.clientX,e.clientY);});
+    el.addEventListener("gestureend",e=>{e.preventDefault();g=null;});
+  }
+  $("stZoom").addEventListener("click",()=>{if(zNow()===1){toast("Pinch, or hold Shift and scroll, to zoom",{icon:IC.info,dur:2600});return;}
+    const r=(ui.mode==="read"?previewPane:gridEl).getBoundingClientRect();setZoom(1,r.left+(ui.mode==="read"?r.width/2:G.gw),r.top+(ui.mode==="read"?0:G.hh));sfx("tick");});
+}
 
 /* ============================== DRAWING ==============================
    Charts and PDF pages are drawn as one list of shapes and texts. svgOf() shows that list on
@@ -5695,14 +5765,14 @@ function saveViewsNow(){clearTimeout(viewT);try{localStorage.setItem(VIEW_KEY,JS
 function capturePos(n){
   if(!n)return;
   const v=viewOf(n);v.mode=ui.mode;v.t=Date.now();
-  if(ui.mode==="write"&&S&&S.id===n.id&&!ui.fns){v.w=[gridEl.scrollTop,gridEl.scrollLeft];const s=S.sel;v.s=[s.ar,s.ac,s.fr,s.fc,s.full,s.none?1:0];}
-  else if(ui.mode==="read"&&!ui.fns)v.r=previewPane.scrollTop;
+  if(ui.mode==="write"&&S&&S.id===n.id&&!ui.fns){v.w=[gridEl.scrollTop/G.z,gridEl.scrollLeft/G.z];const s=S.sel;v.s=[s.ar,s.ac,s.fr,s.fc,s.full,s.none?1:0];}
+  else if(ui.mode==="read"&&!ui.fns){v.r=previewPane.scrollTop;v.rx=previewPane.scrollLeft;}
   else if(ui.mode==="board"&&!ui.fns)v.d=boardPane.scrollTop;
   saveViewsSoon();
 }
 function restorePos(n){
   const v=VIEWS[viewKey(n)],fresh=!!(v&&v.t&&Date.now()-v.t<VIEW_TTL);
-  if(ui.mode==="read"){previewPane.scrollTop=fresh&&v.r||0;return;}
+  if(ui.mode==="read"){readZoom();previewPane.scrollTop=fresh&&v.r||0;previewPane.scrollLeft=fresh&&v.rx||0;return;}
   if(ui.mode==="board"){boardPane.scrollTop=fresh&&v.d||0;return;}
   if(!S)return;
   if(fresh&&Array.isArray(v.s)){
@@ -5710,7 +5780,7 @@ function restorePos(n){
     S.growR=Math.min(MAXR,cl(Math.max(ar,fr),MAXR)+20);S.growC=Math.min(MAXC,cl(Math.max(ac,fc),MAXC)+3);recalc();
     S.sel={ar:cl(ar,S.nR),ac:cl(ac,S.nC),fr:cl(fr,S.nR),fc:cl(fc,S.nC),full:["col","row","all"].includes(full)?full:null,none:!!none};
   }
-  gridEl.scrollTop=fresh&&v.w?v.w[0]:0;gridEl.scrollLeft=fresh&&v.w?v.w[1]:0;
+  gridEl.scrollTop=fresh&&v.w?v.w[0]*G.z:0;gridEl.scrollLeft=fresh&&v.w?v.w[1]*G.z:0;
   renderGrid();syncFx();syncBar();updatePos();
 }
 function moveThumb(){
@@ -5721,6 +5791,7 @@ function moveThumb(){
   segThumb.style.width=btn.offsetWidth+"px";
 }
 function segActive(){
+  syncZoom();
   segBtns.forEach(b=>b.classList.toggle("active",!ui.fns&&b.dataset.mode===ui.mode));
   $("btnFns").classList.toggle("active",ui.fns);$("btnFns").setAttribute("aria-pressed",ui.fns);
   moveThumb();
@@ -6417,7 +6488,7 @@ function wire(){
     ensureAudio();runCmd(b.dataset.cmd,b);
   });
   $("nfSel").addEventListener("change",e=>{setNf(e.target.value);sfx("tick");focusGrid();});
-  wireGrid();
+  wireGrid();wireZoom();
 
   /* drag & drop files anywhere */
   window.addEventListener("dragover",e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes("Files"))e.preventDefault();});

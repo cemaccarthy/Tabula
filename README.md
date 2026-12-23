@@ -1,5 +1,9 @@
 # Tabula
 
+**New in v3.7:** **Zoom in Edit and Read.**
+- Pinch with two fingers, or hold `Shift` and scroll. The percentage in the bar at the bottom takes you back to 100%.
+- The **Show hidden cells** button beside a sheet is gone. The same command is still in the crop menu and in **Cells**.
+
 **New in v3.6:**
 - **Nothing has to be selected any more.** Click or tap the selected cells again to let go of them, or click away.
 - On a touch screen, a cell is now edited with two quick taps. A slow second tap deselects it.
@@ -104,6 +108,7 @@ As in mdnotes, up to **three** repositories can be linked, and you switch betwee
 | Use your own colours | The fill or text colour button, then **+** under **Your colours**, or write a code such as `#ff8800`. **Remove** takes one off the list; cells that use it keep it. |
 | Change the lines between cells | The button with three lines, then **Selected cells** or **Whole sheet**, the **sides**, a thickness and a colour. The thickness is a number: 0 hides the line, 1 is the usual line, 10 is the thickest. Tap one side to change only that one, and more sides to add them. Lines set for single cells win over those of the row, column or sheet. |
 | Arrange a PDF by hand | On the export page, tap the dashboard or the table, then drag it, or drag a corner |
+| Zoom in Edit and Read | Pinch with two fingers, or hold `Shift` and scroll. From 50% to 300%. Tap the percentage at the bottom for 100%. Each page keeps its own zoom, on this device |
 | Hide empty rows and columns | The crop button, next to **Headers & footers**. Write the first column to hide, the first row, or both, and turn its switch on. Or select a whole column or row, then **Cells** → **Hide from column…** or **Hide from row…**. Rows and columns with content always stay, but empty ones with only a fill or lines can be hidden. Inserting a row or column at the end still works. **Show hidden cells** brings everything back. It is saved with the sheet and changes no content. |
 | Merge cells | Select them, then **Merge** (next to Chart). Press it again to split them. Only the first value is kept. |
 | Make a chart | Select a table, or any cell in it, then **Chart** |
