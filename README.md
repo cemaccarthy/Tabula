@@ -1,5 +1,11 @@
 # Tabula
 
+**New in v3.2:** **Arrange the PDF by hand, and choose which cell lines to change.**
+- **Move and resize** the dashboard and the table on the PDF export page, by dragging them.
+- **Line thickness by number**, from 0 (hidden) to 10.
+- **Choose the sides**: all lines, the outline, the inside, or any of top, bottom, left, right, between rows and between columns.
+- Update Tabula on every device before you use these. An older version can remove them, and the cell lines from v3.1, when it saves.
+
 **New in v3.1:** **Your own colours, lines between cells, and timelines with several times in a row.**
 - **Your colours**: fill and text can use any colour, beside the theme's own.
 - **Cell lines**: choose the colour and thickness of the lines between cells, for the selected cells or the whole sheet. They show in Edit, Read and the PDF.
@@ -79,7 +85,8 @@ As in mdnotes, up to **three** repositories can be linked, and you switch betwee
 | Keep columns on the left in view | The same button, then set **Footer columns** |
 | See a clean table, with its dashboard | **Read**. The small buttons at the top choose where each goes |
 | Use your own colours | The fill or text colour button, then **+** under **Your colours**, or write a code such as `#ff8800`. **Remove** takes one off the list; cells that use it keep it. |
-| Change the lines between cells | The button with three lines, then **Selected cells** or **Whole sheet**, a thickness and a colour. Where two cells share a line, a style on the cell itself wins over its row, column or sheet; otherwise the thicker line wins. |
+| Change the lines between cells | The button with three lines, then **Selected cells** or **Whole sheet**, the **sides**, a thickness and a colour. The thickness is a number: 0 hides the line, 1 is the usual line, 10 is the thickest. Tap one side to change only that one, and more sides to add them. Lines set for single cells win over those of the row, column or sheet. |
+| Arrange a PDF by hand | On the export page, tap the dashboard or the table, then drag it, or drag a corner |
 | Merge cells | Select them, then **Merge** (next to Chart). Press it again to split them. Only the first value is kept. |
 | Make a chart | Select a table, or any cell in it, then **Chart** |
 | Export a PDF | The PDF button or `⌘⇧P` |
@@ -130,6 +137,12 @@ Other charts with named rows can have their own labels too. A row goes to the la
 ### PDF
 Choose the paper, direction, colours (for paper, or the app theme), typeface and text size, and how the dashboard and the table share the page. **As in Read** uses the layout chosen in Read; you can also pick another, or put them on separate pages. If a table is too wide to be read beside the dashboard, it goes below it. Wide tables shrink to fit or continue on more pages, and header rows and footer columns repeat on every page. The file is made on your device and works offline. Text can be selected and searched, except in alphabets such as Greek, Cyrillic or Japanese, which are drawn as pictures.
 
+**Moving and resizing.** Tap the dashboard or the table on a page to pick it. Drag it to move it, also to another page or onto the **New page** that appears below. Drag a corner to change its size, or type its width as a percentage of the paper. With a keyboard, the arrow keys move it, `+` and `-` resize it, and `⌘Z` undoes.
+- The places are saved with the sheet, separately for each choice under **Page**. **Automatic layout** clears them for the current choice.
+- What doesn't fit on a page goes on at the top of the next one. Only its first part can be dragged.
+- Once arranged, the two no longer make room for each other. If the table grows, check that it doesn't cover the dashboard.
+- The dashboard moves as one. To rearrange its charts, use the Dashboard view.
+
 ### Functions
 There are 95, listed with examples in the **Functions** tab:
 
@@ -154,7 +167,7 @@ There are 95, listed with examples in the **Functions** tab:
 |---|---|
 | A folder | A folder. An empty one gets a hidden `.gitkeep` file. |
 | A sheet | A `.csv` file. Formulas are kept as you typed them (`=SUM(A1:A9)`). |
-| Colours, cell lines, number formats, column widths, header rows, footer columns, merged cells, charts, the numbers typed into them and the dashboard style | `.tabula.json` at the top of the master folder |
+| Colours, cell lines, number formats, column widths, header rows, footer columns, merged cells, charts, the numbers typed into them the dashboard style and the places on a PDF | `.tabula.json` at the top of the master folder |
 | Pins, manual order, dates | `.tabula.json` too |
 | Deleting a sheet | The file is removed. It can still be recovered from the repository's history. |
 

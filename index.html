@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Tabula — a spreadsheet console for iPad  ·  v3.1
+  Tabula — a spreadsheet console for iPad  ·  v3.2
   ─────────────────────────────────────────────────────────────
   INSTALL (GitHub Pages + iPad Home Screen):
   1. Repo → Settings → Pages → Deploy from branch → / root.
@@ -1067,7 +1067,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
 .sw-hex{display:flex;gap:7px;padding:0 10px 10px;}.sw-hex input{flex:1;min-width:0;font-family:var(--mono);font-size:16px;color:var(--text);background:var(--raised);border:1px solid var(--border);border-radius:8px;padding:5px 9px;}.sw-hex input:focus{border-color:var(--accent);outline:none;}
 @media (hover:hover){.sw-hex input{font-size:12px;}}
 .ln-of{margin:2px 10px 8px;}.ln-row{display:flex;gap:5px;padding:2px 10px 8px;}
-.ln-row button{flex:1;height:30px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:8px;background:var(--raised);color:var(--muted);}.ln-row i{width:20px;background:currentColor;}.ln-row svg{width:12px;height:12px;}
+.ln-row button{flex:1;min-width:0;height:30px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:8px;background:var(--raised);color:var(--muted);}.ln-row i{width:20px;background:currentColor;}.ln-row svg,.ln-set svg{width:16px;height:16px;flex:none;}
 .ln-row button:hover{color:var(--text);border-color:var(--accent);}.ln-row .on{color:var(--accent);border-color:var(--accent);background:var(--sel);}
 /* ---------- the settings panel's edge ---------- */
 #edGrip{display:none;flex:none;width:12px;margin:0 -6px;position:relative;z-index:21;cursor:col-resize;touch-action:none;}
@@ -1078,6 +1078,26 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
 @media (max-width:899.98px){#edGrip{position:absolute;top:0;bottom:0;right:min(var(--edw,292px),calc(100% - 40px));margin:0 -6px 0 0;}}
 @media (max-width:639.98px){#app #edGrip{display:none !important;}#chartEd,#styleEd{max-width:none;}}
 .st-pics{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));}.st-pals{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));}.ce-axl{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));}
+
+/* which lines, and their thickness by number */
+.ln-set{display:flex;gap:5px;padding:2px 10px 6px;}.ln-set button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:32px;font-size:11px;border:1px solid var(--border);border-radius:8px;background:var(--raised);color:var(--muted);}
+.ln-set button:hover{color:var(--text);border-color:var(--accent);}.ln-set .on{color:var(--accent);border-color:var(--accent);background:var(--sel);}
+.ln-n{display:grid;grid-template-columns:repeat(6,1fr);}.ln-n button{flex-direction:column;justify-content:flex-start;height:36px;padding-top:4px;gap:3px;}.ln-n b{font-size:11px;font-weight:600;line-height:1.2;}.ln-n i{width:22px;margin:auto 0;}
+#popColour{max-height:calc(100vh - 20px);overflow-y:auto;}
+/* ---------- arranging the pages of a PDF by hand ---------- */
+#pdfView{position:relative;}.pdf-pg{position:relative;}
+#pdfPlace{padding-bottom:8px;margin-bottom:6px;border-bottom:1px solid var(--border);}#pdfPlace:empty{display:none;}
+.pl-w{display:flex;align-items:center;gap:5px;}.pl-w input{width:58px;text-align:center;font-family:var(--mono);font-size:16px;color:var(--text);background:var(--raised);border:1px solid var(--border);border-radius:8px;padding:4px;}.pl-w input:focus{border-color:var(--accent);outline:none;}.pl-w input::-webkit-inner-spin-button{appearance:none;}
+@media (hover:hover){.pl-w input{font-size:12px;}}
+.pl-b{display:flex;flex-wrap:wrap;gap:6px;padding:4px 8px;}.pl-b:empty{display:none;}
+.pv-box{position:absolute;border-radius:3px;outline:1.5px solid transparent;outline-offset:2px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
+.pv-box.lead{cursor:move;}.pv-box:hover{outline-color:color-mix(in srgb,var(--accent) 55%,transparent);}.pv-box.on{outline-color:var(--accent);}.pv-box.lead.on{touch-action:none;}.pv-box.on:not(.lead){outline-style:dashed;}
+.pv-box.away{background:rgba(128,128,128,.22);}
+.pv-tag{position:absolute;left:-2px;bottom:calc(100% + 4px);padding:2px 7px;border-radius:5px;font-size:10.5px;white-space:nowrap;background:var(--accent);color:var(--on-accent);opacity:0;pointer-events:none;}.pv-box.on:not(.lead) .pv-tag{opacity:1;}.busy .pv-tag{opacity:0 !important;}
+.pv-h{display:none;position:absolute;width:26px;height:26px;margin:-13px;touch-action:none;}.pv-box.on .pv-h{display:block;}.pv-h::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--accent);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4);}
+.pv-h.at-nw{left:-2px;top:-2px;cursor:nwse-resize;}.pv-h.at-ne{left:calc(100% + 2px);top:-2px;cursor:nesw-resize;}.pv-h.at-sw{left:-2px;top:calc(100% + 2px);cursor:nesw-resize;}.pv-h.at-se{left:calc(100% + 2px);top:calc(100% + 2px);cursor:nwse-resize;}
+.pv-ghost{position:absolute;background:#fff;z-index:5;pointer-events:none;outline:2px solid var(--accent);box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:.92;}.pv-ghost svg{display:block;width:100%;height:100%;}
+.pv-new{display:flex;align-items:center;justify-content:center;background:transparent;border:2px dashed var(--border);box-shadow:none;color:var(--muted);font-size:13px;}
 
 /* ---------- responsive ---------- */
 @media (max-width:899.98px){
@@ -1113,7 +1133,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
 <div id="app" data-mode="write" class="sb-closed">
   <aside id="sidebar" aria-label="Sheets and folders">
     <div class="sb-top">
-      <div class="brand"><span class="pr">❯</span>Tabula<span class="cursor">▍</span><span class="ver">v3.1</span></div>
+      <div class="brand"><span class="pr">❯</span>Tabula<span class="cursor">▍</span><span class="ver">v3.2</span></div>
       <button id="sbClose" class="ib" aria-label="Close sidebar"></button>
     </div>
     <div class="sb-tools">
@@ -1302,7 +1322,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
     <dd>Every function is in the <b>Functions</b> tab at the top.</dd>
     <dt>Colours &amp; lines</dt>
     <dd>The fill and text colour buttons offer the theme’s colours, and below them <b>your colours</b>: tap + for any colour, or write its code. They are kept on this device, and in the sheets that use them.</dd>
-    <dd>The button with three lines sets the colour and thickness of the lines between cells, for the selected cells or the whole sheet.</dd>
+    <dd>The button with three lines changes the lines between cells, for the selected cells or the whole sheet. Pick the <b>sides</b> first: all, the outline, the inside, or single sides. Then pick a <b>number</b> for the thickness, from 0 (hidden) and 1 (usual) to 10, and a colour.</dd>
     <dt>Rows &amp; columns</dt>
     <dd><b>Cells</b> (or a right-click) inserts, deletes, sorts, fills and copies. Drag a column's edge to resize it; double-click it to fit.</dd>
     <dd><b>Headers &amp; footers</b> (the button with a table on it) sets how many rows at the top are headers and how many columns on the left are footers. They are bold, stay in view, and repeat on every page of a PDF. Header rows also stay in place when sorting.</dd>
@@ -1321,6 +1341,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
     <dd><code>#DIV/0!</code> divided by zero · <code>#VALUE!</code> text where a number goes · <code>#REF!</code> the cell is gone · <code>#NAME?</code> no such function · <code>#N/A</code> not found · <code>#NUM!</code> impossible number · <code>#CYCLE!</code> the formula needs itself · <code>#ERROR!</code> can't be read</dd>
     <dt>PDF</dt>
     <dd>The PDF button (<b>⌘⇧P</b>) opens the export page: paper, colours, and how the dashboard and the table share the page. The file is made on the device.</dd>
+    <dd>To arrange the pages yourself, tap the dashboard or the table there. Drag it to move it, also to another page, or drag a corner to change its size. <b>Automatic layout</b> puts everything back.</dd>
     <dt>Keys</dt>
     <dd>⌘K search · ⌘E edit, read, dashboard · ⌘⇧F full screen · ⌘S save · ⌘Z ⌘⇧Z undo/redo · ⌘C ⌘X ⌘V · ⌘D fill down · ⌘A all · ⌘B ⌘I ⌘U · ⌘⇧X strike · ⌘⇧P PDF · ⌘ + arrow jumps · Shift + arrow selects</dd>
   </dl>
@@ -1389,7 +1410,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
     <button class="menu-row" id="setExportPDF" type="button"><span id="setPdfIco"></span><span class="mlab">Export all sheets as PDF</span></button>
     <div class="pop-div"></div>
     <button class="menu-row" id="setReset" type="button"><span id="setResetIco"></span><span class="mlab">Reset preferences</span></button>
-    <div class="pop-foot" id="setStats">Tabula v3.1 · sheets stored in GitHub</div>
+    <div class="pop-foot" id="setStats">Tabula v3.2 · sheets stored in GitHub</div>
   </div>
 </div>
 <div id="popSheet" class="pop" hidden></div>
@@ -1604,7 +1625,7 @@ function ensureWebFonts(){
 }
 
 /* ============================== STATE ============================== */
-const KEY="tabula.v1",VERSION="v3.1";
+const KEY="tabula.v1",VERSION="v3.2";
 const DEF_PREFS={theme:"midnight",mode:"write",fontSize:15,lineNumbers:true,gridLines:true,crt:true,sound:true,type:false,mixAudio:true,sort:"edited",filter:"folder",font:"sf",lastFolder:null,readMargin:3,pdf:{},myCols:[],edW:0};
 let sheets=[],folders=[],activeId=null,prefs={...DEF_PREFS},storageOK=true;
 const ui={query:"",folderId:null,selectMode:false,selection:new Set(),sbOpen:window.innerWidth>=900,mode:"write",slices:{},fns:false,fnGroup:"Sums & statistics",focus:false,setTab:"appearance"};
@@ -1833,6 +1854,7 @@ function ghMetaText(){
       if(Object.keys(L.merges||{}).length)l.merges=so(L.merges);
       if(Object.keys(L.charts||{}).length)l.charts=so(L.charts);
       if(Object.keys(L.board||{}).length)l.board=so(L.board);
+      if(Object.keys(L.pdf||{}).length)l.pdf=so(L.pdf);
       looks[rel]=l;
     }
   }
@@ -3110,7 +3132,7 @@ const HIST=new Map(),HIST_MAX=100;
 const editorPane=$("editorPane"),gridEl=$("grid"),gSize=$("gSize"),gHead=$("gHead"),gTop=$("gTop"),gLeft=$("gLeft"),gCells=$("gCells"),
   selBox=$("selBox"),cellEd=$("cellEd"),fx=$("fx"),fxHl=$("fxHl"),fxSug=$("fxSug");
 const HEAD_MAX=20,SIDE_MAX=10;   /* header rows at the top, footer columns on the left */
-const emptyLook=()=>({head:0,side:0,cols:{},cells:{},merges:{},charts:{},board:{}});
+const emptyLook=()=>({head:0,side:0,cols:{},cells:{},merges:{},charts:{},board:{},pdf:{}});
 /* a colour of a cell: one of the theme's, by name, or one of the user's own, "#ff8800" */
 const okCol=x=>x===0||HL_ORDER.includes(x)?x:/^#[0-9a-f]{6}$/i.test(x)?x.toLowerCase():null;
 const own=k=>typeof k==="string"&&k[0]==="#",inkOn=h=>contrast(hx("#ffffff"),hx(h))>=contrast(hx("#16181d"),hx(h))?"#ffffff":"#16181d";
@@ -3120,10 +3142,11 @@ function cleanLook(l){
   const many=(v,m)=>v===true?1:Number.isFinite(+v)?Math.max(0,Math.min(m,Math.floor(+v))):0;o.head=many(l.head,HEAD_MAX);o.side=many(l.side,SIDE_MAX);
   for(const k in l.cols||{})if(/^[A-Z]{1,3}$/.test(k)&&+l.cols[k]>0)o.cols[k]=Math.min(900,Math.max(36,Math.round(+l.cols[k])));
   const okv={b:x=>+!!x,i:x=>+!!x,u:x=>+!!x,s:x=>+!!x,al:x=>["l","c","r"].includes(x)?x:null,nf:x=>NFS[x]?x:null,cur:x=>/^[$€£¥]$/.test(x)?x:null,
-    dp:x=>Number.isInteger(x)&&x>=0&&x<=10?x:null,bg:okCol,fg:okCol,lc:okCol,lw:x=>x===0||x===-1||Number.isInteger(x)&&x>=1&&x<=6?x:null};
+    dp:x=>Number.isInteger(x)&&x>=0&&x<=10?x:null,bg:okCol,fg:okCol,};for(const s of"trbl"){okv["w"+s]=x=>Number.isInteger(x)&&x>=-1&&x<=LW_MAX?x:null;okv["c"+s]=okCol;}
   for(const k in l.cells||{}){
     if(!/^(\*|[1-9]\d{0,5}|[A-Z]{1,3}([1-9]\d{0,5})?)$/.test(k)||!l.cells[k]||typeof l.cells[k]!=="object")continue;
     const f={};for(const a in okv){const v=l.cells[k][a];if(v==null)continue;const w=okv[a](v);if(w!=null)f[a]=w;}
+    for(const[a,z]of[["lw","w"],["lc","c"]])if(l.cells[k][a]!=null)for(const s of"trbl"){const w=okv[z+s](l.cells[k][a]);if(w!=null&&f[z+s]==null)f[z+s]=w;}   /* v3.1 kept one line for all four sides */
     if(Object.keys(f).length)o.cells[k]=f;
   }
   for(const k in l.merges||{}){   /* "A1":"C2" — the first and last cell of each merged block */
@@ -3132,7 +3155,7 @@ function cleanLook(l){
     if(!mergeList(o).some(x=>meets(x,m)))o.merges[A1(a.r,a.c)]=A1(b.r,b.c);
   }
   for(const id in l.charts||{}){const c=cleanChart(l.charts[id]);if(c&&/^[\w-]{1,40}$/.test(id))o.charts[id]=c;}
-  o.board=cleanBoard(l.board);
+  o.board=cleanBoard(l.board);o.pdf=cleanPdf(l.pdf);
   return o;
 }
 /* how the dashboard looks, and how it shares the page with the table */
@@ -3155,7 +3178,7 @@ function cleanChart(c){
   if(AGG[c.agg])o.agg=c.agg;if(c.names)o.names=s(c.names,40);if(c.max!=null&&c.max!=="")o.max=s(c.max,24);if(["area","columns","none"].includes(c.spark))o.spark=c.spark;
   return o;
 }
-const lookIsEmpty=l=>!l||(!l.head&&!l.side&&!Object.keys(l.merges||{}).length&&!Object.keys(l.charts||{}).length&&!Object.keys(l.board||{}).length&&!Object.keys(l.cols||{}).length&&!Object.keys(l.cells||{}).length);
+const lookIsEmpty=l=>!l||(!l.head&&!l.side&&!Object.keys(l.merges||{}).length&&!Object.keys(l.charts||{}).length&&!Object.keys(l.board||{}).length&&!Object.keys(l.pdf||{}).length&&!Object.keys(l.cols||{}).length&&!Object.keys(l.cells||{}).length);
 function loadS(n){
   const rows=parseCSV(n.content);
   S={id:n.id,text:n.content,rows,look:cleanLook(n.look),sel:{ar:0,ac:0,fr:0,fc:0,full:null},growR:0,growC:0,calc:null,used:null};
@@ -3269,25 +3292,28 @@ const oneCell=()=>{const s=S.sel;if(s.full||s.box)return false;if(s.ar===s.fr&&s
 const cellStyle=f=>{if(!f)return"";let s="";if(f.bg)s+=own(f.bg)?`background:${f.bg};color:${inkOn(f.bg)};`:`background:var(--hlc-${f.bg});color:var(--hlc-${f.bg}-fg);`;if(f.fg)s+=`color:${inkCss(f.fg)};`;return s;};
 const inkCss=k=>own(k)?k:`var(--hlc-${k}-ink)`;
 /* ---- the lines between cells ----
-   lc is their colour, lw how thick they are (-1: hidden). Two cells share each line: the one with the
-   more particular style decides (cell, row, column, sheet), then the thicker line. */
-const hasLines=F=>{for(const k in F)if(F[k].lc||F[k].lw)return true;return false;};
-function lineOf(F,r,c){
-  let o=null,p=0;[F["*"],F[colName(c)],F[r+1],F[A1(r,c)]].forEach((f,i)=>{if(f&&(f.lc!=null||f.lw!=null)){o=o||{lc:0,lw:0};if(f.lc!=null)o.lc=f.lc;if(f.lw!=null)o.lw=f.lw;p=i;}});
+   Each side (t, r, b, l) of a cell has a colour, "ct", and a thickness, "wt" (-1: hidden). Two cells share
+   each line: the one with the more particular style decides (cell, row, column, sheet), then the thicker line. */
+const LW_MAX=10,LINE_KEYS=["wt","wr","wb","wl","ct","cr","cb","cl"],NO_LINES=Object.fromEntries(LINE_KEYS.map(k=>[k,0])),ACROSS={t:"b",b:"t",l:"r",r:"l"};
+const anyLine=f=>LINE_KEYS.some(k=>f[k]),hasLines=F=>{for(const k in F)if(anyLine(F[k]))return true;return false;};
+function lineOf(F,r,c,s){
+  const C="c"+s,W="w"+s;let o=null,p=0;[F["*"],F[colName(c)],F[r+1],F[A1(r,c)]].forEach((f,i)=>{if(f&&(f[C]!=null||f[W]!=null)){o=o||{lc:0,lw:0};if(f[C]!=null)o.lc=f[C];if(f[W]!=null)o.lw=f[W];p=i;}});
   if(o)o.p=p;return o;
 }
 const edgeOf=(a,b)=>!a?b:!b?a:a.p!==b.p?(a.p>b.p?a:b):(b.lw||1)>(a.lw||1)?b:a;
 /* the four lines around a block of cells. Merged cells count as their first one */
 function edgesOf(F,mg,r1,c1,r2,c2){
-  const at=(r,c)=>{if(r<0||c<0)return null;const m=mg.length&&mg.find(m=>r>=m.r1&&r<=m.r2&&c>=m.c1&&c<=m.c2);return m?lineOf(F,m.r1,m.c1):lineOf(F,r,c);},me=at(r1,c1);
-  return{t:edgeOf(at(r1-1,c1),me),l:edgeOf(at(r1,c1-1),me),r:edgeOf(me,at(r1,c2+1)),b:edgeOf(me,at(r2+1,c1))};
+  const at=(r,c,s)=>{if(r<0||c<0)return null;const m=mg.length&&mg.find(m=>r>=m.r1&&r<=m.r2&&c>=m.c1&&c<=m.c2);return m?lineOf(F,m.r1,m.c1,s):lineOf(F,r,c,s);};
+  return{t:edgeOf(at(r1-1,c1,"b"),at(r1,c1,"t")),l:edgeOf(at(r1,c1-1,"r"),at(r1,c1,"l")),r:edgeOf(at(r1,c1,"r"),at(r1,c2+1,"l")),b:edgeOf(at(r1,c1,"b"),at(r2+1,c1,"t"))};
 }
+/* beside a merged block, a cell draws the line between them itself */
+const byMerge=(mg,r,c)=>{if(!mg.length)return{};const L=mg.find(m=>m.c2===c-1&&r>m.r1&&r<=m.r2),T=mg.find(m=>m.r2===r-1&&c>m.c1&&c<=m.c2);return{l:!!L,t:!!T};};
 const plainEdge=e=>!e||!e.lc&&!e.lw;
 const edgeCss=(e,none)=>plainEdge(e)?"":e.lw===-1?none:`${e.lw||1}px solid ${e.lc?inkCss(e.lc):"var(--border)"}`;
 /* in the grid each cell draws the line on its right and below it; the first ones also at the top and left */
 function gridEdges(r1,c1,r2,c2,sp){
-  if(!G.lines)return"";const e=edgesOf(S.look.cells,S.mg,r1,c1,r2,c2),q=(side,x)=>{const v=edgeCss(x,"1px solid transparent");return v?`border-${side}:${v};`:"";};
-  return(sp?"":q("right",e.r))+q("bottom",e.b)+(c1===0?q("left",e.l):"")+(r1===0?q("top",e.t):"");
+  if(!G.lines)return"";const by=byMerge(S.mg,r1,c1),e=edgesOf(S.look.cells,S.mg,r1,c1,r2,c2),q=(side,x)=>{const v=edgeCss(x,"1px solid transparent");return v?`border-${side}:${v};`:"";};
+  return(sp?"":q("right",e.r))+q("bottom",e.b)+(c1===0||by.l?q("left",e.l):"")+(r1===0||by.t?q("top",e.t):"");
 }
 const cellCls=f=>f?(f.b?" b":"")+(f.i?" i":"")+(f.u&&f.s?" us":f.u?" u":f.s?" s":""):"";
 const oneLine=t=>t.replace(/\r?\n/g," ↵ ");
@@ -3555,8 +3581,8 @@ function insertFn(name){   /* from the Functions tab */
 const eachSel=(R,fn)=>{for(let r=R.r1;r<=R.r2;r++)for(let c=R.c1;c<=R.c2;c++)fn(r,c);};
 function clearSel(){const R=selUsed();if(edit(()=>eachSel(R,(r,c)=>{if(rawAt(r,c))setRaw(r,c,"");})))sfx("delete");}
 /* one style for the selection. A whole sheet, column or row keeps it as a single entry, so it also holds for cells still empty */
-function putFmt(attrs,whole){
-  const F=S.look.cells,R=selR(),full=whole?"all":S.sel.full,A=Object.keys(attrs),clean=(k,f)=>{if(Object.keys(f).length)F[k]=f;else delete F[k];};
+function putFmt(attrs,whole,R0,full0){
+  const F=S.look.cells,R=R0||selR(),full=whole?"all":R0?full0:S.sel.full,A=Object.keys(attrs),clean=(k,f)=>{if(Object.keys(f).length)F[k]=f;else delete F[k];};
   const put=(k,base)=>{const f={...F[k]};base=base||{};
     for(const a of A){const v=attrs[a],none=v==null||v===0||v==="auto";
       if(none){delete f[a];if(base[a]!=null){if(a==="nf")f.nf="auto";else if(a==="al")f.al="l";else if(a!=="dp"&&a!=="cur")f[a]=0;}}
@@ -3571,6 +3597,35 @@ function putFmt(attrs,whole){
     wipe((c,r)=>c!=null&&r!=null&&r>=R.r1&&r<=R.r2);const under={};for(const k in F)if(!/\d/.test(k))for(const a of A)if(F[k][a]!=null)under[a]=NaN;   /* some column has it: say so even when it's "none" */
     for(let r=R.r1;r<=R.r2;r++)put(String(r+1),under);
   }else eachSel(R,(r,c)=>put(A1(r,c),baseFmt(F,r,c)));
+}
+/* lines on the chosen sides: t r b l around what is selected, h and v between its cells. v is {w, c}, or one of them */
+function putLines(v,Z,whole){
+  const F=S.look.cells,R=selR(),full=whole?"all":S.sel.full,at=(s,x=v,o={})=>{if(x.w!=null)o["w"+s]=x.w;if(x.c!=null)o["c"+s]=x.c;return o;};
+  const drop=(k,s)=>{const f=F[k];if(!f)return;delete f["w"+s];delete f["c"+s];if(!Object.keys(f).length)delete F[k];};
+  if(full==="all"){const o={};if(Z.h){at("t",v,o);at("b",v,o);}if(Z.v){at("l",v,o);at("r",v,o);}if(Object.keys(o).length)putFmt(o,true);return;}
+  if(full){
+    /* whole columns, or whole rows with the sides turned. The line at the far end is where the content ends */
+    const C=full==="col",[a,z,s1,s2,e1,e2,between,along]=C?[R.c1,R.c2,"l","r","t","b",Z.v,Z.h]:[R.r1,R.r2,"t","b","l","r",Z.h,Z.v],end=Math.max(0,(C?S.used.h:S.used.w)-1);
+    const cell=(i,j)=>C?{r1:j,r2:j,c1:i,c2:i}:{r1:i,r2:i,c1:j,c2:j},was=(i,j,s)=>{const q=cell(i,j),e=lineOf(F,q.r1,q.c1,s)||{lw:0,lc:0};return{w:e.lw,c:e.lc};};
+    for(let i=a;i<=z;i++){
+      const o={},w1=was(i,0,e1),w2=was(i,end,e2);if(along){at(e1,v,o);at(e2,v,o);}if(i===a?Z[s1]:between)at(s1,v,o);if(i===z?Z[s2]:between)at(s2,v,o);
+      if(Object.keys(o).length)putFmt(o,false,C?{...R,c1:i,c2:i}:{...R,r1:i,r2:i},full);
+      if(!!along!==!!Z[e1])putFmt(at(e1,Z[e1]?v:w1),false,cell(i,0),"");if(!!along!==!!Z[e2])putFmt(at(e2,Z[e2]?v:w2),false,cell(i,end),"");
+    }
+    for(const[i,s,on]of[[a-1,s2,Z[s1]],[z+1,s1,Z[s2]]])if(on&&i>=0){const n=C?colName(i):String(i+1),re=C?new RegExp("^"+n+"\\d*$"):new RegExp("^[A-Z]*"+n+"$");for(const k of Object.keys(F))if(re.test(k))drop(k,s);}
+    return;
+  }
+  eachSel(R,(r,c)=>{
+    if(covered(r,c))return;const m=mergeAt(r,c),r2=m?m.r2:r,c2=m?m.c2:c,on={t:r===R.r1?Z.t:Z.h,b:r2===R.r2?Z.b:Z.h,l:c===R.c1?Z.l:Z.v,r:c2===R.c2?Z.r:Z.v},L=[..."trbl"].filter(s=>on[s]);if(!L.length)return;
+    const e=edgesOf(F,S.mg,r,c,r2,c2),o={},k=A1(r,c);for(const s of L){const x=e[s]||{lw:0,lc:0};at(s,{w:v.w!=null?v.w:x.lw,c:v.c!=null?v.c:x.lc},o);}
+    putFmt(o,false,{r1:r,r2:r,c1:c,c2:c},"");
+    /* the line is kept by this cell only, so that the last change always shows */
+    for(const s of L){
+      const N=s==="t"||s==="b"?Array.from({length:c2-c+1},(_,i)=>[s==="t"?r-1:r2+1,c+i]):Array.from({length:r2-r+1},(_,i)=>[r+i,s==="l"?c-1:c2+1]);
+      for(const[a,b]of N)if(a>=0&&b>=0){const q=mergeAt(a,b);drop(q?A1(q.r1,q.c1):A1(a,b),ACROSS[s]);}
+      if(!o["w"+s]&&!o["c"+s]&&!plainEdge(edgesOf(F,S.mg,r,c,r2,c2)[s])){F[k]=F[k]||{};F[k]["w"+s]=0;F[k]["c"+s]=0;}
+    }
+  });
 }
 const setFmt=(attrs,whole)=>{if(!S)return;if(ED)commitEdit(0,0);edit(()=>putFmt(attrs,whole));syncBar();};
 const toggleFmt=a=>{if(!S)return;if(ED)commitEdit(0,0);const f=fmtOf(S.sel.ar,S.sel.ac);setFmt({[a]:f&&f[a]?0:1});};
@@ -3770,7 +3825,7 @@ function pasteText(text){
 /* make a cell look like f, saying only what its row, column and sheet don't already */
 function putCell(r,c,f){
   const F=S.look.cells,k=A1(r,c),b=baseFmt(F,r,c)||{},o={};f=f||{};
-  for(const a of["b","i","u","s","bg","fg","lc","lw"])if((f[a]||0)!==(b[a]||0))o[a]=f[a]||0;
+  for(const a of["b","i","u","s","bg","fg",...LINE_KEYS])if((f[a]||0)!==(b[a]||0))o[a]=f[a]||0;
   if((f.al||null)!==(b.al||null))o.al=f.al||(cellView(r,c,S.calc,null)||{}).al||"l";
   if(["nf","dp","cur"].some(a=>(f[a]==null?null:f[a])!==(b[a]==null?null:b[a]))){if(f.nf||b.nf)o.nf=f.nf||"auto";if(f.dp!=null)o.dp=f.dp;if(f.cur!=null)o.cur=f.cur;}
   if(Object.keys(o).length)F[k]=o;else delete F[k];
@@ -3796,7 +3851,7 @@ function buildCellsMenu(){
   add(IC.merge,S.mg.some(m=>meets(m,R))?"Unmerge cells":"Merge cells",toggleMerge);
   add(IC.chart,"Make a chart",()=>addChart());
   add(IC.cols,`Fit column width`,()=>{const u=selUsed();autoFit(u.c1,Math.max(u.c1,u.c2));});line();
-  add(IC.undo,"Clear formatting",()=>setFmt({b:0,i:0,u:0,s:0,al:null,nf:"auto",cur:null,dp:null,bg:0,fg:0,lc:0,lw:0}));
+  add(IC.undo,"Clear formatting",()=>edit(()=>{putLines({w:0,c:0},{t:1,r:1,b:1,l:1,h:1,v:1});putFmt({b:0,i:0,u:0,s:0,al:null,nf:"auto",cur:null,dp:null,bg:0,fg:0,...NO_LINES});})&&syncBar());
   add(IC.eraser,"Clear contents",clearSel,"⌫");
   if(f!=="col"&&f!=="all")add(IC.trash,`Delete ${many(nr,"row")}`,()=>removeAt("r"),"",true);
   if(f!=="row"&&f!=="all")add(IC.trash,`Delete ${many(nc,"column")}`,()=>removeAt("c"),"",true);
@@ -3807,7 +3862,7 @@ function openCellsMenu(anchor,align){if(!S)return;if(ED)commitEdit(0,0);buildCel
 /* ---- choosing a colour: the theme's, or one's own ---- */
 let SWRM=false,LNALL=false;const MY_MAX=24;
 /* the user's colours: the ones kept on this device, then any others used in this sheet */
-function myColours(){const L=(Array.isArray(prefs.myCols)?prefs.myCols:[]).filter(own);if(S)for(const k in S.look.cells)for(const a of["bg","fg","lc"]){const v=S.look.cells[k][a];if(own(v)&&!L.includes(v)&&L.length<MY_MAX)L.push(v);}return L;}
+function myColours(){const L=(Array.isArray(prefs.myCols)?prefs.myCols:[]).filter(own);if(S)for(const k in S.look.cells)for(const a of["bg","fg","ct","cr","cb","cl"]){const v=S.look.cells[k][a];if(own(v)&&!L.includes(v)&&L.length<MY_MAX)L.push(v);}return L;}
 const keepColour=(c,not)=>{prefs.myCols=[c,...(prefs.myCols||[]).filter(x=>x!==c&&x!==not)].slice(0,MY_MAX);markDirty();};
 function swatches(cur,ink){
   const L=myColours(),b=(k,bg,x="")=>`<button class="sw${cur===k?" on":""}${x}" type="button" data-c="${k}" aria-label="${k}" title="${k}" style="background:${bg}"></button>`;
@@ -3833,16 +3888,28 @@ function buildColourPop(attr){
   wireSwatches(popColour,(c,shut)=>{setFmt({[attr]:c});sfx("tick");if(shut){closePop();focusGrid();}},()=>buildColourPop(attr));
 }
 /* ---- the lines between cells: which ones, how thick, what colour ---- */
+let LNS="trblhv";
+const SIDES={t:["Top","M3 3h14"],b:["Bottom","M3 17h14"],l:["Left","M3 3v14"],r:["Right","M17 3v14"],h:["Between rows","M3 10h14"],v:["Between columns","M10 3v14"]};
+const sideIco=(on,has)=>`<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round">${[...has].map(k=>`<path d="${SIDES[k][1]}" ${on.includes(k)?'stroke-width="2.6"':'stroke-width="1" opacity=".35"'}/>`).join("")}</svg>`;
 function buildLinesPop(){
-  const f=(LNALL?S.look.cells["*"]:fmtOf(S.sel.ar,S.sel.ac))||{},w=f.lw||0;
+  const all=LNALL||S.sel.full==="all",has=all?"hv":oneCell()?"tblr":"tblrhv",on=[...LNS].filter(k=>has.includes(k)),same=x=>on.length===x.length&&on.every(k=>x.includes(k)),Z=Object.fromEntries(on.map(k=>[k,1]));
+  /* what the first of the chosen lines looks like now */
+  const F=S.look.cells,R=selR(),k0=[..."tlhvbr"].find(k=>Z[k])||"t",f=F["*"]||{},far=k0==="b"||k0==="r",m=mergeAt(far?R.r2:R.r1,far?R.c2:R.c1)||{r1:far?R.r2:R.r1,r2:far?R.r2:R.r1,c1:far?R.c2:R.c1,c2:far?R.c2:R.c1},sd={h:"b",v:"r"}[k0]||k0;
+  const e=(all?{lw:f["w"+sd]||0,lc:f["c"+sd]||0}:edgesOf(F,S.mg,m.r1,m.c1,m.r2,m.c2)[sd])||{lw:0,lc:0},w=e.lw||1;
+  const presets=all?[["hv","All"],["h","Across"],["v","Down"]]:has.length<5?[]:[["tblrhv","All"],["tblr","Outline"],["hv","Inside"]];
   popColour.innerHTML=`<div class="pop-title">CELL LINES</div><div class="two-way ln-of"><button type="button" data-all="0" class="${LNALL?"":"on"}" aria-pressed="${!LNALL}">Selected cells</button><button type="button" data-all="1" class="${LNALL?"on":""}" aria-pressed="${LNALL}">Whole sheet</button></div>
-    <div class="pop-title">THICKNESS</div><div class="ln-row">${[[-1,"Hidden"],[0,"Normal"],[2,"2"],[3,"3"],[4,"4"],[6,"6"]].map(([v,l])=>`<button type="button" data-lw="${v}" class="${w===v||v===0&&w===1?"on":""}" aria-label="${v>0?l+" pixels thick":l}" title="${v>0?l+" pixels":l}">${v<0?IC.x:`<i style="height:${v||1}px"></i>`}</button>`).join("")}</div>
-    <div class="pop-title">COLOUR</div>`+swatches(f.lc||0,true)+`<div class="pop-div"></div><button class="menu-row" type="button" data-lnx>${IC.undo}<span class="mlab">Back to normal lines</span></button>`;
-  const put=(o,again=true)=>{setFmt(o,LNALL);sfx("tick");if(again)buildLinesPop();};
-  popColour.querySelectorAll("[data-all]").forEach(b=>b.addEventListener("click",()=>{LNALL=b.dataset.all==="1";buildLinesPop();sfx("tick");}));
-  popColour.querySelectorAll("[data-lw]").forEach(b=>b.addEventListener("click",()=>put({lw:+b.dataset.lw})));
-  popColour.querySelector("[data-lnx]").addEventListener("click",()=>put({lw:0,lc:0}));
-  wireSwatches(popColour,(c,shut)=>put({lc:c},shut),buildLinesPop);
+    <div class="pop-title">SIDES</div>${presets.length?`<div class="ln-set">${presets.map(([k,l])=>`<button type="button" data-set="${k}" class="${same(k)?"on":""}" aria-pressed="${same(k)}">${sideIco(k,all?"tblrhv":has)}${l}</button>`).join("")}</div>`:""}
+    ${all?"":`<div class="ln-row ln-sd">${has.length<5?`<button type="button" data-set="tblr" class="${same("tblr")?"on":""}" aria-pressed="${same("tblr")}" aria-label="All sides" title="All sides">${sideIco("tblr","tblr")}</button>`:""}${[...has].map(k=>`<button type="button" data-sd="${k}" class="${Z[k]&&!same(has)?"on":""}" aria-pressed="${!!Z[k]}" aria-label="${SIDES[k][0]}" title="${SIDES[k][0]}">${sideIco(k,has)}</button>`).join("")}</div>`}
+    <div class="pop-title">THICKNESS</div><div class="ln-row ln-n">${Array.from({length:LW_MAX+1},(_,n)=>{const v=n||-1;return`<button type="button" data-lw="${v}" class="${w===v?"on":""}" aria-pressed="${w===v}" aria-label="${n?"Thickness "+n:"0, hidden"}" title="${n?n===1?"1, the usual thickness":"Thickness "+n:"0, hidden"}"><b>${n}</b><i style="height:${n}px"></i></button>`;}).join("")}</div>
+    <div class="pop-title">COLOUR</div>`+swatches(e.lc||0,true)+`<div class="pop-div"></div><button class="menu-row" type="button" data-lnx>${IC.undo}<span class="mlab">Back to normal lines</span></button>`;
+  const put=(v,again=true)=>{if(ED)commitEdit(0,0);edit(()=>putLines(v,Z,LNALL));syncBar();sfx("tick");if(again)buildLinesPop();};
+  popColour.querySelectorAll("[data-all]").forEach(b=>b.addEventListener("click",()=>{LNALL=b.dataset.all==="1";LNS="trblhv";buildLinesPop();sfx("tick");}));
+  popColour.querySelectorAll("[data-set]").forEach(b=>b.addEventListener("click",()=>{LNS=b.dataset.set;buildLinesPop();sfx("tick");}));
+  /* a side picked while all are on is picked alone; more can be added to it */
+  popColour.querySelectorAll("[data-sd]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.sd;LNS=same(has)?k:on.includes(k)?on.filter(x=>x!==k).join(""):on.join("")+k;if(!LNS)LNS="trblhv";buildLinesPop();sfx("tick");}));
+  popColour.querySelectorAll("[data-lw]").forEach(b=>b.addEventListener("click",()=>put({w:+b.dataset.lw})));
+  popColour.querySelector("[data-lnx]").addEventListener("click",()=>put({w:0,c:0}));
+  wireSwatches(popColour,(c,shut)=>put({c},shut),buildLinesPop);
 }
 function runCmd(cmd,b){
   if(!S)return;
@@ -3850,7 +3917,7 @@ function runCmd(cmd,b){
   if("bius".includes(cmd)&&cmd.length===1)toggleFmt(cmd);
   else if(/^al-/.test(cmd)){const a=cmd[3],x=cellView(S.sel.ar,S.sel.ac);setFmt({al:x&&x.f&&x.f.al===a?null:a});}
   else if(cmd==="bg"||cmd==="fg"){if(ED)commitEdit(0,0);SWRM=false;buildColourPop(cmd);openPop(popColour,b,"left");return;}
-  else if(cmd==="lines"){if(ED)commitEdit(0,0);SWRM=false;LNALL=oneCell();buildLinesPop();openPop(popColour,b,"left");return;}
+  else if(cmd==="lines"){if(ED)commitEdit(0,0);SWRM=false;LNALL=oneCell();LNS="trblhv";buildLinesPop();openPop(popColour,b,"left");return;}
   else if(cmd==="dp+")stepDp(1);else if(cmd==="dp-")stepDp(-1);
   else if(cmd==="sum"){autoSum();return;}
   else if(cmd==="head"){if(ED)commitEdit(0,0);buildHeadsPop();openPop(popHeads,b,"left");return;}
@@ -3864,7 +3931,7 @@ function syncBar(){
   const f=fmtOf(S.sel.ar,S.sel.ac)||{},on=(c,v)=>{const b=document.querySelector(`#formatbar [data-cmd="${c}"]`);if(b)b.classList.toggle("on",!!v);};
   for(const k of"bius")on(k,f[k]);
   for(const a of"lcr")on("al-"+a,f.al===a);
-  on("bg",f.bg);on("fg",f.fg);on("lines",f.lc||f.lw);on("head",S.look.head||S.look.side);on("merge",!S.sel.full&&mergeAt(S.sel.ar,S.sel.ac));
+  on("bg",f.bg);on("fg",f.fg);on("lines",anyLine(f));on("head",S.look.head||S.look.side);on("merge",!S.sel.full&&mergeAt(S.sel.ar,S.sel.ac));
   $("nfSel").value=f.nf==="currency"?"currency"+(f.cur||"$"):f.nf||"auto";
   syncUndo();
 }
@@ -5193,16 +5260,31 @@ function wrapText(t,w,tw,size,b){
   }
   return out;
 }
+/* ---- a layout made by hand ----
+   look.pdf keeps, for each way of sharing the page, where the dashboard and the table begin: the page, the
+   place on it in points, and the size. What doesn't fit on that page goes on at the top of the next. */
+const PLACE_KINDS=[...Object.keys(PAGES),"apart"],EDGE=12;
+function cleanPdf(q){
+  const o={},num=(v,a,b,d)=>Number.isFinite(+v)?+Math.max(a,Math.min(b,+v)).toFixed(d):null;if(!q||typeof q!=="object")return o;
+  for(const k of PLACE_KINDS){const A=q[k];if(!A||typeof A!=="object")continue;const r={};
+    for(const b of["board","table"]){const v=A[b];if(!v||typeof v!=="object")continue;const c={p:num(v.p,0,500,0),x:num(v.x,0,3000,2),y:num(v.y,0,3000,2),s:num(v.s,.02,10,5)};if(b==="board")c.bw=num(v.bw,200,5000,2);if(Object.values(c).every(x=>x!=null))r[b]=c;}
+    if(Object.keys(r).length)o[k]=r;}
+  return o;
+}
 function pdfPages(ids,o){
   const P=paletteOf(o.colours==="print"?"snow":null),fam=PDF_FONTS[o.font]||PDF_FONTS.sans,tw=widthOf(fam[2]),[,pw0,ph0]=PDF_SIZES[o.size]||PDF_SIZES.a4,M=36,pages=[];
   if(o.colours==="print"){P.bg="#ffffff";P.raised="#f3f4f6";P.panel="#ffffff";}
-  const mk=(land,n)=>{const[w,h]=land?[ph0,pw0]:[pw0,ph0],D=new Draw(w,h,tw);D.links=[];D.sheet=n;if(P.bg!=="#ffffff")D.rect(0,0,w,h,{fill:P.bg});pages.push(D);return D;};
+  const mk=(land,n)=>{const[w,h]=land?[ph0,pw0]:[pw0,ph0],D=new Draw(w,h,tw);D.links=[];D.sheet=n;D.boxes=[];if(P.bg!=="#ffffff")D.rect(0,0,w,h,{fill:P.bg});pages.push(D);return D;};
   for(const id of ids){
     const n=byId(id);if(!n)continue;const X=sheetX(n),charts=chartsOf(X.look),lay=!o.what||o.what==="both"?X.look.board.page||"over":o.what,table=X.used.h&&!(lay==="board"&&charts.length),board=charts.length&&lay!=="table";
+    const kind=board&&table?lay:board?"board":"table",A=X.look.pdf[kind];
     /* the sheet's pages, made as they are needed. The dashboard and the table both flow over them */
-    const F={n,land:null,list:[],M,tw,P,page(i){while(this.list.length<=i){const D=mk(this.land,n);D.top=M;if(!this.list.length&&o.title){D.text(D.fit(titleOf(n),D.w-2*M,16,true),M,M+13,{size:16,b:true,col:P.text});D.line(M,M+22,D.w-M,M+22,{stroke:P.border,sw:1});D.top=M+34;}this.list.push(D);}return this.list[i];}},[lw,sw]=[ph0,pw0];
+    const F={n,land:null,list:[],M,tw,P,page(i){while(this.list.length<=i){const D=mk(this.land,n);D.top=M;D.pi=this.list.length;D.kind=kind;if(!this.list.length&&o.title){D.text(D.fit(titleOf(n),D.w-2*M,16,true),M,M+13,{size:16,b:true,col:P.text});D.line(M,M+22,D.w-M,M+22,{stroke:P.border,sw:1});D.top=M+34;}this.list.push(D);}return this.list[i];}},[lw,sw]=[ph0,pw0];
     if(board)F.land=o.turn!=="tall";const W=(F.land?lw:sw)-2*M,start=()=>({i:0,y:F.page(0).top}),B=(x,w,at)=>pdfBoard(F,X,charts,x,w,at),T=(x,w,at)=>pdfTable(n,X,o,P,tw,F,x,w,at),after=(e,g)=>({i:e.i,y:e.y+g});
-    if(board&&table){
+    if((board||table)&&A&&(!board||A.board)&&(!table||A.table)){
+      if(board)pdfBoard(F,X,charts,0,0,null,A.board);if(table)pdfTable(n,X,o,P,tw,F,0,null,null,false,A.table);
+      for(const D of F.list)if(D.pi&&!D.boxes.length)pages.splice(pages.indexOf(D),1);
+    }else if(board&&table){
       const g=16,bw=(W-g)*(X.look.board.part||50)/100,tw2=W-g-bw,beside=lay==="left"||lay==="right",room=beside&&pdfTable(n,X,o,P,tw,F,M,tw2,start(),true);if(beside&&!room)pages.note=true;
       if(room){B(lay==="left"?M:M+tw2+g,bw,start());T(lay==="left"?M+bw+g:M,tw2,start());}
       else if(lay==="under")B(M,W,after(T(M,W,start()),16));
@@ -5223,16 +5305,22 @@ function put(D,C,x,y,k){
     else if(o.k==="t")D.ops.push({...o,x:o.x*k+x,y:o.y*k+y,size:o.size*k});else if(o.k==="c")D.ops.push({k:"c",d:mvd(o.d)});else D.ops.push(o);}
 }
 /* the cards between x and x + W, from a place on. Says where they end */
-function pdfBoard(F,X,charts,x,W,at){
-  const M=F.M,D0=F.page(at.i),bot=D0.h-M-6,p=ROWH+GAPB,k=Math.min(W>700?W/1120:.6875,(bot-F.page(0).top)/(8*p-GAPB)),bw=W/k,cols=boardCols(bw),u=(bw-GAPB*(cols-1))/cols,rowsAt=y=>Math.max(0,Math.floor(((bot-y)/k+GAPB)/p+1e-6)),r0=rowsAt(at.y),r1=Math.max(8,rowsAt(M)),pk=packCards(charts,cols,[r0,r1]);let end={i:at.i,y:at.y};
+function pdfBoard(F,X,charts,x,W,at,fix){
+  const M=F.M,p=ROWH+GAPB;let most=8,k0=0;
+  if(fix){
+    const D=F.page(0),bot=D.h-M-6,H=Math.max(...charts.map(c=>c.h)),hOf=n=>(n*p-GAPB)*k0;k0=Math.min(fix.s,(D.w-2*EDGE)/fix.bw,(bot-M)/(H*p-GAPB));most=H;W=fix.bw*k0;x=Math.max(EDGE,Math.min(fix.x,D.w-EDGE-W));
+    const one=packCards(charts,boardCols(fix.bw),[1e6,1e6]),all=Math.max(...charts.map(c=>one.at[c.id].r+c.h));at={i:fix.p,y:Math.max(EDGE,Math.min(fix.y,bot-hOf(hOf(all)<=bot-EDGE?all:H)-.01))};
+  }
+  const D0=F.page(at.i),bot=D0.h-M-6,k=k0||Math.min(W>700?W/1120:.6875,(bot-F.page(0).top)/(8*p-GAPB)),bw=fix?fix.bw:W/k,cols=boardCols(bw),u=(bw-GAPB*(cols-1))/cols,rowsAt=y=>Math.max(0,Math.floor(((bot-y)/k+GAPB)/p+(fix?1e-3:1e-6))),r0=rowsAt(at.y),r1=Math.max(most,rowsAt(M)),pk=packCards(charts,cols,[r0,r1]);let end={i:at.i,y:at.y};
   for(const ch of charts.slice().sort((a,b)=>pk.at[a.id].r-pk.at[b.id].r)){
     const a=pk.at[ch.id],pg=a.r<r0?0:1+Math.floor((a.r-r0)/r1),y=(pg?M:at.y)+(pg?(a.r-r0)%r1:a.r)*p*k,h=a.h*ROWH+(a.h-1)*GAPB,D=F.page(at.i+pg);put(D,drawCard(ch,X,a.w*u+(a.w-1)*GAPB,h,F.P,F.tw),x+a.c*(u+GAPB)*k,y,k);
+    let b=D.boxes.find(b=>b.k==="board");if(!b)D.boxes.push(b={k:"board",x,y,w:W,h:h*k,s:k,bw});const y2=Math.max(b.y+b.h,y+h*k);b.y=Math.min(b.y,y);b.h=y2-b.y;
     const i=at.i+pg;if(i>end.i||i===end.i&&y+h*k>end.y)end={i,y:y+h*k};
   }
   return end;
 }
 /* the table, on pages of its own or between x0 and x0 + room from a place on */
-function pdfTable(n,X,o,P,tw,F,x0,room,at0,ask){
+function pdfTable(n,X,o,P,tw,F,x0,room,at0,ask,fix){
   const M=F.M,[,pw0,ph0]=PDF_SIZES[o.size]||PDF_SIZES.a4;
   const h=Math.min(X.used.h,PDF_ROWS),w=X.used.w,mg=mergeList(X.look).filter(m=>m.r1<h&&m.c1<w).map(m=>({...m,r2:Math.min(m.r2,h-1),c2:Math.min(m.c2,w-1)})),hd=Math.min(X.look.head,h),sd=Math.min(X.look.side,w),FS=+o.fs||9,PX=5,PY=3.2;
   const byRow=new Map();for(const m of mg)for(let r=m.r1;r<=m.r2;r++)byRow.set(r,(byRow.get(r)||[]).concat(m));
@@ -5243,8 +5331,10 @@ function pdfTable(n,X,o,P,tw,F,x0,room,at0,ask){
   const nat=Array(w).fill(0);
   for(let r=0;r<h;r++)for(let c=0;c<w;c++){const x=V[r][c];const m=byRow.size&&at(r,c);if(!x||!x.t||(m&&m.c1!==m.c2))continue;for(const l of x.t.split("\n")){const k=tw(tidy(l),FS,bold(r,x,c));if(k>nat[c])nat[c]=k;}}
   let W=nat.map(v=>Math.max(16,Math.min(v,230)+PX*2+.5)),total=sum(W);
-  if(!room)F.land=o.turn!=="auto"?o.turn==="wide":total>pw0-2*M;const pw=F.land?ph0:pw0,ph=F.land?pw0:ph0,cw=room||pw-2*M,low=o.wide==="fit"?.45:1;
-  if(ask)return cw/total>=.6;let k=Math.min(1,Math.max(low,cw/total));W=W.map(v=>Math.min(v*k,cw));const fs=FS*k,px=PX*k,py=Math.max(1.5,PY*k),lh=fs*1.28;
+  if(!room&&!(fix&&F.land!==null))F.land=o.turn!=="auto"?o.turn==="wide":total>pw0-2*M;const pw=F.land?ph0:pw0,ph=F.land?pw0:ph0,low=o.wide==="fit"?.45:1;
+  let cw=room||pw-2*M;if(ask)return cw/total>=.6;let k=Math.min(1,Math.max(low,cw/total));
+  if(fix){k=o.wide==="fit"?Math.min(fix.s,(pw-2*EDGE)/total):fix.s;const full=total*k;x0=Math.max(EDGE,Math.min(fix.x,pw-EDGE-Math.min(full,pw-2*M)));if(full<=pw-2*EDGE)x0=Math.min(x0,pw-EDGE-full);cw=full<=pw-EDGE-x0+.5?full+.5:Math.max(60,pw-M-x0);}
+  W=W.map(v=>Math.min(v*k,cw));const fs=FS*k,px=PX*k,py=Math.max(1.5,PY*k),lh=fs*1.28;
   /* footer columns come back on every page across, header rows on every page down, if there is room beside them */
   let sW=0;for(let c=0;c<sd;c++)sW+=W[c];if(sW>cw*.5)sW=0;
   const bands=[];let b=[0,0],bw=0;for(let c=0;c<w;c++){if(bw+W[c]>cw+.5&&c>b[0]&&!mg.some(m=>m.c1<c&&m.c2>=c&&m.c1>b[0])){bands.push(b);b=[c,c];bw=c>=sd?sW:0;}b[1]=c;bw+=W[c];}bands.push(b);
@@ -5259,13 +5349,15 @@ function pdfTable(n,X,o,P,tw,F,x0,room,at0,ask){
   const LN=hasLines(X.look.cells),EQ=[],ruled=()=>{for(const q of EQ.splice(0).map((e,i)=>[plainEdge(e[4])?0:e[4].lw||1,i,e]).filter(z=>z[0]>=0).sort((a,b)=>a[0]-b[0]||a[1]-b[1])){const[x1,y1,x2,y2,e]=q[2],w=q[0]?Math.max(.6,q[0]*.7):.6;if(!q[0]&&!o.lines)continue;const j=q[0]>1?w/2:0,h=y1===y2;D.line(x1-(h?j:0),y1-(h?0:j),x2+(h?j:0),y2+(h?0:j),{stroke:q[0]&&e.lc?hlOf(P.hl,e.lc).ink:P.border,sw:w});}};
   let pg=at0?at0.i:0,y=at0?at0.y:F.page(0).top,D;const bot=ph-M-4;
   /* no use beginning at the very foot of a page */
-  let lead=0;for(let r=0;r<Math.min(h,hd+3);r++)lead+=H[r];if(at0&&y+Math.min(lead,(bot-M)*.6)>bot&&y>F.page(pg).top+1){pg++;y=M;}
+  let lead=0;for(let r=0;r<Math.min(h,hd+3);r++)lead+=H[r];if(fix){const all=sum(H);pg=fix.p;y=Math.max(EDGE,Math.min(fix.y,bands.length===1&&all<=bot-EDGE?bot-all-.01:bot-Math.min(lead,(bot-M)*.6)));}
+  let from=0,wide=0;const mark=()=>D.boxes.push({k:"table",x:x0,y:from,w:wide,h:y-from,s:k});
+  if(at0&&y+Math.min(lead,(bot-M)*.6)>bot&&y>F.page(pg).top+1){pg++;y=M;}
   for(const[c1,c2]of bands){
-    if(c1!==bands[0][0]){pg++;y=M;}D=F.page(pg);const top=y,fresh=r=>{ruled();D=F.page(++pg);y=M;if(again&&r>=hd)for(let i=0;i<hd;i++)y+=row(i,y);},cols=[];if(c1>=sd&&c1>0&&sW)for(let c=0;c<sd;c++)cols.push(c);for(let c=c1;c<=c2;c++)cols.push(c);
+    if(c1!==bands[0][0]){pg++;y=M;}D=F.page(pg);const top=y,fresh=r=>{ruled();mark();D=F.page(++pg);from=y=M;if(again&&r>=hd)for(let i=0;i<hd;i++)y+=row(i,y);},cols=[];if(c1>=sd&&c1>0&&sW)for(let c=0;c<sd;c++)cols.push(c);for(let c=c1;c<=c2;c++)cols.push(c);from=top;wide=0;for(const c of cols)wide+=W[c];
     const row=(r,y)=>{let x=x0;for(const c of cols){const m=byRow.size&&at(r,c);let cwid=W[c],hh=H[r];
         if(m){if(m.r1!==r||m.c1!==c){x+=W[c];continue;}cwid=wOf(c,Math.min(m.c2,c<c1?sd-1:c2));hh=0;for(let i=m.r1;i<=m.r2;i++)hh+=H[i];}
-        const v=V[r][c],f=v&&v.f,bg=f&&f.bg?hlOf(P.hl,f.bg).bg:r<hd||c<sd?P.raised:null,ln=L[r][c];
-        if(!LN){if(bg||o.lines)D.rect(x,y,cwid,hh,{fill:bg,stroke:o.lines?P.border:null,sw:.6});}else{if(bg)D.rect(x,y,cwid,hh,{fill:bg});const z=m||{r2:r,c2:c},e=edgesOf(X.look.cells,mg,r,c,z.r2,z.c2),X2=x+cwid,Y2=y+hh;EQ.push([X2,y,X2,Y2,e.r],[x,Y2,X2,Y2,e.b]);if(c===cols[0])EQ.push([x,y,x,Y2,e.l]);if(r===0||y<=M+.1||y===top)EQ.push([x,y,X2,y,e.t]);}
+        const v=V[r][c],f=v&&v.f,bg=f&&f.bg?hlOf(P.hl,f.bg).bg:r<hd||c<sd?P.raised:fix?P.bg:null,ln=L[r][c];
+        if(!LN){if(bg||o.lines)D.rect(x,y,cwid,hh,{fill:bg,stroke:o.lines?P.border:null,sw:.6});}else{if(bg)D.rect(x,y,cwid,hh,{fill:bg});const z=m||{r2:r,c2:c},e=edgesOf(X.look.cells,mg,r,c,z.r2,z.c2),X2=x+cwid,Y2=y+hh;EQ.push([X2,y,X2,Y2,e.r],[x,Y2,X2,Y2,e.b]);const by=byMerge(mg,r,c);if(c===cols[0]||by.l)EQ.push([x,y,x,Y2,e.l]);if(r===0||y<=M+.1||y===top||by.t)EQ.push([x,y,X2,y,e.t]);}
         if(ln){const at=bg||P.bg,cc=v.err?P.c.red:f&&f.fg?hlOf(P.hl,f.fg).ink:f&&f.bg?hlOf(P.hl,f.bg).fg:P.text,col=f&&own(f.fg)&&contrast(hx(cc),hx(at))<1.35?inkOn(at):cc,bd=bold(r,v,c),it=!!(f&&f.i);let yy=y+(hh-ln.length*lh)/2+fs*.98;const url=/^https?:\/\/\S+$/i.test(v.t)?v.t:null;if(url)D.links.push([x,y,cwid,hh,url]);
           for(const s of ln){const wd=tw(s,fs,bd,it),tx=v.al==="r"?x+cwid-px-wd:v.al==="c"?x+(cwid-wd)/2:x+px;D.text(s,tx,yy,{size:fs,b:bd,i:it,col});
             if(f&&f.u||url)D.line(tx,yy+fs*.14,tx+wd,yy+fs*.14,{stroke:col,sw:fs*.06});if(f&&f.s)D.line(tx,yy-fs*.28,tx+wd,yy-fs*.28,{stroke:col,sw:fs*.06});yy+=lh;}}
@@ -5273,7 +5365,7 @@ function pdfTable(n,X,o,P,tw,F,x0,room,at0,ask){
     for(let r=0;r<h;){let e=r,sH=H[r];while(joined(e)){e++;sH+=H[e];}
       if(y+sH>bot&&y>M+(again?hH:0)+1&&!(hd&&r===hd&&y<=top+hH+1))fresh(r);
       for(;r<=e;r++){if(y+H[r]>bot&&y>M+1&&H[r]<bot-M&&e-r>0&&sH>bot-M)fresh(r);y+=row(r,y);}}
-    ruled();if(X.used.h>PDF_ROWS)D.text(`The first ${group(String(PDF_ROWS))} of ${group(String(X.used.h))} rows.`,x0,Math.min(y+12,ph-24),{size:8,i:true,col:P.muted});
+    ruled();mark();if(X.used.h>PDF_ROWS)D.text(`The first ${group(String(PDF_ROWS))} of ${group(String(X.used.h))} rows.`,x0,Math.min(y+12,ph-24),{size:8,i:true,col:P.muted});
   }
   return{i:pg,y};
 }
@@ -5322,13 +5414,13 @@ async function pdfFile(pages,o,title){
 /* ---- the export page ---- */
 function openPdf(ids,what){
   if(ED)commitEdit(0,0);closePop();flushSave();hideTip();ids=ids.filter(byId);if(!ids.length)return;
-  const any=ids.some(id=>Object.keys(cleanLook(byId(id).look).charts).length);PDFW={ids,any,back:document.activeElement,o:{...pdfOpt(),...(what?{what}:{})}};
+  const any=ids.some(id=>Object.keys(cleanLook(byId(id).look).charts).length);PDFW={ids,any,sel:null,past:[],back:document.activeElement,o:{...pdfOpt(),...(what?{what}:{})}};
   $("pdfWrap").hidden=false;$("pdfName").textContent=ids.length===1?titleOf(byId(ids[0])):plural(ids.length,"sheet");buildPdfSet();drawPdf();$("pdfGo").focus();sfx("open");
 }
 function closePdf(){if(!PDFW)return;const b=PDFW.back;PDFW=null;$("pdfWrap").hidden=true;$("pdfView").innerHTML="";if(b&&b.focus)b.focus({preventScroll:true});sfx("tap");}
 function buildPdfSet(){
   const o=PDFW.o,pick=(k,l,opts)=>`<div class="set-row"><span class="slab">${l}</span><span class="selwrap"><select class="libsel" data-k="${k}" aria-label="${l}">${opts.map(([a,b])=>`<option value="${a}"${String(o[k])===a?" selected":""}>${b}</option>`).join("")}</select></span></div>`,sw=(k,l)=>`<div class="set-row"><span class="slab">${l}</span><label class="switch"><input type="checkbox" data-k="${k}" aria-label="${l}"${o[k]?" checked":""}><i></i></label></div>`;
-  $("pdfSet").innerHTML=`<p id="pdfHint" hidden>The table is too wide to be read beside the dashboard, so it’s below it.</p>`+(PDFW.any?pick("what","Page",[["both","As in Read"],...Object.keys(PAGES).filter(k=>k!=="board"&&k!=="table").map(k=>[k,PAGES[k]]),["apart","On separate pages"],["board","Dashboard only"],["table","Table only"]]):"")+
+  $("pdfSet").innerHTML=`<div id="pdfPlace"></div><p id="pdfHint" hidden>The table is too wide to be read beside the dashboard, so it’s below it.</p>`+(PDFW.any?pick("what","Page",[["both","As in Read"],...Object.keys(PAGES).filter(k=>k!=="board"&&k!=="table").map(k=>[k,PAGES[k]]),["apart","On separate pages"],["board","Dashboard only"],["table","Table only"]]):"")+
     pick("size","Paper",Object.entries(PDF_SIZES).map(([k,v])=>[k,v[0]]))+pick("turn","Direction",[["auto","Automatic"],["tall","Portrait"],["wide","Landscape"]])+
     pick("colours","Colours",[["print","For paper"],["theme","App theme"]])+pick("font","Typeface",Object.entries(PDF_FONTS).map(([k,v])=>[k,v[0]]))+pick("fs","Table text",["7","8","9","10","11","12","14"].map(v=>[v,v+" pt"]))+
     pick("wide","Wide tables",[["fit","Shrink to fit"],["split","Continue on more pages"]])+sw("lines","Grid lines")+sw("title","Title")+sw("nums","Page numbers");
@@ -5337,8 +5429,8 @@ function drawPdf(){
   if(!PDFW)return;const v=$("pdfView"),st=v.scrollTop;let pages;
   try{pages=pdfPages(PDFW.ids,PDFW.o);}catch(e){console.error(e);v.innerHTML=`<p class="pv-empty">The preview couldn't be drawn.</p>`;return;}
   PDFW.pages=pages;const fam=(PDF_FONTS[PDFW.o.font]||PDF_FONTS.sans)[2],shown=pages.slice(0,24);
-  v.innerHTML=shown.map((D,i)=>`<div class="pdf-pg" style="aspect-ratio:${D.w}/${D.h};--pw:${D.w}">${svgOf(D,{font:fam})}</div>`).join("")+(pages.length>24?`<p class="pv-empty">and ${pages.length-24} more pages</p>`:"");
-  v.scrollTop=st;$("pdfCount").textContent=plural(pages.length,"page");$("pdfHint").hidden=!pages.note;
+  v.innerHTML=shown.map((D,i)=>`<div class="pdf-pg" data-i="${i}" style="aspect-ratio:${D.w}/${D.h};--pw:${D.w}">${svgOf(D,{font:fam})}${boxesOf(D,i)}</div>`).join("")+(pages.length>24?`<p class="pv-empty">and ${pages.length-24} more pages</p>`:"");
+  v.scrollTop=st;$("pdfCount").textContent=plural(pages.length,"page");$("pdfHint").hidden=!pages.note;placeUI();
 }
 async function makePdf(ids,o){const list=ids.map(byId).filter(Boolean),title=list.length===1?titleOf(list[0]):"Tabula sheets";return{blob:await pdfFile(pdfPages(ids,o),o,title),name:title.replace(/[\/\\:*?"<>|]/g,"-")+".pdf"};}
 async function goPdf(){
@@ -5347,7 +5439,86 @@ async function goPdf(){
   catch(e){console.error(e);toast("The PDF couldn't be made — "+(e&&e.message||"unknown error"),{kind:"danger",icon:IC.warn,dur:6000});sfx("error");}
   finally{b.disabled=false;if(PDFW)PDFW.busy=false;}
 }
+/* ---- moving and resizing on the pages ---- */
+const BLOCK={board:"Dashboard",table:"Table"};
+const firstBox=(id,k)=>{for(const D of PDFW.pages)if(D.sheet.id===id)for(const b of D.boxes)if(b.k===k)return{D,b};return null;};
+const isSel=(id,k)=>!!PDFW.sel&&PDFW.sel.id===id&&PDFW.sel.k===k;
+function boxesOf(D,i){
+  return D.boxes.map((b,j)=>{const f=firstBox(D.sheet.id,b.k),lead=f.b===b,more=PDFW.pages.some(q=>q.sheet===D.sheet&&q.boxes.some(z=>z.k===b.k&&z!==b)),pc=(v,t)=>(v/t*100).toFixed(3)+"%";
+    return`<div class="pv-box${lead?" lead":""}${isSel(D.sheet.id,b.k)?" on":""}" data-id="${esc(D.sheet.id)}" data-k="${b.k}" data-b="${j}" ${lead?`tabindex="0" role="group" aria-label="${BLOCK[b.k]}: arrow keys move it, plus and minus change its size"`:`title="This goes on from an earlier page"`} style="left:${pc(b.x,D.w)};top:${pc(b.y,D.h)};width:${pc(b.w,D.w)};height:${pc(b.h,D.h)}"><span class="pv-tag">${BLOCK[b.k]}${lead?"":", continued"}</span>${lead?(more?["se","sw"]:["nw","ne","sw","se"]).map(c=>`<i class="pv-h at-${c}" data-c="${c}"></i>`).join(""):""}</div>`;}).join("");
+}
+function pickBlock(id,k){PDFW.sel=id?{id,k}:null;for(const e of $("pdfView").querySelectorAll(".pv-box"))e.classList.toggle("on",isSel(e.dataset.id,e.dataset.k));placeUI();}
+const placesOf=id=>S&&S.id===id?S.look.pdf:cleanLook(byId(id).look).pdf;
+function setPlaces(id,q){
+  if(S&&S.id===id)edit(()=>{S.look.pdf=cleanPdf(q);});
+  else{const n=byId(id);n.look={...cleanLook(n.look),pdf:cleanPdf(q)};n.updated=now();markDirty();}
+}
+/* the first change keeps everything where it is now, and then moves only what was touched */
+function moveBlock(id,k,to){
+  const q=placesOf(id),A={};let kind;for(const b of["board","table"]){const f=firstBox(id,b);if(f){kind=f.D.kind;A[b]={p:f.D.pi,x:f.b.x,y:f.b.y,s:f.b.s,...(b==="board"?{bw:f.b.bw}:{})};}}
+  if(!A[k])return;PDFW.past.push([id,JSON.stringify(q)]);Object.assign(A[k],to);setPlaces(id,{...q,[kind]:A});PDFW.sel={id,k};redrawPlace();
+}
+function redrawPlace(){const has=document.activeElement,box=has&&has.classList.contains("pv-box"),W=has&&has.id==="plW";drawPdf();const s=PDFW.sel,e=W?$("plW"):box&&s&&[...$("pdfView").querySelectorAll(".pv-box.lead")].find(e=>isSel(e.dataset.id,e.dataset.k));if(e)e.focus({preventScroll:true});}
+function undoPlace(){const x=PDFW&&PDFW.past.pop();if(!x)return;setPlaces(x[0],JSON.parse(x[1]));redrawPlace();sfx("tick");}
+/* a new width in points, from the same corner */
+function sizeBlock(id,k,w){const f=firstBox(id,k);if(f)moveBlock(id,k,{s:f.b.s*Math.max(40,Math.min(f.D.w-2*EDGE,w))/f.b.w});}
+function placeUI(){
+  const el=$("pdfPlace");if(!el||!PDFW)return;const D=PDFW.pages.find(D=>D.boxes.length);if(!D){el.innerHTML="";return;}
+  const s=PDFW.sel,f=s&&firstBox(s.id,s.k),id=s?s.id:D.sheet.id,by=PDFW.pages.some(D=>(s?D.sheet.id===id:true)&&placesOf(D.sheet.id)[D.kind]);
+  el.innerHTML=`<div class="pop-title">MOVE &amp; RESIZE${f?" · "+BLOCK[s.k].toUpperCase():""}</div>${f?`<div class="set-row"><span class="slab">Width, %</span><span class="pl-w"><button type="button" class="mini" data-pl="-" aria-label="Smaller">−</button><input id="plW" type="number" inputmode="decimal" min="5" max="100" value="${Math.round(f.b.w/f.D.w*100)}" aria-label="Width, percent of the paper"><button type="button" class="mini" data-pl="+" aria-label="Bigger">+</button></span></div>`:`<p class="ce-hint">Tap the ${PDFW.any?"dashboard or the table":"table"} on a page, then drag it to move it, or drag a corner to change its size.</p>`}
+    <div class="pl-b">${f?`<button type="button" class="mini" data-pl="mid">Centre</button>`:""}${PDFW.past.length?`<button type="button" class="mini" data-pl="undo">Undo</button>`:""}${by?`<button type="button" class="mini" data-pl="auto">Automatic layout</button>`:""}</div>`;
+}
+function placeCmd(c){
+  const s=PDFW.sel,f=s&&firstBox(s.id,s.k);
+  if(c==="undo"){undoPlace();return;}
+  if(c==="auto"){for(const id of s?[s.id]:PDFW.ids){const D=PDFW.pages.find(D=>D.sheet.id===id),q={...placesOf(id)};if(!D||!q[D.kind])continue;PDFW.past.push([id,JSON.stringify(q)]);delete q[D.kind];setPlaces(id,q);}redrawPlace();sfx("tick");return;}
+  if(!f)return;if(c==="mid")moveBlock(s.id,s.k,{x:(f.D.w-f.b.w)/2});else sizeBlock(s.id,s.k,f.b.w+(c==="+"?.05:-.05)*f.D.w);sfx("tick");
+}
+function dragBlock(e,el,corner){
+  const view=$("pdfView"),pg=el.parentElement,D=PDFW.pages[+pg.dataset.i],b=D.boxes[+el.dataset.b],k=pg.offsetWidth/D.w,r0=el.getBoundingClientRect(),gx=e.clientX-r0.left,gy=e.clientY-r0.top,X0=e.clientX,Y0=e.clientY;
+  let X=X0,Y=Y0,gh=null,fresh=null,raf=0,to=null;const mine=()=>[...view.querySelectorAll(".pdf-pg")].filter(p=>p===fresh||PDFW.pages[+p.dataset.i].sheet===D.sheet);
+  const begin=()=>{
+    gh=document.createElement("div");gh.className="pv-ghost";const v=pg.querySelector("svg").cloneNode(true);v.setAttribute("viewBox",[b.x,b.y,b.w,b.h].map(n=>n.toFixed(2)).join(" "));v.setAttribute("preserveAspectRatio","none");gh.appendChild(v);view.appendChild(gh);el.classList.add("away");view.classList.add("busy");
+    /* somewhere to put it by itself, when something else stays behind */
+    if(!corner&&PDFW.pages.some(q=>q.sheet===D.sheet&&q.boxes.some(z=>z.k!==b.k))){const L=mine(),last=L[L.length-1];fresh=document.createElement("div");fresh.className="pdf-pg pv-new";fresh.style.cssText=pg.style.cssText;fresh.textContent="New page";last.after(fresh);}
+  };
+  const draw=()=>{
+    let P=pg,x=b.x,y=b.y,w=b.w,h=b.h;
+    if(corner){
+      const E=corner[1]==="e",So=corner[0]==="s",dx=(X-X0)/k*(E?1:-1),dy=(Y-Y0)/k*(So?1:-1),q=Math.max(40/w,Math.min((E?D.w-EDGE-x:x+w-EDGE)/w,1+(dx*w+dy*h)/(w*w+h*h)));w*=q;h*=q;if(!E)x+=b.w-w;if(!So)y=Math.max(EDGE,y+b.h-h);to={x,y,s:b.s*q};
+    }else{
+      const L=mine();P=L.find(p=>{const r=p.getBoundingClientRect();return Y>=r.top-10&&Y<=r.bottom+10;})||L.reduce((a,p)=>{const d=p=>{const r=p.getBoundingClientRect();return Math.min(Math.abs(Y-r.top),Math.abs(Y-r.bottom));};return d(p)<d(a)?p:a;});
+      const r=P.getBoundingClientRect(),Q=P===fresh?null:PDFW.pages[+P.dataset.i],near=(v,S)=>{let o=v,d=5;for(const s of S)if(Math.abs(s-v)<d){d=Math.abs(s-v);o=s;}return o;},O=Q?Q.boxes.filter(z=>z.k!==b.k):[];
+      x=(X-gx-r.left)/k;y=(Y-gy-r.top)/k;
+      x=near(x,[36,D.w-36-w,(D.w-w)/2,...O.flatMap(z=>[z.x,z.x+z.w-w,z.x+z.w+16,z.x-16-w])]);y=near(y,[36,Q?Q.top:36,D.h-42-h,...O.flatMap(z=>[z.y,z.y+z.h-h,z.y+z.h+16,z.y-16-h])]);
+      x=Math.max(EDGE,Math.min(D.w-EDGE-w,x));y=Math.max(EDGE,Math.min(D.h-42-Math.min(h,60),y));to={p:Q?Q.pi:Math.max(...PDFW.pages.filter(q=>q.sheet===D.sheet).map(q=>q.pi))+1,x,y};
+    }
+    const r=P.getBoundingClientRect(),v=view.getBoundingClientRect();gh.style.cssText=`left:${r.left-v.left+view.scrollLeft+x*k}px;top:${r.top-v.top+view.scrollTop+y*k}px;width:${w*k}px;height:${h*k}px`;
+  };
+  const step=()=>{const v=view.getBoundingClientRect(),d=Y<v.top+50?Y-v.top-50:Y>v.bottom-50?Y-v.bottom+50:0;if(d&&!corner)view.scrollTop+=Math.max(-16,Math.min(16,d/3));draw();raf=requestAnimationFrame(step);};
+  follow(e,ev=>{X=ev.clientX;Y=ev.clientY;if(!gh&&Math.hypot(X-X0,Y-Y0)>3){begin();step();}},ev=>{
+    cancelAnimationFrame(raf);if(!gh)return;if(ev.type!=="pointercancel"&&PDFW){X=ev.clientX;Y=ev.clientY;draw();}
+    gh.remove();if(fresh)fresh.remove();el.classList.remove("away");view.classList.remove("busy");if(ev.type==="pointercancel"||!PDFW)return;moveBlock(el.dataset.id,el.dataset.k,to);sfx("tick");});
+}
+function wirePlace(){
+  const view=$("pdfView"),set=$("pdfSet");
+  view.addEventListener("pointerdown",e=>{
+    const el=e.target.closest(".pv-box");if(!el||e.button>0||!PDFW)return;const on=isSel(el.dataset.id,el.dataset.k);
+    if(e.pointerType==="touch"&&!on)return;   /* the first tap picks it, so a finger can still scroll the pages */
+    if(!on)pickBlock(el.dataset.id,el.dataset.k);if(el.classList.contains("lead")){el.focus({preventScroll:true});const h=e.target.closest(".pv-h");dragBlock(e,el,h&&h.dataset.c);}
+  });
+  view.addEventListener("click",e=>{if(!PDFW)return;const el=e.target.closest(".pv-box");if(el){if(!isSel(el.dataset.id,el.dataset.k)){pickBlock(el.dataset.id,el.dataset.k);sfx("tick");}}else if(PDFW.sel)pickBlock(null);});
+  view.addEventListener("keydown",e=>{
+    const el=e.target.closest(".pv-box");if(!el||e.metaKey||e.ctrlKey||e.altKey)return;const{id,k}=el.dataset,f=firstBox(id,k),d=e.shiftKey?20:4,m={ArrowLeft:[-d,0],ArrowRight:[d,0],ArrowUp:[0,-d],ArrowDown:[0,d]}[e.key];
+    if(m){e.preventDefault();moveBlock(id,k,{x:Math.max(0,f.b.x+m[0]),y:Math.max(0,f.b.y+m[1])});}
+    else if(/^[-+=_]$/.test(e.key)){e.preventDefault();sizeBlock(id,k,f.b.w+(/[-_]/.test(e.key)?-.02:.02)*f.D.w);}
+    else if(e.key==="Enter"||e.key===" "){e.preventDefault();pickBlock(id,k);}
+  });
+  set.addEventListener("click",e=>{const b=e.target.closest("[data-pl]");if(b&&PDFW)placeCmd(b.dataset.pl);});
+  set.addEventListener("change",e=>{if(e.target.id!=="plW"||!PDFW||!PDFW.sel)return;const f=firstBox(PDFW.sel.id,PDFW.sel.k),v=parseFloat(e.target.value);if(f&&v>0)sizeBlock(PDFW.sel.id,PDFW.sel.k,v/100*f.D.w);else placeUI();});
+}
 function wirePdf(){
+  wirePlace();
   $("pdfX").addEventListener("click",closePdf);$("pdfGo").addEventListener("click",goPdf);
   $("pdfSet").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k||!PDFW)return;PDFW.o[k]=e.target.type==="checkbox"?e.target.checked:e.target.value;prefs.pdf={...pdfOpt(),[k]:PDFW.o[k]};markDirty();drawPdf();sfx("tick");});
 }
@@ -5956,6 +6127,7 @@ function globalKey(e){
     return;
   }
   if(!mod||!$("gate").hidden)return;
+  if(k==="z"&&!$("pdfWrap").hidden){e.preventDefault();undoPlace();return;}
   if(k==="k"){e.preventDefault();if(ui.focus)setFocus(false,true);setSidebar(true);searchEl.focus();searchEl.select();return;}
   if(k==="e"&&!e.shiftKey){e.preventDefault();if(activeSheet())setMode({write:"read",read:"board",board:"write"}[ui.mode]);return;}
   if(k==="s"){e.preventDefault();saveNow();return;}
