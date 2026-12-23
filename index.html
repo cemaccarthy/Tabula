@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Tabula — a spreadsheet console for iPad  ·  v3.7
+  Tabula — a spreadsheet console for iPad  ·  v3.8
   ─────────────────────────────────────────────────────────────
   INSTALL (GitHub Pages + iPad Home Screen):
   1. Repo → Settings → Pages → Deploy from branch → / root.
@@ -1102,6 +1102,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
 /* an outline in pieces, where it crosses from headers or footers into the other cells */
 #selBox.split,.selpart{border-radius:0;box-shadow:none;}
 .no-t{border-top:0 !important;}.no-b{border-bottom:0 !important;}.no-l{border-left:0 !important;}.no-r{border-right:0 !important;}
+#zoomPad{position:fixed;z-index:20;overflow:scroll;overscroll-behavior:none;scrollbar-width:none;touch-action:pan-x pan-y;cursor:cell;}#zoomPad::-webkit-scrollbar{display:none;}#zoomPad[hidden]{display:none;}#zoomPad.off{pointer-events:none;}#zoomPad i{display:block;width:41000px;height:41000px;}
 #zoomTip{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:140;padding:7px 14px;border-radius:10px;border:1px solid var(--border);background:var(--raised);color:var(--accent);font-size:13px;font-weight:700;pointer-events:none;opacity:0;transition:opacity .2s;}#zoomTip.on{opacity:1;}
 #stZoom{font-size:inherit;color:inherit;padding:4px 5px;margin:-4px -3px;border-radius:5px;}#stZoom:hover,#stZoom.on{color:var(--accent);}#stZoom[hidden],#stZoomSep[hidden]{display:none;}
 #grid,#previewPane{touch-action:pan-x pan-y;}#rd{transform-origin:0 0;}
@@ -1145,7 +1146,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
 <div id="app" data-mode="write" class="sb-closed">
   <aside id="sidebar" aria-label="Sheets and folders">
     <div class="sb-top">
-      <div class="brand"><span class="pr">❯</span>Tabula<span class="cursor">▍</span><span class="ver">v3.7</span></div>
+      <div class="brand"><span class="pr">❯</span>Tabula<span class="cursor">▍</span><span class="ver">v3.8</span></div>
       <button id="sbClose" class="ib" aria-label="Close sidebar"></button>
     </div>
     <div class="sb-tools">
@@ -1429,7 +1430,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
     <button class="menu-row" id="setExportPDF" type="button"><span id="setPdfIco"></span><span class="mlab">Export all sheets as PDF</span></button>
     <div class="pop-div"></div>
     <button class="menu-row" id="setReset" type="button"><span id="setResetIco"></span><span class="mlab">Reset preferences</span></button>
-    <div class="pop-foot" id="setStats">Tabula v3.7 · sheets stored in GitHub</div>
+    <div class="pop-foot" id="setStats">Tabula v3.8 · sheets stored in GitHub</div>
   </div>
 </div>
 <div id="popSheet" class="pop" hidden></div>
@@ -1457,6 +1458,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
   </div>
 </div>
 
+<div id="zoomPad" aria-hidden="true" hidden><i></i></div>
 <div id="zoomTip" aria-hidden="true"></div>
 <button id="focusExit" type="button" aria-label="Exit full screen" title="Exit (Esc)"></button>
 <div id="toasts" role="status" aria-live="polite"></div>
@@ -1647,7 +1649,7 @@ function ensureWebFonts(){
 }
 
 /* ============================== STATE ============================== */
-const KEY="tabula.v1",VERSION="v3.7";
+const KEY="tabula.v1",VERSION="v3.8";
 const DEF_PREFS={theme:"midnight",mode:"write",fontSize:15,lineNumbers:true,gridLines:true,crt:true,sound:true,type:false,mixAudio:true,sort:"edited",filter:"folder",font:"sf",lastFolder:null,readMargin:3,pdf:{},myCols:[],edW:0,zw:1,zr:1};
 let sheets=[],folders=[],activeId=null,prefs={...DEF_PREFS},storageOK=true;
 const ui={query:"",folderId:null,selectMode:false,selection:new Set(),sbOpen:window.innerWidth>=900,mode:"write",slices:{},fns:false,fnGroup:"Sums & statistics",focus:false,setTab:"appearance"};
@@ -4174,7 +4176,7 @@ function wireGrid(){
   $("fxOk").addEventListener("click",()=>commitEdit(0,0));$("fxNo").addEventListener("click",()=>cancelEdit());
   document.addEventListener("keydown",gridKey);
   /* a click on an empty part of the window, away from the cells and the controls, lets go of the selection too */
-  const KEEP="#grid,#formatbar,#fxbar,#pickBar,.pop,#dlgWrap,#pdfWrap,#gate,#toasts,.toast,button,input,select,textarea,a,label,[role=button],[role=separator]";let away=false;
+  const KEEP="#grid,#zoomPad,#formatbar,#fxbar,#pickBar,.pop,#dlgWrap,#pdfWrap,#gate,#toasts,.toast,button,input,select,textarea,a,label,[role=button],[role=separator]";let away=false;
   const isAway=e=>!!(S&&ui.mode==="write"&&!ui.fns&&e.target.closest&&!e.target.closest(KEEP));
   document.addEventListener("pointerdown",e=>{away=!curPop&&!e.button&&isAway(e);},true);
   document.addEventListener("click",e=>{if(away&&isAway(e))deselect();away=false;});
@@ -4337,7 +4339,9 @@ function zPoint(x,y){
 }
 function readZoom(){const z=zClamp(+prefs.zr),rd=$("rd"),s=rd.style;s.transform=z===1?"":`scale(${z})`;s.width=z<1?100/z+"%":"";s.marginBottom=z===1?"":rd.offsetHeight*(z-1)+"px";}
 /* zoom so that the place p comes to lie at x, y */
-function setZoom(z,x,y,p=zPoint(x,y)){
+let ZAT=null;   /* scrolling comes in small steps: they all keep to the place the first one began at */
+function zHold(x,y){const t=performance.now(),k=zKey()+activeId;if(!ZAT||ZAT.k!==k||t-ZAT.t>400||Math.hypot(x-ZAT.x,y-ZAT.y)>3)ZAT={k,x,y,p:zPoint(x,y)};ZAT.t=t;return ZAT.p;}
+function setZoom(z,x,y,p=zHold(x,y)){
   if(!zOK())return;z=zSnap(z);const same=z===zNow();
   if(same&&!PINCH)return;
   prefs[zKey()]=z;
@@ -4351,13 +4355,48 @@ function setZoom(z,x,y,p=zPoint(x,y)){
   syncZoom();const t=$("zoomTip");t.textContent=Math.round(z*100)+"%";t.classList.add("on");clearTimeout(ztT);ztT=setTimeout(()=>t.classList.remove("on"),800);
   markDirty();
 }
+/* iPad: scrolling on a trackpad may come without word of the Shift key, or without wheel events at all. So the key
+   itself is followed, and while it is down an unseen pad lies over the sheet: the pad is scrolled, and that zooms */
+let SHIFT=false;
+const wantsPad=()=>"ongesturestart"in window&&navigator.maxTouchPoints>0;
+function setShift(on){if(on!==SHIFT){SHIFT=on;syncPad();}}
+function wirePad(){
+  const pad=$("zoomPad"),MID=20000;let sx=0,sy=0,raw=1,at=null,raf=0,idle=0;
+  const centre=()=>{pad.scrollLeft=pad.scrollTop=MID;sx=pad.scrollLeft;sy=pad.scrollTop;};
+  syncPad=()=>{
+    const on=SHIFT&&wantsPad()&&zOK()&&!ED&&!curPop&&dlgWrap.hidden;if(on===!pad.hidden)return;
+    pad.hidden=!on;clearTimeout(idle);if(!on)return;
+    const r=(ui.mode==="read"?previewPane:gridEl).getBoundingClientRect();pad.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;centre();
+  };
+  pad.addEventListener("scroll",()=>{
+    const dx=pad.scrollLeft-sx,dy=pad.scrollTop-sy,d=Math.abs(dy)>=Math.abs(dx)?dy:dx;sx+=dx;sy+=dy;if(!d||pad.hidden)return;
+    if(!zOK()){syncPad();return;}
+    clearTimeout(idle);idle=setTimeout(centre,400);
+    if(!raf&&zSnap(raw)!==zNow())raw=zNow();raw=zClamp(raw*Math.exp(-Math.max(-.2,Math.min(.2,d*.002))));
+    if(!raf)raf=requestAnimationFrame(()=>{raf=0;const r=pad.getBoundingClientRect(),in_=at&&at[0]>=r.left&&at[0]<=r.right&&at[1]>=r.top&&at[1]<=r.bottom;setZoom(raw,...(in_?at:[r.left+r.width/2,r.top+r.height/2]));});
+  },{passive:true});
+  /* a click with Shift still reaches the cells below */
+  const pass=e=>{pad.classList.add("off");const t=document.elementFromPoint(e.clientX,e.clientY);if(t)t.dispatchEvent(new e.constructor(e.type,{bubbles:true,cancelable:true,view:window,clientX:e.clientX,clientY:e.clientY,button:e.button,buttons:e.buttons,shiftKey:e.shiftKey||SHIFT,ctrlKey:e.ctrlKey,metaKey:e.metaKey,altKey:e.altKey,pointerId:e.pointerId,pointerType:e.pointerType,isPrimary:e.isPrimary}));};
+  const back=()=>setTimeout(()=>pad.classList.remove("off"),0);
+  pad.addEventListener("pointerdown",e=>{if(e.pointerType!=="touch")pass(e);});
+  pad.addEventListener("click",e=>{if(e.pointerType==="touch"){pass(e);back();}});
+  pad.addEventListener("mousedown",e=>e.preventDefault());pad.addEventListener("contextmenu",e=>{e.preventDefault();pass(e);back();});pad.addEventListener("gesturestart",e=>e.preventDefault());
+  window.addEventListener("pointerup",back,true);window.addEventListener("pointercancel",back,true);
+  window.addEventListener("keydown",e=>setShift(e.key==="Shift"||e.shiftKey),true);
+  window.addEventListener("keyup",e=>setShift(e.key!=="Shift"&&e.shiftKey),true);
+  window.addEventListener("pointermove",e=>{if(e.pointerType!=="touch")at=[e.clientX,e.clientY];if(e.shiftKey)setShift(true);},{capture:true,passive:true});
+  window.addEventListener("pointerdown",e=>{if(!e.shiftKey&&e.pointerType!=="touch"&&e.isTrusted&&e.target!==pad)setShift(false);},true);
+  window.addEventListener("blur",()=>setShift(false));document.addEventListener("visibilitychange",()=>setShift(false));
+}
+let syncPad=()=>{};
 function wireZoom(){
+  wirePad();
   new ResizeObserver(()=>{if(ui.mode==="read"&&zClamp(+prefs.zr)!==1)readZoom();}).observe($("rd"));
   for(const el of[gridEl,previewPane]){
     /* Shift and the wheel; a pinch on a trackpad arrives as Ctrl and the wheel */
     let raw=0,rawT=0,raf=0,at=null;
     el.addEventListener("wheel",e=>{
-      if(!(e.shiftKey||e.ctrlKey)||!zOK())return;e.preventDefault();
+      if(!(e.shiftKey||e.ctrlKey||SHIFT)||!zOK())return;e.preventDefault();
       const d=(e.deltaY||e.deltaX)*(e.deltaMode===1?33:e.deltaMode===2?400:1),t=performance.now();
       if(!raf&&(t-rawT>400||zSnap(raw)!==zNow()))raw=zNow();rawT=t;raw=zClamp(raw*Math.exp(-Math.max(-.2,Math.min(.2,d*(e.ctrlKey?.01:.001)))));at=[e.clientX,e.clientY];
       if(!raf)raf=requestAnimationFrame(()=>{raf=0;setZoom(raw,...at);});
@@ -5791,7 +5830,7 @@ function moveThumb(){
   segThumb.style.width=btn.offsetWidth+"px";
 }
 function segActive(){
-  syncZoom();
+  syncZoom();syncPad();
   segBtns.forEach(b=>b.classList.toggle("active",!ui.fns&&b.dataset.mode===ui.mode));
   $("btnFns").classList.toggle("active",ui.fns);$("btnFns").setAttribute("aria-pressed",ui.fns);
   moveThumb();

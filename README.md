@@ -1,5 +1,8 @@
 # Tabula
 
+**New in v3.8:**
+- Fixed: holding `Shift` and scrolling didn't zoom on an iPad with a Magic Keyboard.
+
 **New in v3.7:** **Zoom in Edit and Read.**
 - Pinch with two fingers, or hold `Shift` and scroll. The percentage in the bar at the bottom takes you back to 100%.
 - The **Show hidden cells** button beside a sheet is gone. The same command is still in the crop menu and in **Cells**.
