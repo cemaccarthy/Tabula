@@ -1,5 +1,9 @@
 # Tabula
 
+**New in v3.4:** **Choose which empty cells to hide.**
+- Pick the first column to hide, the first row to hide, or both. Everything after it is hidden in Edit.
+- Update Tabula on every device before you use this. An older version can remove the choice when it saves.
+
 **New in v3.3:** **Cut off the empty cells around a finished sheet.**
 - **Cut off empty cells** hides the unused rows and columns in Edit. **Bring back empty cells** shows them again at any time.
 - **Reset page** on the PDF export page puts its arrangement and settings back to how they were at first.
@@ -92,7 +96,7 @@ As in mdnotes, up to **three** repositories can be linked, and you switch betwee
 | Use your own colours | The fill or text colour button, then **+** under **Your colours**, or write a code such as `#ff8800`. **Remove** takes one off the list; cells that use it keep it. |
 | Change the lines between cells | The button with three lines, then **Selected cells** or **Whole sheet**, the **sides**, a thickness and a colour. The thickness is a number: 0 hides the line, 1 is the usual line, 10 is the thickest. Tap one side to change only that one, and more sides to add them. Lines set for single cells win over those of the row, column or sheet. |
 | Arrange a PDF by hand | On the export page, tap the dashboard or the table, then drag it, or drag a corner |
-| Cut off empty rows and columns | The crop button, next to **Headers & footers**, or **Cells** → **Cut off empty cells**. It keeps everything with content, a fill or lines. Inserting a row or column at the end still works. Tap the button again, or **Bring back empty cells** below the sheet, for endless cells. It is saved with the sheet and changes no content. |
+| Hide empty rows and columns | The crop button, next to **Headers & footers**. Write the first column to hide, the first row, or both, and turn its switch on. Or select a whole column or row, then **Cells** → **Hide from column…** or **Hide from row…**. Rows and columns with content always stay, but empty ones with only a fill or lines can be hidden. Inserting a row or column at the end still works. **Show hidden cells** brings everything back. It is saved with the sheet and changes no content. |
 | Merge cells | Select them, then **Merge** (next to Chart). Press it again to split them. Only the first value is kept. |
 | Make a chart | Select a table, or any cell in it, then **Chart** |
 | Export a PDF | The PDF button or `⌘⇧P` |
@@ -173,7 +177,7 @@ There are 95, listed with examples in the **Functions** tab:
 |---|---|
 | A folder | A folder. An empty one gets a hidden `.gitkeep` file. |
 | A sheet | A `.csv` file. Formulas are kept as you typed them (`=SUM(A1:A9)`). |
-| Colours, cell lines, number formats, column widths, header rows, footer columns, merged cells, charts, the numbers typed into them, the dashboard style, the places on a PDF, and whether empty cells are cut off | `.tabula.json` at the top of the master folder |
+| Colours, cell lines, number formats, column widths, header rows, footer columns, merged cells, charts, the numbers typed into them, the dashboard style, the places on a PDF, and which empty cells are hidden | `.tabula.json` at the top of the master folder |
 | Pins, manual order, dates | `.tabula.json` too |
 | Deleting a sheet | The file is removed. It can still be recovered from the repository's history. |
 

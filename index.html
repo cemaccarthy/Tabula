@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Tabula — a spreadsheet console for iPad  ·  v3.3
+  Tabula — a spreadsheet console for iPad  ·  v3.4
   ─────────────────────────────────────────────────────────────
   INSTALL (GitHub Pages + iPad Home Screen):
   1. Repo → Settings → Pages → Deploy from branch → / root.
@@ -1104,6 +1104,9 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
 .no-t{border-top:0 !important;}.no-b{border-bottom:0 !important;}.no-l{border-left:0 !important;}.no-r{border-right:0 !important;}
 #gMore{position:absolute;z-index:1;white-space:nowrap;}
 
+#popTrim{width:290px;}.tr-in{width:64px;text-align:center;font-family:var(--mono);font-size:16px;color:var(--text);background:var(--raised);border:1px solid var(--border);border-radius:8px;padding:4px;text-transform:uppercase;}.tr-in:focus{border-color:var(--accent);outline:none;}
+@media (hover:hover){.tr-in{font-size:12px;}}.tr-hint{padding:4px 10px 8px;font-size:11px;line-height:1.5;color:var(--muted);}
+
 /* ---------- responsive ---------- */
 @media (max-width:899.98px){
   #sidebar{position:fixed;left:0;top:0;bottom:0;z-index:60;width:min(320px,86vw);margin-left:0 !important;transform:translateX(0);transition:transform .24s ease;padding-top:env(safe-area-inset-top);box-shadow:14px 0 44px rgba(0,0,0,.4);}
@@ -1138,7 +1141,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
 <div id="app" data-mode="write" class="sb-closed">
   <aside id="sidebar" aria-label="Sheets and folders">
     <div class="sb-top">
-      <div class="brand"><span class="pr">❯</span>Tabula<span class="cursor">▍</span><span class="ver">v3.3</span></div>
+      <div class="brand"><span class="pr">❯</span>Tabula<span class="cursor">▍</span><span class="ver">v3.4</span></div>
       <button id="sbClose" class="ib" aria-label="Close sidebar"></button>
     </div>
     <div class="sb-tools">
@@ -1236,7 +1239,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
       <button class="fb fb-ic" data-cmd="merge" title="Merge the selected cells, or split them again" aria-label="Merge cells"></button>
       <button class="fb fb-ic" data-cmd="cells" title="Insert, delete, sort, fill…" aria-label="Rows, columns and cells"><span class="fbi"></span><span>Cells</span></button>
       <button class="fb fb-ic" data-cmd="head" title="Header rows and footer columns: bold, and always in view" aria-label="Headers and footers"></button>
-      <button class="fb fb-ic" data-cmd="trim" title="Cut off the empty rows and columns, or bring them back" aria-label="Cut off empty cells"></button>
+      <button class="fb fb-ic" data-cmd="trim" title="Hide empty rows and columns" aria-label="Hide empty cells"></button>
       <button class="fb fb-ic" data-cmd="sum" title="Add up the numbers above" aria-label="Sum"></button>
     </div>
 
@@ -1255,7 +1258,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
             <div id="gTop" hidden></div>
             <div id="gLeft"></div>
             <div id="gCells"></div>
-            <button id="gMore" class="mini" type="button" hidden>Bring back empty cells</button>
+            <button id="gMore" class="mini" type="button" hidden>Show hidden cells</button>
             <div id="selBox"><i id="fillDot"></i></div>
             <textarea id="cellEd" hidden rows="1" aria-label="Edit cell" autocorrect="off" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
           </div>
@@ -1328,7 +1331,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
     <dd><code>$A$1</code> stays put when the formula is copied; <b>F4</b> switches the dollars.</dd>
     <dd>Every function is in the <b>Functions</b> tab at the top.</dd>
     <dt>Empty cells</dt>
-    <dd>The crop button, next to Headers &amp; footers, cuts off the empty rows and columns around a finished sheet. Tap it again, or <b>Bring back empty cells</b> below the sheet, to get them back.</dd>
+    <dd>The crop button, next to Headers &amp; footers, hides empty cells. Choose the first <b>column</b> to hide, the first <b>row</b> to hide, or both. <b>Show hidden cells</b> brings them all back.</dd>
     <dt>Colours &amp; lines</dt>
     <dd>The fill and text colour buttons offer the theme’s colours, and below them <b>your colours</b>: tap + for any colour, or write its code. They are kept on this device, and in the sheets that use them.</dd>
     <dd>The button with three lines changes the lines between cells, for the selected cells or the whole sheet. Pick the <b>sides</b> first: all, the outline, the inside, or single sides. Then pick a <b>number</b> for the thickness, from 0 (hidden) and 1 (usual) to 10, and a colour.</dd>
@@ -1419,7 +1422,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
     <button class="menu-row" id="setExportPDF" type="button"><span id="setPdfIco"></span><span class="mlab">Export all sheets as PDF</span></button>
     <div class="pop-div"></div>
     <button class="menu-row" id="setReset" type="button"><span id="setResetIco"></span><span class="mlab">Reset preferences</span></button>
-    <div class="pop-foot" id="setStats">Tabula v3.3 · sheets stored in GitHub</div>
+    <div class="pop-foot" id="setStats">Tabula v3.4 · sheets stored in GitHub</div>
   </div>
 </div>
 <div id="popSheet" class="pop" hidden></div>
@@ -1428,6 +1431,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
 <div id="popCells" class="pop" hidden></div>
 <div id="popColour" class="pop" hidden></div>
 <div id="popHeads" class="pop" hidden></div>
+<div id="popTrim" class="pop" hidden></div>
 
 <div id="gate" hidden>
   <div id="gateTitle"></div>
@@ -1635,7 +1639,7 @@ function ensureWebFonts(){
 }
 
 /* ============================== STATE ============================== */
-const KEY="tabula.v1",VERSION="v3.3";
+const KEY="tabula.v1",VERSION="v3.4";
 const DEF_PREFS={theme:"midnight",mode:"write",fontSize:15,lineNumbers:true,gridLines:true,crt:true,sound:true,type:false,mixAudio:true,sort:"edited",filter:"folder",font:"sf",lastFolder:null,readMargin:3,pdf:{},myCols:[],edW:0};
 let sheets=[],folders=[],activeId=null,prefs={...DEF_PREFS},storageOK=true;
 const ui={query:"",folderId:null,selectMode:false,selection:new Set(),sbOpen:window.innerWidth>=900,mode:"write",slices:{},fns:false,fnGroup:"Sums & statistics",focus:false,setTab:"appearance"};
@@ -1858,7 +1862,7 @@ function ghMetaText(){
     order[rel]=n.order||0;
     times[rel]=[Math.round((n.created||0)/1000),Math.round((n.updated||0)/1000)];
     if(!lookIsEmpty(n.look)){
-      const L=n.look,l={};if(L.trim)l.trim={c:L.trim.c,r:L.trim.r};if(L.head)l.head=L.head>1?L.head:true;if(L.side)l.side=L.side;
+      const L=n.look,l={};if(L.trim)l.trim=so(L.trim);if(L.head)l.head=L.head>1?L.head:true;if(L.side)l.side=L.side;
       if(Object.keys(L.cols).length)l.cols=so(L.cols);
       if(Object.keys(L.cells).length)l.cells=so(L.cells);
       if(Object.keys(L.merges||{}).length)l.merges=so(L.merges);
@@ -3150,7 +3154,7 @@ const hlOf=(H,k)=>own(k)?{bg:k,fg:inkOn(k),ink:k}:H[k];
 function cleanLook(l){
   const o=emptyLook();if(!l||typeof l!=="object")return o;
   const many=(v,m)=>v===true?1:Number.isFinite(+v)?Math.max(0,Math.min(m,Math.floor(+v))):0;o.head=many(l.head,HEAD_MAX);o.side=many(l.side,SIDE_MAX);
-  if(l.trim&&l.trim.r>=1&&l.trim.c>=1)o.trim={r:Math.min(MAXR,Math.floor(l.trim.r)),c:Math.min(MAXC,Math.floor(l.trim.c))};
+  if(l.trim){const t={};if(l.trim.r>=1)t.r=Math.min(MAXR,Math.floor(l.trim.r));if(l.trim.c>=1)t.c=Math.min(MAXC,Math.floor(l.trim.c));if(t.r||t.c)o.trim=t;}
   for(const k in l.cols||{})if(/^[A-Z]{1,3}$/.test(k)&&+l.cols[k]>0)o.cols[k]=Math.min(900,Math.max(36,Math.round(+l.cols[k])));
   const okv={b:x=>+!!x,i:x=>+!!x,u:x=>+!!x,s:x=>+!!x,al:x=>["l","c","r"].includes(x)?x:null,nf:x=>NFS[x]?x:null,cur:x=>/^[$€£¥]$/.test(x)?x:null,
     dp:x=>Number.isInteger(x)&&x>=0&&x<=10?x:null,bg:okCol,fg:okCol,};for(const s of"trbl"){okv["w"+s]=x=>Number.isInteger(x)&&x>=-1&&x<=LW_MAX?x:null;okv["c"+s]=okCol;}
@@ -3196,27 +3200,45 @@ function loadS(n){
   recalc();
 }
 function recalc(){S.mg=mergeList(S.look);S.used=usedSize(S.rows);S.calc=makeCalc(S.rows);S.calc.head=S.look.head;
-  const T=S.look.trim;
-  if(T){   /* the empty cells around the sheet are cut off. New content beyond the edge still shows */
-    S.nR=Math.max(T.r,S.used.h);S.nC=Math.max(T.c,S.used.w);const s=S.sel;for(const k of["ar","fr"])s[k]=Math.min(s[k],S.nR-1);for(const k of["ac","fc"])s[k]=Math.min(s[k],S.nC-1);if(s.box&&(s.box.r2>=S.nR||s.box.c2>=S.nC))s.box=null;
-  }else{S.nR=Math.min(MAXR,Math.max(100,S.used.h+40,S.growR));S.nC=Math.min(MAXC,Math.max(26,S.used.w+4,S.growC));}
+  const T=S.look.trim||{};   /* rows and columns can be hidden from a place on. New content beyond it still shows */
+  S.nR=T.r?Math.max(T.r,S.used.h):Math.min(MAXR,Math.max(100,S.used.h+40,S.growR));S.nC=T.c?Math.max(T.c,S.used.w):Math.min(MAXC,Math.max(26,S.used.w+4,S.growC));
+  if(T.r||T.c){const s=S.sel;for(const k of["ar","fr"])s[k]=Math.min(s[k],S.nR-1);for(const k of["ac","fc"])s[k]=Math.min(s[k],S.nC-1);if(s.box&&(s.box.r2>=S.nR||s.box.c2>=S.nC))s.box=null;}
   layout();}
-/* how much of the sheet has something to show: content, merged cells, fills and lines, and text that runs on past its cell */
-function shownSize(){
-  let h=Math.max(1,S.used.h,S.look.head),w=Math.max(1,S.used.w,S.look.side);
-  for(const m of S.mg){h=Math.max(h,m.r2+1);w=Math.max(w,m.c2+1);}
-  for(const k in S.look.cells){const p=/^[A-Z]+\d+$/.test(k)&&parseRef(k),f=S.look.cells[k];if(p&&(f.bg||anyLine(f))){h=Math.max(h,p.r+1);w=Math.max(w,p.c+1);}}
-  const w0=w;
-  for(let r=0;r<Math.min(S.used.h,5000);r++){let c=w0-1;while(c>=0&&!rawAt(r,c))c--;if(c<0||mergeAt(r,c))continue;
-    const x=cellView(r,c);if(!x||!x.t||x.num||x.al!=="l"||x.f&&x.f.bg)continue;let room=-13,e=c;const need=Math.min(oneLine(x.t).length*G.ch,1200);while(e<MAXC-1&&(room+=colW(e))<need)e++;w=Math.max(w,e+1);}
-  return{r:h,c:w};
+/* ---- hiding empty cells ----
+   look.trim says how many rows, r, and how many columns, c, are left; either can be missing. Cells with
+   something in them are never hidden: at least this many rows or columns stay */
+function keepSize(k){let n=Math.max(1,k==="r"?S.used.h:S.used.w,k==="r"?S.look.head:S.look.side);for(const m of S.mg)n=Math.max(n,(k==="r"?m.r2:m.c2)+1);return n;}
+const edgeName=(k,i)=>k==="r"?String(i+1):colName(i);
+/* hide the row or column i and everything after it; null shows them again */
+function setTrim(k,i){
+  if(!S)return;if(ED)commitEdit(0,0);const T={...S.look.trim};
+  if(i==null)delete T[k];
+  else{const n=keepSize(k),max=(k==="r"?MAXR:MAXC)-1,to=Math.max(n,Math.min(max,i));T[k]=to;
+    if(to>i)toast(`Only empty ${k==="r"?"rows":"columns"} can be hidden, so this starts at ${k==="r"?"row":"column"} ${edgeName(k,to)}`,{icon:IC.info,dur:3600});}
+  applyTrim(T);
 }
-function setTrim(on){
-  if(!S)return;if(ED)commitEdit(0,0);
-  if(on&&!S.used.h){toast("There’s nothing on this sheet yet",{icon:IC.info,dur:2600});return;}
-  edit(()=>{S.look.trim=on?shownSize():null;});S.growR=S.growC=0;recalc();
-  if(on)gridEl.scrollTop=gridEl.scrollLeft=0;
+function applyTrim(T){
+  const R=selR();if(!("r"in T))S.growR=0;if(!("c"in T))S.growC=0;
+  edit(()=>{S.look.trim=Object.keys(T).length?T:null;});recalc();
+  /* a selection that is now hidden moves to the nearest cell that isn't */
+  if(R.r2>=S.nR||R.c2>=S.nC){const r=Math.min(R.r1,S.nR-1),c=Math.min(R.c1,S.nC-1),m=mergeAt(r,c)||{r1:r,c1:c};S.sel={ar:m.r1,ac:m.c1,fr:m.r1,fc:m.c1,full:null};}
   renderGrid();syncFx();updatePos();syncBar();sfx("toggle");
+}
+const showAll=()=>applyTrim({});
+function buildTrimPop(from){
+  const T=S.look.trim||{},R=from||selR(),pop=$("popTrim"),f=S.sel.full;
+  /* what to begin with: the choice made before, else what is selected if it's empty, else the first empty one */
+  const first=k=>{if(T[k]!=null)return T[k];const n=keepSize(k),v=k==="r"?R.r1:R.c1;return(k==="r"?f==="col"||f==="all":f==="row"||f==="all")||v<n?n:v;};
+  const row=(k,l,ex)=>`<div class="set-row"><span class="slab">${l}<small>${ex}</small></span><input class="tr-in" type="text" data-k="${k}" value="${edgeName(k,first(k))}" ${k==="r"?'inputmode="numeric" maxlength="6"':'maxlength="3" autocapitalize="characters"'} autocomplete="off" autocorrect="off" spellcheck="false" aria-label="First ${k==="r"?"row":"column"} to hide"><label class="switch"><input type="checkbox" data-t="${k}" aria-label="Hide ${k==="r"?"rows":"columns"}"${T[k]!=null?" checked":""}><i></i></label></div>`;
+  pop.innerHTML=`<div class="pop-title">HIDE EMPTY CELLS</div>${row("c","Hide columns from","this one and all after it")}${row("r","Hide rows from","this one and all below it")}<p class="tr-hint">Use either one, or both. Cells with something in them always stay.</p>`+(S.look.trim?`<div class="pop-div"></div><button class="menu-row" type="button" data-show>${IC.undo}<span class="mlab">Show hidden cells</span></button>`:"");
+  const read=k=>{const v=pop.querySelector(`.tr-in[data-k=${k}]`).value.trim();const i=k==="r"?(/^\d+$/.test(v)?+v-1:-1):(/^[a-z]{1,3}$/i.test(v)?colIdx(v):-1);
+    if(i<0){toast(k==="r"?"Write a row number, like 12":"Write a column letter, like H",{kind:"danger",icon:IC.warn,dur:2600});sfx("error");return null;}return i;};
+  const go=k=>{const i=read(k);if(i!=null)setTrim(k,i);buildTrimPop(R);};
+  pop.querySelectorAll("[data-t]").forEach(x=>x.addEventListener("change",()=>{const k=x.dataset.t;if(x.checked)go(k);else{setTrim(k,null);buildTrimPop(R);}}));
+  pop.querySelectorAll(".tr-in").forEach(x=>{const k=x.dataset.k;
+    x.addEventListener("change",()=>{if((S.look.trim||{})[k]!=null)go(k);});
+    x.addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Enter"){e.preventDefault();go(k);}else if(e.key==="Escape")closePop();});});
+  const sh=pop.querySelector("[data-show]");if(sh)sh.addEventListener("click",()=>{closePop();showAll();focusGrid();});
 }
 const rawAt=(r,c)=>S.calc.raw(r,c);
 function setRaw(r,c,v){
@@ -3423,7 +3445,7 @@ function renderGrid(){
   gLeft.innerHTML=nums+side(G.r1,G.r2,(G.r1-hr)*G.rh);gCells.innerHTML=cells+mergedHTML(R,{r1:G.r1,r2:G.r2,c1:G.c1,c2:G.c2},topOf);
   if(!hr)gTop.innerHTML="";else{let a="",b="";for(let r=0;r<hr;r++){a+=num(r,r*G.rh);b+=rowHTML(r,r*G.rh,R);}
     gTop.innerHTML=`<div class="g-tl">${a+side(0,hr-1,0)}</div><div class="g-tc">${b+mergedHTML(R,{r1:0,r2:hr-1,c1:G.c1,c2:G.c2},r=>r*G.rh)}</div>`;}
-  gMore.hidden=!S.look.trim;if(S.look.trim)gMore.style.cssText=`top:${topOf(S.nR)+12}px;left:${sl+12}px`;
+  gMore.hidden=!S.look.trim;if(S.look.trim)gMore.style.cssText=S.look.trim.r?`top:${topOf(S.nR)+12}px;left:${sl+12}px`:`top:${st+G.hh+12}px;left:${G.gw+G.x[S.nC]+12}px`;
   drawSel();drawRefs();
   if(ED)placeEd();
 }
@@ -3445,8 +3467,8 @@ function onGridScroll(){
     gridRaf=0;if(!S)return;
     /* more rows and columns appear as the end comes near */
     const e=gridEl;let grow=false;
-    if(e.scrollTop+e.clientHeight>G.hh+(S.nR-8)*G.rh&&S.nR<MAXR&&!S.look.trim){S.growR=Math.min(MAXR,S.nR+100);S.nR=S.growR;grow=true;}
-    if(e.scrollLeft+e.clientWidth>G.gw+G.x[S.nC]-60&&S.nC<MAXC&&e.scrollLeft>0&&!S.look.trim){S.growC=Math.min(MAXC,S.nC+10);S.nC=S.growC;grow=true;}
+    if(e.scrollTop+e.clientHeight>G.hh+(S.nR-8)*G.rh&&S.nR<MAXR&&!(S.look.trim&&S.look.trim.r)){S.growR=Math.min(MAXR,S.nR+100);S.nR=S.growR;grow=true;}
+    if(e.scrollLeft+e.clientWidth>G.gw+G.x[S.nC]-60&&S.nC<MAXC&&e.scrollLeft>0&&!(S.look.trim&&S.look.trim.c)){S.growC=Math.min(MAXC,S.nC+10);S.nC=S.growC;grow=true;}
     if(grow)layout();
     renderGrid();
   });
@@ -3462,8 +3484,8 @@ function scrollToCell(r,c){
 function select(r,c,{extend=false,full=null,scroll=true}={}){
   if(!S)return;
   r=Math.max(0,Math.min(MAXR-1,r));c=Math.max(0,Math.min(MAXC-1,c));
-  if(S.look.trim){r=Math.min(r,S.nR-1);c=Math.min(c,S.nC-1);}
-  else if(r>=S.nR-3||c>=S.nC-1){S.growR=Math.max(S.growR,Math.min(MAXR,r+40));S.growC=Math.max(S.growC,Math.min(MAXC,c+5));S.nR=Math.max(S.nR,S.growR);S.nC=Math.max(S.nC,S.growC);layout();}
+  const T=S.look.trim||{};if(T.r)r=Math.min(r,S.nR-1);if(T.c)c=Math.min(c,S.nC-1);
+  if(!T.r&&r>=S.nR-3||!T.c&&c>=S.nC-1){if(!T.r){S.growR=Math.max(S.growR,Math.min(MAXR,r+40));S.nR=Math.max(S.nR,S.growR);}if(!T.c){S.growC=Math.max(S.growC,Math.min(MAXC,c+5));S.nC=Math.max(S.nC,S.growC);}layout();}
   if(!full&&!extend){const m=mergeAt(r,c);if(m){r=m.r1;c=m.c1;}}
   const s=S.sel;
   if(extend){s.box=null;s.fr=r;s.fc=c;if(full)s.full=full;}else S.sel={ar:r,ac:c,fr:r,fc:c,full};
@@ -3906,7 +3928,9 @@ function buildCellsMenu(){
   add(IC.merge,S.mg.some(m=>meets(m,R))?"Unmerge cells":"Merge cells",toggleMerge);
   add(IC.chart,"Make a chart",()=>addChart());
   add(IC.cols,`Fit column width`,()=>{const u=selUsed();autoFit(u.c1,Math.max(u.c1,u.c2));});line();
-  add(IC.crop,S.look.trim?"Bring back empty cells":"Cut off empty cells",()=>setTrim(!S.look.trim));
+  if(f==="col")add(IC.crop,`Hide from column ${colName(R.c1)} on`,()=>setTrim("c",R.c1));else if(f==="row")add(IC.crop,`Hide from row ${R.r1+1} on`,()=>setTrim("r",R.r1));
+  else add(IC.crop,"Hide empty cells…",()=>{buildTrimPop();openPop($("popTrim"),document.querySelector('#formatbar [data-cmd="trim"]'),"left");});
+  if(S.look.trim)add(IC.undo,"Show hidden cells",showAll);
   add(IC.undo,"Clear formatting",()=>edit(()=>{putLines({w:0,c:0},{t:1,r:1,b:1,l:1,h:1,v:1});putFmt({b:0,i:0,u:0,s:0,al:null,nf:"auto",cur:null,dp:null,bg:0,fg:0,...NO_LINES});})&&syncBar());
   add(IC.eraser,"Clear contents",clearSel,"⌫");
   if(f!=="col"&&f!=="all")add(IC.trash,`Delete ${many(nr,"row")}`,()=>removeAt("r"),"",true);
@@ -3977,7 +4001,7 @@ function runCmd(cmd,b){
   else if(cmd==="dp+")stepDp(1);else if(cmd==="dp-")stepDp(-1);
   else if(cmd==="sum"){autoSum();return;}
   else if(cmd==="head"){if(ED)commitEdit(0,0);buildHeadsPop();openPop(popHeads,b,"left");return;}
-  else if(cmd==="trim")setTrim(!S.look.trim);
+  else if(cmd==="trim"){if(ED)commitEdit(0,0);buildTrimPop();openPop($("popTrim"),b,"left");return;}
   else if(cmd==="merge")toggleMerge();
   else if(cmd==="chart"){addChart();return;}
   else if(cmd==="cells"){openCellsMenu(b,"left");return;}
@@ -4001,7 +4025,7 @@ function hitCell(e){
   if(vy<G.hh)o.zone=vx<G.gw?"all":"col";else if(vx<G.gw)o.zone="row";else o.zone="cell";
   if(vy>=G.hh&&vy<G.hh+G.hr*G.rh)o.r=Math.floor((vy-G.hh)/G.rh);
   if(o.zone==="cell"){const m=mergeAt(o.r,o.c);if(m){o.r=m.r1;o.c=m.c1;}}
-  if(S.look.trim&&(x>=G.x[S.nC]||y>=S.nR*G.rh)&&!(vy<G.hh&&vx<G.gw)){o.zone=null;o.out=true;}   /* past the edge of a sheet that is cut off */
+  if(S.look.trim&&(S.look.trim.c&&x>=G.x[S.nC]||S.look.trim.r&&y>=S.nR*G.rh)&&!(vy<G.hh&&vx<G.gw)){o.zone=null;o.out=true;}   /* past the edge of a sheet that is cut off */
   if(vx>gridEl.clientWidth||vy>gridEl.clientHeight)o.zone=null;   /* on a scrollbar */
   return o;
 }
@@ -4040,7 +4064,7 @@ function tapAt(o,{shift=false,touch=false}={}){
   select(o.r,o.c,{extend:shift});focusGrid();return"cell";
 }
 function wireGrid(){
-  gMore.addEventListener("click",()=>{setTrim(false);focusGrid();});
+  gMore.addEventListener("click",()=>{showAll();focusGrid();});
   gridEl.addEventListener("scroll",onGridScroll,{passive:true});
   gridEl.addEventListener("mousedown",e=>{if(ED&&e.target!==cellEd)e.preventDefault();});   /* the cell being written keeps the keyboard */
   gridEl.addEventListener("pointerdown",e=>{
