@@ -1,5 +1,13 @@
 # Tabula
 
+**New in v3.1:** **Your own colours, lines between cells, and timelines with several times in a row.**
+- **Your colours**: fill and text can use any colour, beside the theme's own.
+- **Cell lines**: choose the colour and thickness of the lines between cells, for the selected cells or the whole sheet. They show in Edit, Read and the PDF.
+- **Timelines** can have several starts and ends in one row.
+- **The dashboard's settings panel** can be made wider or narrower by dragging its edge.
+- Fixed: the button that adds a series to a typed chart showed code instead of its name.
+- Update Tabula on every device before you use these. An older version can remove them when it saves.
+
 **New in v3.0:** **Spreadsheet and dashboard on one page, dashboard styles, and far more settings for every chart.**
 - **Read** and the **PDF** can show the dashboard and the table together: above, below or side by side.
 - **Style…** in Dashboard changes the look of all cards at once, with 9 styles and 9 colour sets.
@@ -70,6 +78,8 @@ As in mdnotes, up to **three** repositories can be linked, and you switch betwee
 | Keep rows at the top in view | The **Headers & footers** button (a table with a filled top), then set **Header rows** |
 | Keep columns on the left in view | The same button, then set **Footer columns** |
 | See a clean table, with its dashboard | **Read**. The small buttons at the top choose where each goes |
+| Use your own colours | The fill or text colour button, then **+** under **Your colours**, or write a code such as `#ff8800`. **Remove** takes one off the list; cells that use it keep it. |
+| Change the lines between cells | The button with three lines, then **Selected cells** or **Whole sheet**, a thickness and a colour. Where two cells share a line, a style on the cell itself wins over its row, column or sheet; otherwise the thicker line wins. |
 | Merge cells | Select them, then **Merge** (next to Chart). Press it again to split them. Only the first value is kept. |
 | Make a chart | Select a table, or any cell in it, then **Chart** |
 | Export a PDF | The PDF button or `⌘⇧P` |
@@ -105,11 +115,14 @@ A chart gets its numbers in one of two ways:
 - **A start and an end**: numbers or dates, and the step between the marks. Dates can count in days, weeks, months, quarters or years.
 - **My own labels**: enter how many and the first one. `January`, `Mon`, `Q3 2026`, `Week 1`, `2027` and `10` all carry on by themselves, and **Count by** changes the step. You can then rewrite any label. A bar's start and end can be a label, or its number in the list. Up to 100 labels.
 
+**Several times in one row.** Tap **+ Start & end** under the typed table to give each row another start and end, and leave the ones a row doesn't need empty. **+ Done, %** adds how much of the last one is done. In a spreadsheet, name the extra columns with the word Start and End, for example `Start 2` and `End 2`; a column named `Done` belongs to the pair before it.
+
 Other charts with named rows can have their own labels too. A row goes to the label with the same name; if none match, the rows are used in order.
 
 **The numbers' axis** can also have its own start, end and step, a name, and a line across at a value or at the average. Numbers can have text before and after them, such as `$` or ` kg`, and a set number of decimals.
 
 - Charts from the spreadsheet follow their cells, and keep pointing at them when you insert or delete rows and columns.
+- Drag the left edge of the settings panel to change its width, or double-click it for the usual width. On a phone the panel always fills the width.
 - On a card, the **pencil** opens its settings, the **grip** moves it and the **bottom right corner** resizes it. Point at or tap a mark to see its numbers.
 - **Style…** sets the look, colours and page layout of the whole dashboard. Each card can still be **filled** or **plain**, and have its own colours.
 - Filter buttons last until you close the app. They change which rows the charts use, not the results of formulas.
@@ -141,7 +154,7 @@ There are 95, listed with examples in the **Functions** tab:
 |---|---|
 | A folder | A folder. An empty one gets a hidden `.gitkeep` file. |
 | A sheet | A `.csv` file. Formulas are kept as you typed them (`=SUM(A1:A9)`). |
-| Colours, number formats, column widths, header rows, footer columns, merged cells, charts, the numbers typed into them and the dashboard style | `.tabula.json` at the top of the master folder |
+| Colours, cell lines, number formats, column widths, header rows, footer columns, merged cells, charts, the numbers typed into them and the dashboard style | `.tabula.json` at the top of the master folder |
 | Pins, manual order, dates | `.tabula.json` too |
 | Deleting a sheet | The file is removed. It can still be recovered from the repository's history. |
 

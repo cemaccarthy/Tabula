@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Tabula — a spreadsheet console for iPad  ·  v3.0
+  Tabula — a spreadsheet console for iPad  ·  v3.1
   ─────────────────────────────────────────────────────────────
   INSTALL (GitHub Pages + iPad Home Screen):
   1. Repo → Settings → Pages → Deploy from branch → / root.
@@ -980,7 +980,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
 #boardNone .primary,#pickOk,#pdfGo{font-size:12px;font-weight:700;padding:9px 15px;border-radius:9px;background:var(--accent);color:var(--on-accent);}
 #chTip{position:fixed;z-index:170;pointer-events:none;max-width:260px;padding:6px 10px;border-radius:8px;font-size:12px;background:var(--panel);border:1px solid var(--border);box-shadow:0 8px 24px rgba(0,0,0,.35);}
 #chTip small{display:block;color:var(--muted);font-size:10.5px;}
-#chartEd,#styleEd{flex:none;width:292px;overflow-y:auto;overscroll-behavior:contain;border-left:1px solid var(--border);background:var(--panel);padding:10px 10px 40px;}
+#chartEd,#styleEd{flex:none;width:var(--edw,292px);max-width:calc(100% - 40px);overflow-y:auto;overscroll-behavior:contain;border-left:1px solid var(--border);background:var(--panel);padding:10px 10px 40px;}
 .ce-head{display:flex;align-items:center;justify-content:space-between;padding:0 2px 8px 8px;font-size:13px;}
 .ce-types{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;}
 .ce-types button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;border-radius:8px;border:1px solid var(--border);background:var(--raised);color:var(--muted);font-size:9.5px;}
@@ -1055,9 +1055,29 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
 #rdBoard{position:relative;flex:none;min-width:0;}#rd>#preview{min-width:0;overflow-x:auto;}
 @media (min-width:900px){#rd.side{flex-direction:row;align-items:flex-start;}#rd.side.right{flex-direction:row-reverse;}#rd.side #rdBoard{width:calc((100% - 18px) * var(--part) / 100);}#rd.side #preview{flex:1;}}
 #app.focus #rdBar{display:none;}
-#chartEd .ce-types{grid-template-columns:repeat(4,1fr);}
+.ce-types{grid-template-columns:repeat(auto-fill,minmax(60px,1fr)) !important;}
 .rd-top{border-bottom:1px solid var(--border);margin-bottom:16px;align-items:center;}.rd-top.md h1{border:0;margin:0;padding:0 0 8px;}#preview>table:first-child{margin-top:0;}
 #pdfHint{color:var(--muted);font-size:11px;line-height:1.5;padding:8px;}#pdfHint[hidden]{display:none;}
+
+/* ---------- colours of one's own, and lines between cells ---------- */
+#popColour{width:296px;}.sw-row{flex-wrap:wrap;}
+.pop-title .sw-ed{float:right;font-size:10.5px;color:var(--accent);text-transform:none;letter-spacing:0;}
+.sw.add{position:relative;border-style:dashed;color:var(--muted);cursor:pointer;overflow:hidden;}.sw.add:hover{color:var(--accent);border-color:var(--accent);}.sw.add input{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);opacity:0;cursor:pointer;}
+.sw-my.rm .my{position:relative;}.sw-my.rm .my::after{content:"×";display:flex;width:16px;height:16px;align-items:center;justify-content:center;border-radius:50%;font-size:12px;line-height:1;background:var(--panel);color:var(--red);}
+.sw-hex{display:flex;gap:7px;padding:0 10px 10px;}.sw-hex input{flex:1;min-width:0;font-family:var(--mono);font-size:16px;color:var(--text);background:var(--raised);border:1px solid var(--border);border-radius:8px;padding:5px 9px;}.sw-hex input:focus{border-color:var(--accent);outline:none;}
+@media (hover:hover){.sw-hex input{font-size:12px;}}
+.ln-of{margin:2px 10px 8px;}.ln-row{display:flex;gap:5px;padding:2px 10px 8px;}
+.ln-row button{flex:1;height:30px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:8px;background:var(--raised);color:var(--muted);}.ln-row i{width:20px;background:currentColor;}.ln-row svg{width:12px;height:12px;}
+.ln-row button:hover{color:var(--text);border-color:var(--accent);}.ln-row .on{color:var(--accent);border-color:var(--accent);background:var(--sel);}
+/* ---------- the settings panel's edge ---------- */
+#edGrip{display:none;flex:none;width:12px;margin:0 -6px;position:relative;z-index:21;cursor:col-resize;touch-action:none;}
+#app.ch-ed[data-mode="board"]:not(.no-sheet):not(.icons-open) #edGrip{display:block;}
+#edGrip::after{content:"";position:absolute;left:5px;top:50%;width:4px;height:44px;margin-top:-22px;border-radius:3px;background:var(--border);transition:background .15s;}
+#edGrip:hover::after,#edGrip.on::after,#edGrip:focus-visible::after{background:var(--accent);}#edGrip:focus{outline:none;}
+@media (hover:none){#edGrip{width:24px;margin:0 -12px;}#edGrip::after{left:10px;}}
+@media (max-width:899.98px){#edGrip{position:absolute;top:0;bottom:0;right:min(var(--edw,292px),calc(100% - 40px));margin:0 -6px 0 0;}}
+@media (max-width:639.98px){#app #edGrip{display:none !important;}#chartEd,#styleEd{max-width:none;}}
+.st-pics{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));}.st-pals{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));}.ce-axl{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));}
 
 /* ---------- responsive ---------- */
 @media (max-width:899.98px){
@@ -1093,7 +1113,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
 <div id="app" data-mode="write" class="sb-closed">
   <aside id="sidebar" aria-label="Sheets and folders">
     <div class="sb-top">
-      <div class="brand"><span class="pr">❯</span>Tabula<span class="cursor">▍</span><span class="ver">v3.0</span></div>
+      <div class="brand"><span class="pr">❯</span>Tabula<span class="cursor">▍</span><span class="ver">v3.1</span></div>
       <button id="sbClose" class="ib" aria-label="Close sidebar"></button>
     </div>
     <div class="sb-tools">
@@ -1185,6 +1205,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
       <span class="fb-sep"></span>
       <button class="fb fb-ic" data-cmd="bg" title="Fill colour" aria-label="Fill colour"></button>
       <button class="fb fb-ic" data-cmd="fg" title="Text colour" aria-label="Text colour"></button>
+      <button class="fb fb-ic" data-cmd="lines" title="Lines between cells: colour and thickness" aria-label="Cell lines"></button>
       <span class="fb-sep"></span>
       <button class="fb fb-ic" data-cmd="chart" title="Make a chart from the selected cells" aria-label="Make a chart"><span class="fbi"></span><span>Chart</span></button>
       <button class="fb fb-ic" data-cmd="merge" title="Merge the selected cells, or split them again" aria-label="Merge cells"></button>
@@ -1219,6 +1240,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
         <div id="board"></div>
         <div id="boardNone" hidden><div class="msg">no charts yet</div><p>Type a chart’s numbers straight into it, or let it follow cells of this spreadsheet.</p><button id="bdFirst" class="primary" type="button">Add a chart</button><button id="bdFirstS" class="mini" type="button">From spreadsheet…</button></div>
       </div>
+      <div id="edGrip" role="separator" aria-orientation="vertical" aria-label="Width of the settings panel" tabindex="0" title="Drag to make the panel wider or narrower. Double-click: usual width"></div>
       <aside id="chartEd" hidden aria-label="Chart settings"></aside>
       <aside id="styleEd" hidden aria-label="Dashboard style"></aside>
       <div id="fnPane">
@@ -1278,6 +1300,9 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
     <dd><code>+ - * / ^</code> sums · <code>&amp;</code> joins text · <code>= &lt;&gt; &lt; &gt; &lt;= &gt;=</code> compare · <code>A1:B9</code> a block · <code>A:A</code> a column</dd>
     <dd><code>$A$1</code> stays put when the formula is copied; <b>F4</b> switches the dollars.</dd>
     <dd>Every function is in the <b>Functions</b> tab at the top.</dd>
+    <dt>Colours &amp; lines</dt>
+    <dd>The fill and text colour buttons offer the theme’s colours, and below them <b>your colours</b>: tap + for any colour, or write its code. They are kept on this device, and in the sheets that use them.</dd>
+    <dd>The button with three lines sets the colour and thickness of the lines between cells, for the selected cells or the whole sheet.</dd>
     <dt>Rows &amp; columns</dt>
     <dd><b>Cells</b> (or a right-click) inserts, deletes, sorts, fills and copies. Drag a column's edge to resize it; double-click it to fit.</dd>
     <dd><b>Headers &amp; footers</b> (the button with a table on it) sets how many rows at the top are headers and how many columns on the left are footers. They are bold, stay in view, and repeat on every page of a PDF. Header rows also stay in place when sorting.</dd>
@@ -1287,6 +1312,8 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
     <dd>In <b>Dashboard</b>, <b>Add chart</b> makes a chart with numbers you type into it. They are kept apart from the spreadsheet.</dd>
     <dd><b>From spreadsheet…</b> makes one that follows cells instead; so does selecting a table in Edit and tapping <b>Chart</b>. You can switch a chart over in its settings.</dd>
     <dd>In a chart’s settings, <b>X axis</b> sets where it starts and ends, or lets you use labels of your own: how many, and the first one. The rest carry on by themselves.</dd>
+    <dd>A timeline row can have several starts and ends: tap <b>+ Start &amp; end</b> under its table. In a spreadsheet, name the extra columns Start 2, End 2 and so on.</dd>
+    <dd>Drag the edge of the settings panel to make it wider or narrower.</dd>
     <dd><b>Style…</b> changes the look and colours of the whole dashboard, and how it shares the page with the table in Read and in the PDF.</dd>
     <dd>On a card: the pencil changes it, the grip moves it, and its bottom right corner resizes it. Point at or tap a mark to see its numbers.</dd>
     <dd>The <b>Buttons</b> kind filters the other charts, for example by year. Typed buttons work on rows or series with the same names; buttons from a column work on charts made from the same table.</dd>
@@ -1362,7 +1389,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
     <button class="menu-row" id="setExportPDF" type="button"><span id="setPdfIco"></span><span class="mlab">Export all sheets as PDF</span></button>
     <div class="pop-div"></div>
     <button class="menu-row" id="setReset" type="button"><span id="setResetIco"></span><span class="mlab">Reset preferences</span></button>
-    <div class="pop-foot" id="setStats">Tabula v3.0 · sheets stored in GitHub</div>
+    <div class="pop-foot" id="setStats">Tabula v3.1 · sheets stored in GitHub</div>
   </div>
 </div>
 <div id="popSheet" class="pop" hidden></div>
@@ -1459,6 +1486,7 @@ const IC={
 headCol:I('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 4v16M3 10h7M3 15h7M5 4.500v15M7.500 4.500v15"/>'),  redo:I('<path d="M20 10H9a5 5 0 0 0 0 10h3"/><path d="m16 6 4 4-4 4"/>'),
   merge:I('<path d="M9 5H4.500v14H9M15 5h4.500v14H15M7.500 12h9M14 9.500l2.500 2.500-2.500 2.500M10 9.500 7.500 12l2.500 2.500"/>'),
   chart:I('<path d="M4 20h16M7.500 20v-6M12 20V6M16.500 20v-9"/>'),
+  lines:I('<path d="M4 6.500h16"/><path d="M4 12h16" stroke-width="3"/><path d="M4 18.500h16" stroke-width="4.500"/>'),
   grid:I('<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4.5v15M15 4.5v15"/>'),
   fx:I('<path d="M13 4.5c-2.2-.6-3.4.5-3.8 2.8L7.3 17c-.4 2.2-1.4 3.1-3.3 2.6M6.3 10.5h6M14 11.5l6 7M20 11.5l-6 7"/>'),
   sigma:I('<path d="M17.5 7V4.5h-12l6.5 7.5-6.5 7.5h12V17"/>'),
@@ -1576,8 +1604,8 @@ function ensureWebFonts(){
 }
 
 /* ============================== STATE ============================== */
-const KEY="tabula.v1",VERSION="v3.0";
-const DEF_PREFS={theme:"midnight",mode:"write",fontSize:15,lineNumbers:true,gridLines:true,crt:true,sound:true,type:false,mixAudio:true,sort:"edited",filter:"folder",font:"sf",lastFolder:null,readMargin:3,pdf:{}};
+const KEY="tabula.v1",VERSION="v3.1";
+const DEF_PREFS={theme:"midnight",mode:"write",fontSize:15,lineNumbers:true,gridLines:true,crt:true,sound:true,type:false,mixAudio:true,sort:"edited",filter:"folder",font:"sf",lastFolder:null,readMargin:3,pdf:{},myCols:[],edW:0};
 let sheets=[],folders=[],activeId=null,prefs={...DEF_PREFS},storageOK=true;
 const ui={query:"",folderId:null,selectMode:false,selection:new Set(),sbOpen:window.innerWidth>=900,mode:"write",slices:{},fns:false,fnGroup:"Sums & statistics",focus:false,setTab:"appearance"};
 let dragging=null,saveT=null,dlgSubmit=null;
@@ -3083,12 +3111,16 @@ const editorPane=$("editorPane"),gridEl=$("grid"),gSize=$("gSize"),gHead=$("gHea
   selBox=$("selBox"),cellEd=$("cellEd"),fx=$("fx"),fxHl=$("fxHl"),fxSug=$("fxSug");
 const HEAD_MAX=20,SIDE_MAX=10;   /* header rows at the top, footer columns on the left */
 const emptyLook=()=>({head:0,side:0,cols:{},cells:{},merges:{},charts:{},board:{}});
+/* a colour of a cell: one of the theme's, by name, or one of the user's own, "#ff8800" */
+const okCol=x=>x===0||HL_ORDER.includes(x)?x:/^#[0-9a-f]{6}$/i.test(x)?x.toLowerCase():null;
+const own=k=>typeof k==="string"&&k[0]==="#",inkOn=h=>contrast(hx("#ffffff"),hx(h))>=contrast(hx("#16181d"),hx(h))?"#ffffff":"#16181d";
+const hlOf=(H,k)=>own(k)?{bg:k,fg:inkOn(k),ink:k}:H[k];
 function cleanLook(l){
   const o=emptyLook();if(!l||typeof l!=="object")return o;
   const many=(v,m)=>v===true?1:Number.isFinite(+v)?Math.max(0,Math.min(m,Math.floor(+v))):0;o.head=many(l.head,HEAD_MAX);o.side=many(l.side,SIDE_MAX);
   for(const k in l.cols||{})if(/^[A-Z]{1,3}$/.test(k)&&+l.cols[k]>0)o.cols[k]=Math.min(900,Math.max(36,Math.round(+l.cols[k])));
   const okv={b:x=>+!!x,i:x=>+!!x,u:x=>+!!x,s:x=>+!!x,al:x=>["l","c","r"].includes(x)?x:null,nf:x=>NFS[x]?x:null,cur:x=>/^[$€£¥]$/.test(x)?x:null,
-    dp:x=>Number.isInteger(x)&&x>=0&&x<=10?x:null,bg:x=>x===0||HL_ORDER.includes(x)?x:null,fg:x=>x===0||HL_ORDER.includes(x)?x:null};
+    dp:x=>Number.isInteger(x)&&x>=0&&x<=10?x:null,bg:okCol,fg:okCol,lc:okCol,lw:x=>x===0||x===-1||Number.isInteger(x)&&x>=1&&x<=6?x:null};
   for(const k in l.cells||{}){
     if(!/^(\*|[1-9]\d{0,5}|[A-Z]{1,3}([1-9]\d{0,5})?)$/.test(k)||!l.cells[k]||typeof l.cells[k]!=="object")continue;
     const f={};for(const a in okv){const v=l.cells[k][a];if(v==null)continue;const w=okv[a](v);if(w!=null)f[a]=w;}
@@ -3234,7 +3266,29 @@ const covered=(r,c)=>{const m=mergeAt(r,c);return!!m&&(m.r1!==r||m.c1!==c);};
 function growR(R){let go=true;while(go){go=false;for(const m of S.mg)if(meets(m,R)&&(m.r1<R.r1||m.r2>R.r2||m.c1<R.c1||m.c2>R.c2)){R={r1:Math.min(R.r1,m.r1),r2:Math.max(R.r2,m.r2),c1:Math.min(R.c1,m.c1),c2:Math.max(R.c2,m.c2)};go=true;}}return R;}
 const unmergeIn=(R,keep)=>{for(const m of mergeList(S.look))if(meets(m,R)&&!(keep&&keep(m)))delete S.look.merges[A1(m.r1,m.c1)];};
 const oneCell=()=>{const s=S.sel;if(s.full||s.box)return false;if(s.ar===s.fr&&s.ac===s.fc)return true;const m=mergeAt(s.ar,s.ac);return!!m&&m===mergeAt(s.fr,s.fc);};
-const cellStyle=f=>{if(!f)return"";let s="";if(f.bg)s+=`background:var(--hlc-${f.bg});color:var(--hlc-${f.bg}-fg);`;if(f.fg)s+=`color:var(--hlc-${f.fg}-ink);`;return s;};
+const cellStyle=f=>{if(!f)return"";let s="";if(f.bg)s+=own(f.bg)?`background:${f.bg};color:${inkOn(f.bg)};`:`background:var(--hlc-${f.bg});color:var(--hlc-${f.bg}-fg);`;if(f.fg)s+=`color:${inkCss(f.fg)};`;return s;};
+const inkCss=k=>own(k)?k:`var(--hlc-${k}-ink)`;
+/* ---- the lines between cells ----
+   lc is their colour, lw how thick they are (-1: hidden). Two cells share each line: the one with the
+   more particular style decides (cell, row, column, sheet), then the thicker line. */
+const hasLines=F=>{for(const k in F)if(F[k].lc||F[k].lw)return true;return false;};
+function lineOf(F,r,c){
+  let o=null,p=0;[F["*"],F[colName(c)],F[r+1],F[A1(r,c)]].forEach((f,i)=>{if(f&&(f.lc!=null||f.lw!=null)){o=o||{lc:0,lw:0};if(f.lc!=null)o.lc=f.lc;if(f.lw!=null)o.lw=f.lw;p=i;}});
+  if(o)o.p=p;return o;
+}
+const edgeOf=(a,b)=>!a?b:!b?a:a.p!==b.p?(a.p>b.p?a:b):(b.lw||1)>(a.lw||1)?b:a;
+/* the four lines around a block of cells. Merged cells count as their first one */
+function edgesOf(F,mg,r1,c1,r2,c2){
+  const at=(r,c)=>{if(r<0||c<0)return null;const m=mg.length&&mg.find(m=>r>=m.r1&&r<=m.r2&&c>=m.c1&&c<=m.c2);return m?lineOf(F,m.r1,m.c1):lineOf(F,r,c);},me=at(r1,c1);
+  return{t:edgeOf(at(r1-1,c1),me),l:edgeOf(at(r1,c1-1),me),r:edgeOf(me,at(r1,c2+1)),b:edgeOf(me,at(r2+1,c1))};
+}
+const plainEdge=e=>!e||!e.lc&&!e.lw;
+const edgeCss=(e,none)=>plainEdge(e)?"":e.lw===-1?none:`${e.lw||1}px solid ${e.lc?inkCss(e.lc):"var(--border)"}`;
+/* in the grid each cell draws the line on its right and below it; the first ones also at the top and left */
+function gridEdges(r1,c1,r2,c2,sp){
+  if(!G.lines)return"";const e=edgesOf(S.look.cells,S.mg,r1,c1,r2,c2),q=(side,x)=>{const v=edgeCss(x,"1px solid transparent");return v?`border-${side}:${v};`:"";};
+  return(sp?"":q("right",e.r))+q("bottom",e.b)+(c1===0?q("left",e.l):"")+(r1===0?q("top",e.t):"");
+}
 const cellCls=f=>f?(f.b?" b":"")+(f.i?" i":"")+(f.u&&f.s?" us":f.u?" u":f.s?" s":""):"";
 const oneLine=t=>t.replace(/\r?\n/g," ↵ ");
 function rowHTML(r,top,R,a=G.c1,z=G.c2){
@@ -3258,7 +3312,7 @@ function rowHTML(r,top,R,a=G.c1,z=G.c2){
     if(x)cls+=cellCls(x.f);
     if(r>=R.r1&&r<=R.r2&&c>=R.c1&&c<=R.c2)cls+=" sel";
     if(!s.full&&r===s.ar&&c===s.ac)cls+=" cur";
-    h+=`<div class="${cls}" style="left:${G.x[c]}px;top:${top}px;width:${w}px;${cellStyle(x&&x.f)}">${t?`<span${span}>${esc(t)}</span>`:""}</div>`;
+    h+=`<div class="${cls}" style="left:${G.x[c]}px;top:${top}px;width:${w}px;${cellStyle(x&&x.f)}${gridEdges(r,c,r,c,c<skip)}">${t?`<span${span}>${esc(t)}</span>`:""}</div>`;
   }
   return h;
 }
@@ -3271,14 +3325,14 @@ function mergedHTML(R,q,top){
     if(x&&x.num&&t.length*G.ch>w-13)t="#".repeat(Math.max(1,Math.floor((w-13)/G.ch)));
     if(x)cls+=" a"+x.al+(x.err?" e":typeof x.v==="boolean"?" bo":"")+cellCls(x.f);
     if(meets(m,R))cls+=" sel";if(!s.full&&mergeAt(s.ar,s.ac)===m)cls+=" cur";
-    h+=`<div class="${cls}" style="left:${G.x[m.c1]}px;top:${top(m.r1)}px;width:${w}px;height:${H}px;${cellStyle(x&&x.f)}">${t?`<span>${esc(t)}</span>`:""}</div>`;
+    h+=`<div class="${cls}" style="left:${G.x[m.c1]}px;top:${top(m.r1)}px;width:${w}px;height:${H}px;${cellStyle(x&&x.f)}${gridEdges(m.r1,m.c1,m.r2,m.c2)}">${t?`<span>${esc(t)}</span>`:""}</div>`;
   }
   return h;
 }
 function renderGrid(){
   if(!S||ui.mode!=="write"||!gridEl.offsetHeight)return;
   const st=gridEl.scrollTop,sl=gridEl.scrollLeft,vh=gridEl.clientHeight,vw=gridEl.clientWidth;
-  frozen();const hr=G.hr,sc=G.sc;
+  G.lines=hasLines(S.look.cells);frozen();const hr=G.hr,sc=G.sc;
   G.r1=Math.max(hr,Math.floor(st/G.rh)-6);G.r2=Math.min(S.nR-1,Math.ceil((st+vh)/G.rh)+6);
   G.c1=Math.max(sc,colAt(sl)-6);G.c2=Math.min(S.nC-1,colAt(Math.max(0,sl+vw-G.gw))+2);
   const R=selR();
@@ -3501,8 +3555,8 @@ function insertFn(name){   /* from the Functions tab */
 const eachSel=(R,fn)=>{for(let r=R.r1;r<=R.r2;r++)for(let c=R.c1;c<=R.c2;c++)fn(r,c);};
 function clearSel(){const R=selUsed();if(edit(()=>eachSel(R,(r,c)=>{if(rawAt(r,c))setRaw(r,c,"");})))sfx("delete");}
 /* one style for the selection. A whole sheet, column or row keeps it as a single entry, so it also holds for cells still empty */
-function putFmt(attrs){
-  const F=S.look.cells,R=selR(),full=S.sel.full,A=Object.keys(attrs),clean=(k,f)=>{if(Object.keys(f).length)F[k]=f;else delete F[k];};
+function putFmt(attrs,whole){
+  const F=S.look.cells,R=selR(),full=whole?"all":S.sel.full,A=Object.keys(attrs),clean=(k,f)=>{if(Object.keys(f).length)F[k]=f;else delete F[k];};
   const put=(k,base)=>{const f={...F[k]};base=base||{};
     for(const a of A){const v=attrs[a],none=v==null||v===0||v==="auto";
       if(none){delete f[a];if(base[a]!=null){if(a==="nf")f.nf="auto";else if(a==="al")f.al="l";else if(a!=="dp"&&a!=="cur")f[a]=0;}}
@@ -3518,7 +3572,7 @@ function putFmt(attrs){
     for(let r=R.r1;r<=R.r2;r++)put(String(r+1),under);
   }else eachSel(R,(r,c)=>put(A1(r,c),baseFmt(F,r,c)));
 }
-const setFmt=attrs=>{if(!S)return;if(ED)commitEdit(0,0);edit(()=>putFmt(attrs));syncBar();};
+const setFmt=(attrs,whole)=>{if(!S)return;if(ED)commitEdit(0,0);edit(()=>putFmt(attrs,whole));syncBar();};
 const toggleFmt=a=>{if(!S)return;if(ED)commitEdit(0,0);const f=fmtOf(S.sel.ar,S.sel.ac);setFmt({[a]:f&&f[a]?0:1});};
 function setNf(v){
   const m=/^currency(.)$/.exec(v);
@@ -3716,7 +3770,7 @@ function pasteText(text){
 /* make a cell look like f, saying only what its row, column and sheet don't already */
 function putCell(r,c,f){
   const F=S.look.cells,k=A1(r,c),b=baseFmt(F,r,c)||{},o={};f=f||{};
-  for(const a of["b","i","u","s","bg","fg"])if((f[a]||0)!==(b[a]||0))o[a]=f[a]||0;
+  for(const a of["b","i","u","s","bg","fg","lc","lw"])if((f[a]||0)!==(b[a]||0))o[a]=f[a]||0;
   if((f.al||null)!==(b.al||null))o.al=f.al||(cellView(r,c,S.calc,null)||{}).al||"l";
   if(["nf","dp","cur"].some(a=>(f[a]==null?null:f[a])!==(b[a]==null?null:b[a]))){if(f.nf||b.nf)o.nf=f.nf||"auto";if(f.dp!=null)o.dp=f.dp;if(f.cur!=null)o.cur=f.cur;}
   if(Object.keys(o).length)F[k]=o;else delete F[k];
@@ -3742,7 +3796,7 @@ function buildCellsMenu(){
   add(IC.merge,S.mg.some(m=>meets(m,R))?"Unmerge cells":"Merge cells",toggleMerge);
   add(IC.chart,"Make a chart",()=>addChart());
   add(IC.cols,`Fit column width`,()=>{const u=selUsed();autoFit(u.c1,Math.max(u.c1,u.c2));});line();
-  add(IC.undo,"Clear formatting",()=>setFmt({b:0,i:0,u:0,s:0,al:null,nf:"auto",cur:null,dp:null,bg:0,fg:0}));
+  add(IC.undo,"Clear formatting",()=>setFmt({b:0,i:0,u:0,s:0,al:null,nf:"auto",cur:null,dp:null,bg:0,fg:0,lc:0,lw:0}));
   add(IC.eraser,"Clear contents",clearSel,"⌫");
   if(f!=="col"&&f!=="all")add(IC.trash,`Delete ${many(nr,"row")}`,()=>removeAt("r"),"",true);
   if(f!=="row"&&f!=="all")add(IC.trash,`Delete ${many(nc,"column")}`,()=>removeAt("c"),"",true);
@@ -3750,18 +3804,53 @@ function buildCellsMenu(){
   popCells.querySelectorAll(".menu-row").forEach(b=>b.addEventListener("click",()=>{closePop();rows[+b.dataset.i].fn();if(!ED)focusGrid();}));
 }
 function openCellsMenu(anchor,align){if(!S)return;if(ED)commitEdit(0,0);buildCellsMenu();openPop(popCells,anchor,align||"left");}
+/* ---- choosing a colour: the theme's, or one's own ---- */
+let SWRM=false,LNALL=false;const MY_MAX=24;
+/* the user's colours: the ones kept on this device, then any others used in this sheet */
+function myColours(){const L=(Array.isArray(prefs.myCols)?prefs.myCols:[]).filter(own);if(S)for(const k in S.look.cells)for(const a of["bg","fg","lc"]){const v=S.look.cells[k][a];if(own(v)&&!L.includes(v)&&L.length<MY_MAX)L.push(v);}return L;}
+const keepColour=(c,not)=>{prefs.myCols=[c,...(prefs.myCols||[]).filter(x=>x!==c&&x!==not)].slice(0,MY_MAX);markDirty();};
+function swatches(cur,ink){
+  const L=myColours(),b=(k,bg,x="")=>`<button class="sw${cur===k?" on":""}${x}" type="button" data-c="${k}" aria-label="${k}" title="${k}" style="background:${bg}"></button>`;
+  return`<div class="sw-row"><button class="sw none${cur?"":" on"}" type="button" data-c="" aria-label="None" title="None">${IC.x}</button>${HL_ORDER.map(k=>b(k,`var(--hlc-${k}${ink?"-ink":""})`)).join("")}</div>
+    <div class="pop-title">YOUR COLOURS${(prefs.myCols||[]).length?`<button type="button" class="sw-ed" data-rm>${SWRM?"Done":"Remove"}</button>`:""}</div>
+    <div class="sw-row sw-my${SWRM?" rm":""}">${L.map(k=>b(k,k," my")).join("")}<label class="sw add" title="Choose any colour">${IC.plus}<input type="color" value="${own(cur)?cur:"#ff8800"}" aria-label="Choose any colour"></label></div>
+    <div class="sw-hex"><input type="text" value="${own(cur)?cur:""}" placeholder="#ff8800" maxlength="7" aria-label="Colour code" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><button class="mini" type="button" data-hex>Use</button></div>`;
+}
+function wireSwatches(el,pick,again){
+  let last=null;
+  el.querySelectorAll(".sw[data-c]").forEach(b=>b.addEventListener("click",()=>{
+    if(SWRM&&own(b.dataset.c)){prefs.myCols=(prefs.myCols||[]).filter(x=>x!==b.dataset.c);if(!prefs.myCols.length)SWRM=false;markDirty();again();sfx("delete");return;}
+    pick(b.dataset.c||0,true);}));
+  const rm=el.querySelector("[data-rm]");if(rm)rm.addEventListener("click",()=>{SWRM=!SWRM;again();});
+  const ci=el.querySelector('.add input'),hex=el.querySelector(".sw-hex input"),go=()=>{const m=/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(hex.value.trim());if(!m){toast("Write a colour like #ff8800",{kind:"danger",icon:IC.warn,dur:2600});sfx("error");return;}const c=toHex(hx("#"+m[1]));keepColour(c);pick(c,true);};
+  /* the colour window can report many colours before it closes: only the last one is kept */
+  ci.addEventListener("change",()=>{keepColour(ci.value,last);last=ci.value;ci.parentElement.style.background=last;hex.value=last;pick(last,false);});
+  el.querySelector("[data-hex]").addEventListener("click",go);hex.addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Enter"){e.preventDefault();go();}else if(e.key==="Escape")closePop();});
+}
 function buildColourPop(attr){
   const f=fmtOf(S.sel.ar,S.sel.ac),cur=f&&f[attr]||0;
-  popColour.innerHTML=`<div class="pop-title">${attr==="bg"?"FILL":"TEXT"} COLOUR</div><div class="sw-row"><button class="sw none${cur?"":" on"}" type="button" data-c="" aria-label="None" title="None">${IC.x}</button>`+
-    HL_ORDER.map(k=>`<button class="sw${cur===k?" on":""}" type="button" data-c="${k}" aria-label="${k}" title="${k}" style="background:var(--hlc-${k}${attr==="fg"?"-ink":""})"></button>`).join("")+`</div>`;
-  popColour.querySelectorAll(".sw").forEach(b=>b.addEventListener("click",()=>{closePop();setFmt({[attr]:b.dataset.c||0});sfx("tick");focusGrid();}));
+  popColour.innerHTML=`<div class="pop-title">${attr==="bg"?"FILL":"TEXT"} COLOUR</div>`+swatches(cur,attr==="fg");
+  wireSwatches(popColour,(c,shut)=>{setFmt({[attr]:c});sfx("tick");if(shut){closePop();focusGrid();}},()=>buildColourPop(attr));
+}
+/* ---- the lines between cells: which ones, how thick, what colour ---- */
+function buildLinesPop(){
+  const f=(LNALL?S.look.cells["*"]:fmtOf(S.sel.ar,S.sel.ac))||{},w=f.lw||0;
+  popColour.innerHTML=`<div class="pop-title">CELL LINES</div><div class="two-way ln-of"><button type="button" data-all="0" class="${LNALL?"":"on"}" aria-pressed="${!LNALL}">Selected cells</button><button type="button" data-all="1" class="${LNALL?"on":""}" aria-pressed="${LNALL}">Whole sheet</button></div>
+    <div class="pop-title">THICKNESS</div><div class="ln-row">${[[-1,"Hidden"],[0,"Normal"],[2,"2"],[3,"3"],[4,"4"],[6,"6"]].map(([v,l])=>`<button type="button" data-lw="${v}" class="${w===v||v===0&&w===1?"on":""}" aria-label="${v>0?l+" pixels thick":l}" title="${v>0?l+" pixels":l}">${v<0?IC.x:`<i style="height:${v||1}px"></i>`}</button>`).join("")}</div>
+    <div class="pop-title">COLOUR</div>`+swatches(f.lc||0,true)+`<div class="pop-div"></div><button class="menu-row" type="button" data-lnx>${IC.undo}<span class="mlab">Back to normal lines</span></button>`;
+  const put=(o,again=true)=>{setFmt(o,LNALL);sfx("tick");if(again)buildLinesPop();};
+  popColour.querySelectorAll("[data-all]").forEach(b=>b.addEventListener("click",()=>{LNALL=b.dataset.all==="1";buildLinesPop();sfx("tick");}));
+  popColour.querySelectorAll("[data-lw]").forEach(b=>b.addEventListener("click",()=>put({lw:+b.dataset.lw})));
+  popColour.querySelector("[data-lnx]").addEventListener("click",()=>put({lw:0,lc:0}));
+  wireSwatches(popColour,(c,shut)=>put({lc:c},shut),buildLinesPop);
 }
 function runCmd(cmd,b){
   if(!S)return;
   if(cmd==="undo"||cmd==="redo"){undo(cmd==="redo");return;}
   if("bius".includes(cmd)&&cmd.length===1)toggleFmt(cmd);
   else if(/^al-/.test(cmd)){const a=cmd[3],x=cellView(S.sel.ar,S.sel.ac);setFmt({al:x&&x.f&&x.f.al===a?null:a});}
-  else if(cmd==="bg"||cmd==="fg"){if(ED)commitEdit(0,0);buildColourPop(cmd);openPop(popColour,b,"left");return;}
+  else if(cmd==="bg"||cmd==="fg"){if(ED)commitEdit(0,0);SWRM=false;buildColourPop(cmd);openPop(popColour,b,"left");return;}
+  else if(cmd==="lines"){if(ED)commitEdit(0,0);SWRM=false;LNALL=oneCell();buildLinesPop();openPop(popColour,b,"left");return;}
   else if(cmd==="dp+")stepDp(1);else if(cmd==="dp-")stepDp(-1);
   else if(cmd==="sum"){autoSum();return;}
   else if(cmd==="head"){if(ED)commitEdit(0,0);buildHeadsPop();openPop(popHeads,b,"left");return;}
@@ -3775,7 +3864,7 @@ function syncBar(){
   const f=fmtOf(S.sel.ar,S.sel.ac)||{},on=(c,v)=>{const b=document.querySelector(`#formatbar [data-cmd="${c}"]`);if(b)b.classList.toggle("on",!!v);};
   for(const k of"bius")on(k,f[k]);
   for(const a of"lcr")on("al-"+a,f.al===a);
-  on("bg",f.bg);on("fg",f.fg);on("head",S.look.head||S.look.side);on("merge",!S.sel.full&&mergeAt(S.sel.ar,S.sel.ac));
+  on("bg",f.bg);on("fg",f.fg);on("lines",f.lc||f.lw);on("head",S.look.head||S.look.side);on("merge",!S.sel.full&&mergeAt(S.sel.ar,S.sel.ac));
   $("nfSel").value=f.nf==="currency"?"currency"+(f.cur||"$"):f.nf||"auto";
   syncUndo();
 }
@@ -3986,7 +4075,7 @@ function sheetHTML(n,title=true){
   let o=title?`<h1>${esc(titleOf(n))}</h1>`:"";
   if(!h)return o+`<p class="pv-empty">Nothing here yet — switch to Edit.</p>`;
   o+=`<table>`;
-  const mg=mergeList(look);
+  const mg=mergeList(look),ln=hasLines(F),sides=(r1,c1,r2,c2)=>{const e=edgesOf(F,mg,r1,c1,r2,c2);return[["top",e.t],["left",e.l],["right",e.r],["bottom",e.b]].map(([k,x])=>{const v=edgeCss(x,"hidden");return v?`border-${k}:${v};`:"";}).join("");};
   for(let r=0;r<Math.min(h,READ_MAX);r++){
     const th=r<hN;let q="";
     for(let c=0;c<w;c++){
@@ -3994,7 +4083,7 @@ function sheetHTML(n,title=true){
       const sp=M?` colspan="${Math.min(M.c2,w-1)-c+1}" rowspan="${Math.min(M.r2,h-1,READ_MAX-1)-r+1}"`:"";
       const x=cellView(r,c,calc,f(r,c)),t=x?x.t:"",tag=th||c<look.side?"th":"td";
       const body=/^https?:\/\/\S+$/i.test(t)?`<a href="${esc(t)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`:esc(t).replace(/\n/g,"<br>");
-      q+=`<${tag}${sp} class="${x?"a"+x.al+cellCls(x.f)+(x.num||t.length<=24?" n":"")+(x.err?" e":""):""}" style="${cellStyle(x&&x.f)}">${body}</${tag}>`;
+      q+=`<${tag}${sp} class="${x?"a"+x.al+cellCls(x.f)+(x.num||t.length<=24?" n":"")+(x.err?" e":""):""}" style="${cellStyle(x&&x.f)}${ln?sides(r,c,M?M.r2:r,M?M.c2:c):""}">${body}</${tag}>`;
     }
     o+=(r===0&&hN?"<thead>":r===hN?"<tbody>":"")+`<tr>${q}</tr>`+(r===hN-1?"</thead>":"");
   }
@@ -4113,7 +4202,7 @@ function seriesColours(P,main,card){
 const CHT={
   columns:["Columns","names, then a column of numbers for each series"],line:["Line","names or dates, then a column of numbers for each series"],
   bars:["Bars","names, then numbers"],donut:["Donut","names, then their share"],metric:["Number","one number, or a column to add up"],progress:["Progress","one number, as a share of its goal"],
-  ring:["Ring","one number, as a share of its goal"],gauge:["Gauge","one number, as a share of its goal"],timeline:["Timeline","names, starts and ends, and if you like how much is done"],
+  ring:["Ring","one number, as a share of its goal"],gauge:["Gauge","one number, as a share of its goal"],timeline:["Timeline","names, starts and ends. There can be several starts and ends in a row, and how much is done"],
   people:["People","names, then a count"],compare:["Compare","names, then two columns: before and after"],slicer:["Buttons","the values to filter by"],
   scatter:["Points","names, then two columns: across and up. A third one sets the size"],radar:["Radar","three names or more, then a column of numbers for each series"],heat:["Heatmap","names, then a column of numbers for each series"],
   funnel:["Funnel","the steps' names, then a count that gets smaller"],table:["Table","the cells to show"],text:["Text","words of your own"]
@@ -4206,7 +4295,7 @@ function readChart(ch,X){
   const from=left||(lab?1:0);
   const all=[];body.forEach((q,i)=>{if(!keep||keep(q.r))all.push({name:NR?(q.name?q.name.t:""):lab?(left>1?q.nm:q[0]?q[0].t:""):String(i+1),date:NR?(isDate(q.name)?q.name.v:null):lab&&left<2&&isDate(q[0])?q[0].v:null,i,q});});
   const series=[];for(let c=from;c<w;c++){
-    if(!body.some(q=>num(q[c])||words&&txt(q[c])))continue;
+    if(!body.some(q=>num(q[c])||words&&txt(q[c]))&&!(words&&ch.own&&head&&head[c]))continue;
     const f=body.map(q=>q[c]).find(num);
     series.push({name:head&&head[c]&&head[c].t||(w-from>1?"Series "+(series.length+1):""),k:series.length,fmt:f&&f.nf||null,v:all.map(o=>num(o.q[c])?o.q[c].v:null),...(words?{t:all.map(o=>o.q[c]?o.q[c].t:"")}:{})});
   }
@@ -4395,6 +4484,15 @@ function shareOf(ch,X,v,fmt){const g=goalOf(ch,X,v,fmt),lo=onum(ch.y0)||0,p=g===
 const pctOf=s=>{const v=onum(s);return v==null?null:Math.abs(v)>1?v/100:v;};
 const ragOf=(ch,p,q)=>{if(!ch.rag)return null;const a=pctOf(ch.t1)??.5,b=pctOf(ch.t2)??.8,k=p<a?"red":p<b?"yellow":"green";return q.rag[k];};
 const oneOf=(ch,d)=>{const s=d.series[0];return aggOf(s.v,ch.agg||(s.v.length>1?"sum":"last"));};
+/* a timeline's columns: a start and an end, then any number of further ones. A column named
+   "Done" belongs to the pair before it; so does a lone third column, as it always has */
+const isDone=n=>/done|complete|progress|%/i.test(n||""),isStart=n=>/\b(start\w*|from|begin\w*)\b/i.test(n||"");
+function timeCols(N){
+  const o=[],lone=N.length===3&&!isStart(N[2]);
+  for(let i=0;i<N.length;){if(i>1&&(isDone(N[i])||lone)){if(o[o.length-1].p==null)o[o.length-1].p=i;i++;}else{const e=i+1<N.length&&(i===0||!isDone(N[i+1]))?i+1:null;o.push({s:i,e,p:null});i+=e==null?1:2;}}
+  return o;
+}
+function timesOf(ch,d){const s=d.series;return timeCols(s.map(x=>x.name)).filter((p,i)=>!i||ch.own||isStart(s[p.s].name)).filter(p=>s[p.s]).map(p=>({a:s[p.s],b:s[p.e]||s[p.s],p:p.p==null?null:s[p.p]}));}
 const DRAW={
   columns(D,ch,d,B,q){
     let se=d.series.slice(0,7),goal=null,line=null;if(ch.target&&se.length>1)goal=se.pop();else if(ch.combo&&se.length>1)line=se.pop();se=se.slice(0,6);
@@ -4530,14 +4628,16 @@ const DRAW={
   },
   /* names, starts, ends and, if there is one, how much is done. The axis is numbers, dates or names of one's own */
   timeline(D,ch,d,B,q){
-    const[a,b,dn]=d.series;if(!b){msg(D,B,q,"A timeline needs names, starts and ends");return;}
-    let L=ch.ax==="labels"&&ch.axl&&ch.axl.length?ch.axl:null;const words=s=>d.cats.map((_,i)=>s.v[i]==null&&s.t?s.t[i]:""),W0=words(a).concat(words(b)).filter(Boolean);if(!L&&W0.length)L=wordAxis(W0);
-    const day=!L&&[a,b].some(s=>s.fmt&&/^date/.test(s.fmt.nf||"")),low=L&&L.map(x=>x.trim().toLowerCase()),pos=(s,i)=>{const t=((s.t&&s.t[i])||"").trim().toLowerCase();let k=t?low.indexOf(t):-1;if(k<0&&t.length>=3)k=low.findIndex(x=>x.length>=3&&(x.startsWith(t)||t.startsWith(x)&&/^[a-z]+$/.test(t)));return k>=0?k:s.v[i]!=null?s.v[i]-1:null;};
-    let R=d.cats.map((c,i)=>{let s=L?pos(a,i):a.v[i],e=L?pos(b,i):b.v[i];if(s==null)s=e;if(e==null)e=s;if(s==null)return c?{c,s:null,e:null,i:d.idx[i],p:null}:null;if(s>e)[s,e]=[e,s];return{c,s,e:L?e+1:e,i:d.idx[i],p:dn&&dn.v[i]!=null?Math.max(0,Math.min(1,Math.abs(dn.v[i])>1?dn.v[i]/100:dn.v[i])):null,ls:L?a.t&&a.t[i]||"":"",le:L?b.t&&b.t[i]||"":""};}).filter(Boolean);
-    if(!R.some(r=>r.s!=null)){msg(D,B,q,L?"No start or end matches a label":"A timeline needs names, starts and ends");return;}const all=R.length;R=R.slice(0,Math.max(1,Math.floor((B.h-20)/14)));
+    const Q=timesOf(ch,d),a=d.series[0],b=d.series[1],all2=Q.flatMap(p=>[p.a,p.b]);if(!b){msg(D,B,q,"A timeline needs names, starts and ends");return;}
+    let L=ch.ax==="labels"&&ch.axl&&ch.axl.length?ch.axl:null;const words=s=>d.cats.map((_,i)=>s.v[i]==null&&s.t?s.t[i]:""),W0=all2.flatMap(words).filter(Boolean);if(!L&&W0.length)L=wordAxis(W0);
+    const day=!L&&all2.some(s=>s.fmt&&/^date/.test(s.fmt.nf||"")),low=L&&L.map(x=>x.trim().toLowerCase()),pos=(s,i)=>{const t=((s.t&&s.t[i])||"").trim().toLowerCase();let k=t?low.indexOf(t):-1;if(k<0&&t.length>=3)k=low.findIndex(x=>x.length>=3&&(x.startsWith(t)||t.startsWith(x)&&/^[a-z]+$/.test(t)));return k>=0?k:s.v[i]!=null?s.v[i]-1:null;};
+    const time=(p,c,i)=>{let s=L?pos(p.a,i):p.a.v[i],e=L?pos(p.b,i):p.b.v[i];const dn=p.p;if(s==null)s=e;if(e==null)e=s;if(s==null)return null;if(s>e)[s,e]=[e,s];return{c,s,e:L?e+1:e,i:d.idx[i],p:dn&&dn.v[i]!=null?Math.max(0,Math.min(1,Math.abs(dn.v[i])>1?dn.v[i]/100:dn.v[i])):null,ls:L?p.a.t&&p.a.t[i]||"":"",le:L?p.b.t&&p.b.t[i]||"":""};};
+    /* each row holds its times one after another */
+    let R=d.cats.map((c,i)=>({c,i:d.idx[i],T:Q.map(p=>time(p,c,i)).filter(Boolean).sort((x,y)=>x.s-y.s||y.e-x.e)})).filter(r=>r.c||r.T.length);
+    if(!R.some(r=>r.T.length)){msg(D,B,q,L?"No start or end matches a label":"A timeline needs names, starts and ends");return;}const all=R.length;R=R.slice(0,Math.max(1,Math.floor((B.h-20)/14)));
     let lo=0,hi=1,T=[];const fs=10.5,lw=Math.min(B.w*.3,Math.max(...R.map(r=>D.tw(r.c,fs)))+12),x0=B.x+lw,W=B.w-lw-4,A=onum(ch.a0),Z=onum(ch.a1),S=onum(ch.as),pick=ch.ax==="range";
     if(L){hi=L.length;}
-    else{const in_=R.filter(r=>r.s!=null),K=in_.length?in_:[{s:0,e:1}];lo=Math.min(...K.map(r=>r.s));hi=Math.max(...K.map(r=>r.e));if(ch.now&&day&&!(pick&&Z!=null)){const t=todayN();lo=Math.min(lo,t);hi=Math.max(hi,t+1);}
+    else{const in_=R.flatMap(r=>r.T),K=in_.length?in_:[{s:0,e:1}];lo=Math.min(...K.map(r=>r.s));hi=Math.max(...K.map(r=>r.e));if(ch.now&&day&&!(pick&&Z!=null)){const t=todayN();lo=Math.min(lo,t);hi=Math.max(hi,t+1);}
       if(pick&&A!=null)lo=A;if(pick&&Z!=null)hi=Z;if(!(hi>lo))hi=lo+1;
       if(day){const span=hi-lo,m0=fromSerial(lo),y=m0.getUTCFullYear(),m=m0.getUTCMonth(),dd=m0.getUTCDate(),fix=pick&&(A!=null||ch.au||S);let u=pick&&ch.au,st=pick&&S>0?Math.round(S)||1:0;
         if(!u)u=span<=45?"day":span<=1500?"month":"year";const size={day:1,week:7,month:30.4,quarter:91.3,year:365}[u];if(!st)st=Math.max(1,Math.ceil(span/size/Math.max(3,W/(u==="day"||u==="week"?52:58))));
@@ -4545,17 +4645,18 @@ const DRAW={
         const name=v=>{const z=fromSerial(v),mm=MONTHS[z.getUTCMonth()].slice(0,3),yy=String(z.getUTCFullYear());return u==="day"||u==="week"?z.getUTCDate()+" "+mm:u==="year"?yy:u==="quarter"?`Q${Math.floor(z.getUTCMonth()/3)+1} ${yy.slice(2)}`:mm+(z.getUTCMonth()<st||span>330&&v===step(0)?" "+yy.slice(2):"");};
         for(let k=0;k<400;k++){const v=step(k);if(pick&&Z!=null&&v>hi)break;T.push([v,name(v)]);if(v>=hi)break;}
         if(!(pick&&A!=null))lo=Math.min(lo,T[0][0]);if(!(pick&&Z!=null))hi=Math.max(hi,T[T.length-1][0]);
-      }else{const s=scale(!(pick&&A!=null)&&lo>0&&lo<=12?0:lo,hi,Math.max(3,Math.min(12,W/44)),R.every(r=>r.s==null||Number.isInteger(r.s)&&Number.isInteger(r.e)),pick?A:null,pick?Z:null,pick?S:null);T=s.T.map(v=>[v,brief(v,a.fmt)]);lo=s.a;hi=s.b;}
+      }else{const s=scale(!(pick&&A!=null)&&lo>0&&lo<=12?0:lo,hi,Math.max(3,Math.min(12,W/44)),K.every(r=>Number.isInteger(r.s)&&Number.isInteger(r.e)),pick?A:null,pick?Z:null,pick?S:null);T=s.T.map(v=>[v,brief(v,a.fmt)]);lo=s.a;hi=s.b;}
     }
     const xx=v=>x0+(Math.max(lo,Math.min(hi,v))-lo)/((hi-lo)||1)*W,y0=B.y+18,band=(B.h-18)/R.length,bh=Math.min(20*thickOf(ch),band*Math.min(.9,.62*thickOf(ch)));
     if(L){const sw=W/L.length,wide=Math.max(1,...L.map(t=>Math.min(90,D.tw(t,9.5))))+8,k=Math.max(1,Math.ceil(wide/sw));L.forEach((t,i)=>{if(!q.nogrid&&(k===1||i%k===0))D.line(x0+sw*i,y0,x0+sw*i,B.y+B.h,{stroke:q.border,sw:1});if(i%k===0)D.text(D.fit(t,sw*k-4,9.5),x0+sw*(i+.5),B.y+9,{size:9.5,col:q.muted,an:"c"});});if(!q.nogrid)D.line(x0+W,y0,x0+W,B.y+B.h,{stroke:q.border,sw:1});}
     else{const see=thin(T,W,Math.max(...T.map(t=>D.tw(t[1],9.5)))+8);T.forEach(([v,l],i)=>{if(!see(v,i))return;const x=xx(v);if(!q.nogrid)D.line(x,y0,x,B.y+B.h,{stroke:q.border,sw:1});const w=D.tw(l,9.5);D.text(l,Math.max(x0+w/2-4,Math.min(x,B.x+B.w-w/2+2)),B.y+9,{size:9.5,col:q.muted,an:"c"});});}
     const say=(r,k)=>L?L[Math.round(k?r.e-1:r.s)]||(k?r.le:r.ls)||"":day?fmtVal(k?r.e:r.s,a.fmt):full(k?r.e:r.s,a.fmt);
-    R.forEach((r,k)=>{const y=y0+band*(k+.5),cc=q.ser[ch.many?r.i%6:0];D.text(D.fit(r.c,lw-10,fs),B.x,y+3.6,{size:fs,col:q.text});D.rect(x0,y-bh/2,W,bh,{r:4,fill:mx(q.muted,q.card,.12)});
-      if(r.s==null||L&&r.s>=hi)return;const T0=`${r.c}\n${say(r,0)} → ${say(r,1)}${r.p!=null?" · "+fixedPct(r.p)+" done":""}`;if(r.e<lo||r.s>hi||r.e===lo&&r.s<lo)return;
+    R.forEach((row,k)=>{const y=y0+band*(k+.5),cc=q.ser[ch.many?row.i%6:0],r=row,many=row.T.length>1;D.text(D.fit(r.c,lw-10,fs),B.x,y+3.6,{size:fs,col:q.text});D.rect(x0,y-bh/2,W,bh,{r:4,fill:mx(q.muted,q.card,.12)});
+      row.T.forEach((r,j)=>{if(L&&r.s>=hi)return;const T0=`${r.c}\n${say(r,0)} → ${say(r,1)}${r.p!=null?" · "+fixedPct(r.p)+" done":""}`;if(r.e<lo||r.s>hi||r.e===lo&&r.s<lo)return;
       if(r.s===r.e){const x=xx(r.s),z=bh*.55;D.path([["M",x,y-z],["L",x+z,y],["L",x,y+z],["L",x-z,y],["Z"]],{fill:cc,stroke:q.card,sw:1.5,tip:T0});return;}
-      const xa=xx(r.s),w=Math.max(3,xx(r.e)-xa);D.rect(xa,y-bh/2,w,bh,{r:4,fill:r.p!=null?mx(cc,q.card,.42):{a:cc,b:mx(cc,q.card,.7),x1:0,y1:y-bh/2,x2:0,y2:y+bh/2},tip:T0});if(r.p)D.rect(xa,y-bh/2,Math.max(3,w*r.p),bh,{r:4,fill:cc,tip:T0});
-      if(ch.labels&&bh>=11){const t=r.p!=null&&!say(r,0)?fixedPct(r.p):say(r,0)===say(r,1)?say(r,0):`${say(r,0)} – ${say(r,1)}`,tw=D.tw(t,9);if(tw<w-8){const dim=mx(cc,q.card,.42),put=c=>D.text(t,xa+6,y+3.2,{size:9,b:true,col:onCol(q,c)}),e=w*(r.p||0);if(r.p==null||e>=tw+6)put(cc);else if(e<=6||onCol(q,cc)===onCol(q,dim))put(dim);else{D.clip(boxPath(xa,y-bh/2,e,bh));put(cc);D.end();D.clip(boxPath(xa+e,y-bh/2,w-e,bh));put(dim);D.end();}}else if(xa+w+tw+8<x0+W)D.text(t,xa+w+5,y+3.2,{size:9,col:q.text});}
+      const xa=xx(r.s),w=Math.max(3,xx(r.e)-xa);D.rect(xa,y-bh/2,w,bh,{r:4,fill:r.p!=null?mx(cc,q.card,.42):{a:cc,b:mx(cc,q.card,.7),x1:0,y1:y-bh/2,x2:0,y2:y+bh/2},tip:T0,...(many?{stroke:q.card,sw:1.5}:{})});if(r.p)D.rect(xa,y-bh/2,Math.max(3,w*r.p),bh,{r:4,fill:cc,tip:T0});
+      if(ch.labels&&bh>=11){const t=r.p!=null&&!say(r,0)?fixedPct(r.p):say(r,0)===say(r,1)?say(r,0):`${say(r,0)} – ${say(r,1)}`,tw=D.tw(t,9);if(tw<w-8){const dim=mx(cc,q.card,.42),put=c=>D.text(t,xa+6,y+3.2,{size:9,b:true,col:onCol(q,c)}),e=w*(r.p||0);if(r.p==null||e>=tw+6)put(cc);else if(e<=6||onCol(q,cc)===onCol(q,dim))put(dim);else{D.clip(boxPath(xa,y-bh/2,e,bh));put(cc);D.end();D.clip(boxPath(xa+e,y-bh/2,w-e,bh));put(dim);D.end();}}else if(xa+w+tw+8<(row.T[j+1]?xx(row.T[j+1].s):x0+W)&&!row.T.some((z,i)=>i<j&&z.e>r.e))D.text(t,xa+w+5,y+3.2,{size:9,col:q.text});}
+      });
     });
     if(ch.now&&day){const t=todayN();if(t>=lo&&t<=hi){const x=xx(t+.5);D.line(x,y0-3,x,B.y+B.h,{stroke:q.rag.red,sw:1.6});D.circle(x,y0-3,3,{fill:q.rag.red,tip:"Today"});}}
     if(R.length<all)D.text(`+ ${all-R.length} more — make the card taller`,B.x+B.w,B.y+B.h+9,{size:9,col:q.muted,an:"r"});
@@ -4644,7 +4745,7 @@ function drawTable(D,ch,B,q,X,say){
   const wOf=(a,b)=>sum(W.slice(a,b+1)),line=mx(q.muted,q.card,.3);
   for(let i=0;i<n;i++){let x=B.x;const y=B.y+i*rh;if(i<hd)D.rect(B.x,y,sum(W),rh,{fill:mx(q.main,q.card,.2)});else if(ch.zebra&&(i-hd)%2)D.rect(B.x,y,sum(W),rh,{fill:mx(q.muted,q.card,.09)});
     for(let j=0;j<W.length;j++){const c=R.c1+j,m=at(rows[i],c),v=V[i][j];let w=W[j],h=rh;if(m){if(rows[i]!==Math.max(m.r1,R.r1)||c!==Math.max(m.c1,R.c1)){x+=W[j];continue;}w=wOf(j,Math.min(W.length-1,m.c2-R.c1));h=rh*Math.max(1,Math.min(n-i,m.r2-m.r1+1));}
-      const f=v&&v.f;if(f&&f.bg)D.rect(x,y,w,h,{fill:q.hl[f.bg].bg});if(v&&v.t){const t=D.fit(v.t.replace(/\s*\n\s*/g," "),w-10*k,fs,bold(i,j)),al=v.al,tx=al==="r"?x+w-7*k:al==="c"?x+w/2:x+7*k,ty=y+h/2+fs*.35,co=v.err?q.rag.red:f&&f.fg?q.hl[f.fg].ink:f&&f.bg?q.hl[f.bg].fg:q.text;D.text(t,tx,ty,{size:fs,b:bold(i,j),i:!!(f&&f.i),col:co,an:al==="r"?"r":al==="c"?"c":"l"});}
+      const f=v&&v.f;if(f&&f.bg)D.rect(x,y,w,h,{fill:hlOf(q.hl,f.bg).bg});if(v&&v.t){const t=D.fit(v.t.replace(/\s*\n\s*/g," "),w-10*k,fs,bold(i,j)),al=v.al,tx=al==="r"?x+w-7*k:al==="c"?x+w/2:x+7*k,ty=y+h/2+fs*.35,co=v.err?q.rag.red:f&&f.fg?hlOf(q.hl,f.fg).ink:f&&f.bg?hlOf(q.hl,f.bg).fg:q.text;D.text(t,tx,ty,{size:fs,b:bold(i,j),i:!!(f&&f.i),col:co,an:al==="r"?"r":al==="c"?"c":"l"});}
       x+=W[j];}
     if(!ch.nolines&&(i<n-1))D.line(B.x,y+rh,B.x+sum(W),y+rh,{stroke:i===hd-1?mx(q.main,q.card,.7):line,sw:i===hd-1?1.4:.7});}
   if(left>0||drop>0)D.text([left>0?`+ ${left} more ${left===1?"row":"rows"}`:"",drop>0?`${left>0?"":"+ "}${drop} more ${drop===1?"column":"columns"}`:""].filter(Boolean).join(", "),B.x+B.w,B.y+B.h+2,{size:9,col:q.muted,an:"r"});
@@ -4747,12 +4848,13 @@ function ownFrom(ch){
 function ownTable(ch,more){
   const rows=more?more.rows:parseCSV(ch.data||ownHead(ch.type)),body=rows.slice(1),sl=ch.type==="slicer",one=ONE.includes(ch.type),used=usedSize(rows),lst=ch.type==="timeline"&&ch.ax==="labels";
   if(one&&CHTAB!==CHED&&used.h<=2&&used.w<=2&&!(rows[1]||[])[0])return`<label class="ce-f"><span>Number <small>such as 1250, $52,000 or 58%</small></span><input type="text" data-one value="${esc((rows[1]||[])[1]||"")}" autocomplete="off" autocorrect="off" spellcheck="false"></label><div class="ce-adds"><button class="mini" type="button" data-x="many">Use several numbers</button></div>`;
-  const nr=Math.min(OWN_ROWS,Math.max(body.length,sl?3:4)),fix=/^(timeline|compare|scatter)$/.test(ch.type)?2:1,third={timeline:"Done, %",scatter:"Size"}[ch.type],nc=sl?0:Math.max(fix,(more?rows[0].length:used.w)-1),v=(r,c)=>esc((rows[r]||[])[c]||""),cell=(r,c,ph,cl,lab)=>`<td class="${cl}"><input type="text" data-r="${r}" data-c="${c}" value="${v(r,c)}" placeholder="${ph}" aria-label="${lab}" autocomplete="off" autocorrect="off" autocapitalize="${c&&r?"off":"sentences"}" spellcheck="false" enterkeyhint="next"${lst&&r&&c&&c<3?' list="axList"':""}></td>`;
-  let h="";if(!sl){h+=`<tr><td class="nm"></td>`;for(let c=1;c<=nc;c++)h+=cell(0,c,ch.type==="timeline"?["Start","End",third][c-1]||"":ch.type==="scatter"?["Across","Up",third][c-1]||"":ch.type==="table"?"Heading":nc>1||fix>1?"Series "+c:"Series","nm","Name of series "+c);h+=`<td class="xx"></td></tr>`;}
-  for(let r=1;r<=nr;r++){h+=`<tr>${cell(r,0,sl?"Button":"Name","nm","Name of row "+r)}`;for(let c=1;c<=nc;c++)h+=cell(r,c,ch.type==="table"?"":"0",ch.type==="table"?"":"no",`Row ${r}, series ${c}`);h+=`<td class="xx"><button type="button" data-delr="${r}" aria-label="Remove row ${r}" title="Remove this row">×</button></td></tr>`;}
-  if(nc>fix){h+=`<tr><td class="xx"></td>`;for(let c=1;c<=nc;c++)h+=`<td class="xx"><button type="button" data-delc="${c}" aria-label="Remove series ${c}" title="Remove this series">×</button></td>`;h+=`<td class="xx"></td></tr>`;}
+  const nr=Math.min(OWN_ROWS,Math.max(body.length,sl?3:4)),tl=ch.type==="timeline",fix=/^(timeline|compare|scatter)$/.test(ch.type)?2:1,third=ch.type==="scatter"?"Size":"",nc=sl?0:Math.max(fix,(more?rows[0].length:used.w)-1),v=(r,c)=>esc((rows[r]||[])[c]||""),cell=(r,c,ph,cl,lab)=>`<td class="${cl}"><input type="text" data-r="${r}" data-c="${c}" value="${v(r,c)}" placeholder="${ph}" aria-label="${lab}" autocomplete="off" autocorrect="off" autocapitalize="${c&&r?"off":"sentences"}" spellcheck="false" enterkeyhint="next"${lst&&r&&c&&!/^Done/.test(TP[c-1])?' list="axList"':""}></td>`;
+  const TC=tl?timeCols(Array.from({length:nc},(_,i)=>(rows[0]||[])[i+1]||"")):[],TP=[];TC.forEach((p,i)=>{TP[p.s]=i?"Start "+(i+1):"Start";if(p.e!=null)TP[p.e]=i?"End "+(i+1):"End";if(p.p!=null)TP[p.p]="Done, %";});
+  let h="";if(!sl){h+=`<tr><td class="nm"></td>`;for(let c=1;c<=nc;c++)h+=cell(0,c,tl?TP[c-1]||"":ch.type==="scatter"?["Across","Up",third][c-1]||"":ch.type==="table"?"Heading":nc>1||fix>1?"Series "+c:"Series","nm","Name of series "+c);h+=`<td class="xx"></td></tr>`;}
+  for(let r=1;r<=nr;r++){h+=`<tr>${cell(r,0,sl?"Button":"Name","nm","Name of row "+r)}`;for(let c=1;c<=nc;c++)h+=cell(r,c,ch.type==="table"?"":tl?/^Done/.test(TP[c-1])?"%":"–":"0",ch.type==="table"?"":"no",`Row ${r}, series ${c}`);h+=`<td class="xx"><button type="button" data-delr="${r}" aria-label="Remove row ${r}" title="Remove this row">×</button></td></tr>`;}
+  if(nc>fix){h+=`<tr><td class="xx"></td>`;for(let c=1;c<=nc;c++)h+=tl&&c<3&&TC.length<2?`<td class="xx"></td>`:`<td class="xx"><button type="button" data-delc="${c}" aria-label="Remove ${tl?esc(TP[c-1]):"series "+c}" title="${tl&&!/^Done/.test(TP[c-1])?"Remove this start and end":"Remove this series"}">×</button></td>`;h+=`<td class="xx"></td></tr>`;}
   const addS=!sl&&nc<OWN_COLS&&(/^(columns|line|bars|radar|heat|table)$/.test(ch.type)||third&&nc<3);
-  return`<div class="ce-tabw"><table class="ce-tab"><tbody>${h}</tbody></table></div><div class="ce-adds"><button class="mini" type="button" data-x="addr">+ Row</button>${addS?'<button class="mini" type="button" data-x="addc">+ ${ch.type==="table"?"Column":third||"Series"}</button>':""}</div><p class="ce-hint">You can paste a table here. Dates look like 2026-12-31.</p>`;
+  return`<div class="ce-tabw"><table class="ce-tab"><tbody>${h}</tbody></table></div><div class="ce-adds"><button class="mini" type="button" data-x="addr">+ Row</button>${addS?`<button class="mini" type="button" data-x="addc">+ ${ch.type==="table"?"Column":third||"Series"}</button>`:""}${tl&&nc+2<=OWN_COLS?`<button class="mini" type="button" data-x="addt" title="Another start and end for each row">+ Start &amp; end</button>`:""}${tl&&nc<OWN_COLS&&TC[TC.length-1].p==null?`<button class="mini" type="button" data-x="addd" title="How much of the last start and end is done">+ Done, %</button>`:""}</div>${tl?`<p class="ce-hint">A row can have as many starts and ends as you add. Leave the ones it doesn’t need empty.</p>`:""}<p class="ce-hint">You can paste a table here. Dates look like 2026-12-31.</p>`;
 }
 /* what the boxes say now */
 function ownRead(){
@@ -4774,7 +4876,7 @@ function selRange(){
   return rangeStr(R);
 }
 function guessType(range){
-  const X=sheetX(activeSheet()),d=chartData({type:"columns",range},X);{const w=chartData({type:"timeline",range},X),m=w.series&&w.series.map(s=>s.name.toLowerCase());if(m&&m.length>1&&m.length<4&&/start|from|begin/.test(m[0])&&/end|finish|to|due/.test(m[1]))return"timeline";}if(d.bad||!d.series||!d.series.length)return"columns";
+  const X=sheetX(activeSheet()),d=chartData({type:"columns",range},X);{const w=chartData({type:"timeline",range},X),m=w.series&&w.series.map(s=>s.name.toLowerCase());if(m&&m.length>1&&(m.length<4||m.slice(2).every(x=>/start|from|begin|end|finish|due/.test(x)||isDone(x)))&&/start|from|begin/.test(m[0])&&/end|finish|to|due/.test(m[1]))return"timeline";}if(d.bad||!d.series||!d.series.length)return"columns";
   const n=d.cats.length,k=d.series.length,nm=d.series.map(s=>s.name.toLowerCase());
   if(n===1&&k===1)return"metric";
   if(k===2&&/start|from|begin/.test(nm[0])&&/end|finish|to|due/.test(nm[1]))return"timeline";
@@ -4885,7 +4987,7 @@ function axFit(L,n,by){
 function axStart(ch){   /* the labels to begin with */
   let d=null;try{d=chartData({...ch,ax:"",sort:"",top:null},sheetX(activeSheet()));}catch(e){}const ok=d&&!d.bad&&d.series.length;
   if(ch.type!=="timeline")return ok&&d.cats.length?d.cats.slice(0,AX_MAX):carryOn("",6);
-  if(ok){const w=d.series.slice(0,2).flatMap(s=>(s.t||[]).filter((t,i)=>s.v[i]==null)).filter(Boolean);if(w.length)return wordAxis(w);const m=Math.max(0,...d.series.slice(0,2).flatMap(s=>s.v.filter(v=>v!=null)));if(m>=1&&m<=AX_MAX)return carryOn("",Math.max(4,Math.ceil(m)));}
+  if(ok){const T2=timesOf(ch,d).flatMap(p=>[p.a,p.b]),w=T2.flatMap(s=>(s.t||[]).filter((t,i)=>s.v[i]==null)).filter(Boolean);if(w.length)return wordAxis(w);const m=Math.max(0,...T2.flatMap(s=>s.v.filter(v=>v!=null)));if(m>=1&&m<=AX_MAX)return carryOn("",Math.max(4,Math.ceil(m)));}
   return carryOn("",12);
 }
 /* ---- the whole dashboard's look ---- */
@@ -4938,7 +5040,14 @@ function showTip(e){
   const[a,...b]=m.dataset.tip.split("\n");chTip.innerHTML=b.length?`<small>${esc(a)}</small>${esc(b.join(" "))}`:esc(a);chTip.hidden=false;
   const w=chTip.offsetWidth,h=chTip.offsetHeight;chTip.style.left=Math.max(6,Math.min(e.clientX-w/2,innerWidth-w-6))+"px";chTip.style.top=(e.clientY-h-14<6?e.clientY+18:e.clientY-h-14)+"px";
 }
+/* the edge of the settings panel, dragged to give it more room or less */
+const ED_W=292,edWidth=w=>Math.max(230,Math.min(760,Math.round(w)));
+function setEdW(w,keep){w=edWidth(w);app.style.setProperty("--edw",w+"px");$("edGrip").setAttribute("aria-valuenow",w);if(keep){prefs.edW=w;markDirty();}}
 function wireBoard(){
+  const eg=$("edGrip"),edNow=()=>(STED?styleEd:chartEd).offsetWidth;
+  eg.addEventListener("pointerdown",e=>{if(e.button>0)return;const x=e.clientX,w=edNow();let to=w,raf=0;eg.classList.add("on");follow(e,ev=>{to=Math.min(w+x-ev.clientX,workspace.clientWidth-(mqWide.matches?240:40));if(!raf)raf=requestAnimationFrame(()=>{raf=0;setEdW(to);});},()=>{cancelAnimationFrame(raf);eg.classList.remove("on");setEdW(to,true);});});
+  eg.addEventListener("dblclick",()=>{setEdW(ED_W,true);sfx("tick");});
+  eg.addEventListener("keydown",e=>{const d={ArrowLeft:20,ArrowRight:-20}[e.key];if(d){e.preventDefault();e.stopPropagation();setEdW(edNow()+d,true);}});
   for(const b of["bdAdd","bdFirst"])$(b).addEventListener("click",addOwn);
   for(const b of["bdSheet","bdFirstS"])$(b).addEventListener("click",()=>{if(!S)return;if(!S.used.h){setMode("write");toast("This spreadsheet is empty. Type a table, select it, then tap Chart",{icon:IC.info,dur:4200});return;}closeChartEd();startPick();});
   $("bdStyle").addEventListener("click",openStyle);wirePage(styleEd,buildStyle);wirePage($("rdBar"),()=>{});
@@ -4968,7 +5077,7 @@ function wireBoard(){
   chartEd.addEventListener("click",e=>{
     const t=e.target.closest("[data-type]"),c=e.target.closest("[data-col]"),x=e.target.closest("[data-x]"),id=CHED,ch=S&&S.look.charts[id];if(!ch)return;
     const dr=e.target.closest("[data-delr]"),dc=e.target.closest("[data-delc]"),sr=e.target.closest("[data-src]");
-    if(dr||dc){const rows=parseCSV(ownRead());if(dr)rows.splice(+dr.dataset.delr,1);else rows.forEach(r=>r.splice(+dc.dataset.delc,1));ownSave(rows.some(r=>r.some(Boolean))?toCSV(rows):"",true);sfx("delete");return;}
+    if(dr||dc){const rows=parseCSV(ownRead());if(dr)rows.splice(+dr.dataset.delr,1);else{const c=+dc.dataset.delc,w=Math.max(...rows.map(r=>r.length));let L=[c];if(ch.type==="timeline"){const p=timeCols(Array.from({length:w-1},(_,i)=>rows[0][i+1]||"")).find(p=>p.s===c-1||p.e===c-1);if(p)L=[p.p,p.e,p.s].filter(x=>x!=null).map(x=>x+1);}L.sort((a,b)=>b-a).forEach(x=>rows.forEach(r=>r.splice(x,1)));if(ch.type==="timeline"){const H=rows[0];timeCols(Array.from({length:Math.max(...rows.map(r=>r.length))-1},(_,i)=>H[i+1]||"")).forEach((p,i)=>{for(const[x,n]of[[p.s,"Start"],[p.e,"End"]])if(x!=null&&new RegExp("^"+n+"( \\d+)?$").test(H[x+1]||""))H[x+1]=n+(i?" "+(i+1):"");});}}ownSave(rows.some(r=>r.some(Boolean))?toCSV(rows):"",true);sfx("delete");return;}
     if(sr){const own=+sr.dataset.src;if(own===(ch.own||0))return;
       if(own)setChart(id,{own:1,data:ch.data&&!ownBlank(ch.data)?ch.data:ownFrom(ch)});
       else if(parseRange(ch.range))setChart(id,{own:0});
@@ -4981,7 +5090,7 @@ function wireBoard(){
     else if(c){const q=(ch.cols||[]).slice();if(q.length)q[0]="";setChart(id,{col:c.dataset.col,cols:q});buildChartEd();sfx("tick");}
     else if(x){const k=x.dataset.x,L=chartsOf(S.look),i=L.findIndex(z=>z.id===id);
       if(k==="close")closeChartEd();else if(k==="cols"){setChart(id,{cols:null});buildChartEd();sfx("tick");}else if(k==="many"){CHTAB=id;buildChartEd();}
-      else if(k==="addr"||k==="addc")ownGrow(k==="addr");
+      else if(k==="addr"||k==="addc")ownGrow(k==="addr");else if(k==="addt"||k==="addd")addTime(k==="addd");
       else if(k==="pick")startPick();
       else if(k==="del"){closeChartEd();edit(()=>{delete S.look.charts[id];});toast("Deleted — ⌘Z brings it back",{icon:IC.trash,dur:2600});sfx("delete");}
       else if(k==="dup"){const n=uid(),nx=L[i+1];edit(()=>{S.look.charts[n]={...S.look.charts[id],o:nx?(ch.o+nx.o)/2:ch.o+1};});openChartEd(n);sfx("create");}
@@ -5023,6 +5132,13 @@ function ownGrow(row,c=0){
   const data=ownRead();LIVE=null;if((S.look.charts[CHED].data||"")!==data){OWNED=ownKey({...S.look.charts[CHED],data});setChart(CHED,{data});}
   const ch=S.look.charts[CHED],rows=parseCSV(ch.data||"");while(rows.length<=(row?nr+1:nr))rows.push([]);for(const r of rows)while(r.length<=(row?nc:nc+1))r.push("");
   buildChartEd({rows});const i=chartEd.querySelector(row?`.ce-tab [data-r="${nr+1}"][data-c="${c}"]`:`.ce-tab [data-r="0"][data-c="${nc+1}"]`);if(i)i.focus();
+}
+/* another start and end for every row of a timeline, or how much of the last one is done */
+function addTime(done){
+  const id=CHED,rows=parseCSV(ownRead()||ownHead("timeline")),n=Math.max(2,...rows.map(r=>r.length-1),...[...chartEd.querySelectorAll(".ce-tab input")].map(i=>+i.dataset.c)),H=rows[0];while(H.length<=n)H.push("");
+  const T=timeCols(H.slice(1));T.forEach((p,i)=>{if(!H[p.s+1])H[p.s+1]=i?"Start "+(i+1):"Start";if(p.e!=null&&!H[p.e+1])H[p.e+1]=i?"End "+(i+1):"End";if(p.p!=null&&!H[p.p+1])H[p.p+1]="Done, %";});   /* names keep the columns apart */
+  if(done)H.push("Done, %");else H.push("Start "+(T.length+1),"End "+(T.length+1));for(const r of rows)while(r.length<H.length)r.push("");
+  ownSave(toCSV(rows),true,rows.length>1?[1,n+1]:null);if(CHED===id){const w=chartEd.querySelector(".ce-tabw");if(w)w.scrollLeft=w.scrollWidth;}sfx("create");
 }
 const reorder=ids=>edit(()=>{ids.forEach((id,i)=>{if(S.look.charts[id])S.look.charts[id].o=i+1;});});
 function follow(e,mv,up){
@@ -5139,23 +5255,25 @@ function pdfTable(n,X,o,P,tw,F,x0,room,at0,ask){
   for(const m of mg)if(m.r2>m.r1&&L[m.r1][m.c1]){let s=0;for(let r=m.r1;r<=m.r2;r++)s+=H[r];const need=L[m.r1][m.c1].length*lh+py*2;if(need>s)H[m.r2]+=need-s;}
   let hH=0;for(let r=0;r<hd;r++)hH+=H[r];const again=hd&&hH<(ph-2*M)*.5;
   const joined=r=>r+1<h&&(byRow.get(r)||[]).some(m=>m.r2>r);   /* a page never ends inside a merged cell, if it can be helped */
+  /* lines of one's own are drawn over a finished page, the plain ones first */
+  const LN=hasLines(X.look.cells),EQ=[],ruled=()=>{for(const q of EQ.splice(0).map((e,i)=>[plainEdge(e[4])?0:e[4].lw||1,i,e]).filter(z=>z[0]>=0).sort((a,b)=>a[0]-b[0]||a[1]-b[1])){const[x1,y1,x2,y2,e]=q[2],w=q[0]?Math.max(.6,q[0]*.7):.6;if(!q[0]&&!o.lines)continue;const j=q[0]>1?w/2:0,h=y1===y2;D.line(x1-(h?j:0),y1-(h?0:j),x2+(h?j:0),y2+(h?0:j),{stroke:q[0]&&e.lc?hlOf(P.hl,e.lc).ink:P.border,sw:w});}};
   let pg=at0?at0.i:0,y=at0?at0.y:F.page(0).top,D;const bot=ph-M-4;
   /* no use beginning at the very foot of a page */
   let lead=0;for(let r=0;r<Math.min(h,hd+3);r++)lead+=H[r];if(at0&&y+Math.min(lead,(bot-M)*.6)>bot&&y>F.page(pg).top+1){pg++;y=M;}
   for(const[c1,c2]of bands){
-    if(c1!==bands[0][0]){pg++;y=M;}D=F.page(pg);const top=y,fresh=r=>{D=F.page(++pg);y=M;if(again&&r>=hd)for(let i=0;i<hd;i++)y+=row(i,y);},cols=[];if(c1>=sd&&c1>0&&sW)for(let c=0;c<sd;c++)cols.push(c);for(let c=c1;c<=c2;c++)cols.push(c);
+    if(c1!==bands[0][0]){pg++;y=M;}D=F.page(pg);const top=y,fresh=r=>{ruled();D=F.page(++pg);y=M;if(again&&r>=hd)for(let i=0;i<hd;i++)y+=row(i,y);},cols=[];if(c1>=sd&&c1>0&&sW)for(let c=0;c<sd;c++)cols.push(c);for(let c=c1;c<=c2;c++)cols.push(c);
     const row=(r,y)=>{let x=x0;for(const c of cols){const m=byRow.size&&at(r,c);let cwid=W[c],hh=H[r];
         if(m){if(m.r1!==r||m.c1!==c){x+=W[c];continue;}cwid=wOf(c,Math.min(m.c2,c<c1?sd-1:c2));hh=0;for(let i=m.r1;i<=m.r2;i++)hh+=H[i];}
-        const v=V[r][c],f=v&&v.f,bg=f&&f.bg?P.hl[f.bg].bg:r<hd||c<sd?P.raised:null,ln=L[r][c];
-        if(bg||o.lines)D.rect(x,y,cwid,hh,{fill:bg,stroke:o.lines?P.border:null,sw:.6});
-        if(ln){const col=v.err?P.c.red:f&&f.fg?P.hl[f.fg].ink:f&&f.bg?P.hl[f.bg].fg:P.text,bd=bold(r,v,c),it=!!(f&&f.i);let yy=y+(hh-ln.length*lh)/2+fs*.98;const url=/^https?:\/\/\S+$/i.test(v.t)?v.t:null;if(url)D.links.push([x,y,cwid,hh,url]);
+        const v=V[r][c],f=v&&v.f,bg=f&&f.bg?hlOf(P.hl,f.bg).bg:r<hd||c<sd?P.raised:null,ln=L[r][c];
+        if(!LN){if(bg||o.lines)D.rect(x,y,cwid,hh,{fill:bg,stroke:o.lines?P.border:null,sw:.6});}else{if(bg)D.rect(x,y,cwid,hh,{fill:bg});const z=m||{r2:r,c2:c},e=edgesOf(X.look.cells,mg,r,c,z.r2,z.c2),X2=x+cwid,Y2=y+hh;EQ.push([X2,y,X2,Y2,e.r],[x,Y2,X2,Y2,e.b]);if(c===cols[0])EQ.push([x,y,x,Y2,e.l]);if(r===0||y<=M+.1||y===top)EQ.push([x,y,X2,y,e.t]);}
+        if(ln){const at=bg||P.bg,cc=v.err?P.c.red:f&&f.fg?hlOf(P.hl,f.fg).ink:f&&f.bg?hlOf(P.hl,f.bg).fg:P.text,col=f&&own(f.fg)&&contrast(hx(cc),hx(at))<1.35?inkOn(at):cc,bd=bold(r,v,c),it=!!(f&&f.i);let yy=y+(hh-ln.length*lh)/2+fs*.98;const url=/^https?:\/\/\S+$/i.test(v.t)?v.t:null;if(url)D.links.push([x,y,cwid,hh,url]);
           for(const s of ln){const wd=tw(s,fs,bd,it),tx=v.al==="r"?x+cwid-px-wd:v.al==="c"?x+(cwid-wd)/2:x+px;D.text(s,tx,yy,{size:fs,b:bd,i:it,col});
             if(f&&f.u||url)D.line(tx,yy+fs*.14,tx+wd,yy+fs*.14,{stroke:col,sw:fs*.06});if(f&&f.s)D.line(tx,yy-fs*.28,tx+wd,yy-fs*.28,{stroke:col,sw:fs*.06});yy+=lh;}}
         x+=W[c];}return H[r];};
     for(let r=0;r<h;){let e=r,sH=H[r];while(joined(e)){e++;sH+=H[e];}
       if(y+sH>bot&&y>M+(again?hH:0)+1&&!(hd&&r===hd&&y<=top+hH+1))fresh(r);
       for(;r<=e;r++){if(y+H[r]>bot&&y>M+1&&H[r]<bot-M&&e-r>0&&sH>bot-M)fresh(r);y+=row(r,y);}}
-    if(X.used.h>PDF_ROWS)D.text(`The first ${group(String(PDF_ROWS))} of ${group(String(X.used.h))} rows.`,x0,Math.min(y+12,ph-24),{size:8,i:true,col:P.muted});
+    ruled();if(X.used.h>PDF_ROWS)D.text(`The first ${group(String(PDF_ROWS))} of ${group(String(X.used.h))} rows.`,x0,Math.min(y+12,ph-24),{size:8,i:true,col:P.muted});
   }
   return{i:pg,y};
 }
@@ -5720,7 +5838,7 @@ function applyPrefs(){
   $("setType").checked=prefs.type;
   $("setMixAudio").checked=prefs.mixAudio!==false;
   $("sortSel").value=prefs.sort;
-  syncSoundUI();syncChips();
+  setEdW(prefs.edW||ED_W);syncSoundUI();syncChips();
 }
 
 /* ============================== SELECTION MODE ============================== */
@@ -5797,7 +5915,7 @@ function setIcons(){
   for(const[id,svg]of Object.entries(map)){const el=$(id);if(el)el.innerHTML=svg;}
   segBtns.forEach(b=>{b.querySelector(".sgi").innerHTML=b.dataset.mode==="read"?IC.eye:b.dataset.mode==="board"?IC.chart:IC.pen;});
   document.querySelector("#btnFns .sgi").innerHTML=IC.fx;
-  const bar={undo:IC.undo,redo:IC.redo,"al-l":IC.alL,"al-c":IC.alC,"al-r":IC.alR,bg:IC.fill,fg:IC.ink,sum:IC.sigma,head:IC.headRow,cells:IC.grid,merge:IC.merge,chart:IC.chart};
+  const bar={undo:IC.undo,redo:IC.redo,"al-l":IC.alL,"al-c":IC.alC,"al-r":IC.alR,bg:IC.fill,fg:IC.ink,lines:IC.lines,sum:IC.sigma,head:IC.headRow,cells:IC.grid,merge:IC.merge,chart:IC.chart};
   for(const k in bar){const b=document.querySelector(`#formatbar [data-cmd="${k}"]`);(b.querySelector(".fbi")||b).innerHTML=bar[k];}
 }
 
@@ -5960,7 +6078,7 @@ function wire(){
   $("setExport").addEventListener("click",()=>{closePop();backupAll();});
   $("setExportPDF").addEventListener("click",()=>openPdf(sheets.slice().sort((a,b)=>b.updated-a.updated).map(n=>n.id)));
   $("setReset").addEventListener("click",()=>{
-    const keep={lastFolder:ui.folderId,filter:prefs.filter,sort:prefs.sort};
+    const keep={lastFolder:ui.folderId,filter:prefs.filter,sort:prefs.sort,myCols:prefs.myCols||[]};
     prefs={...DEF_PREFS,...keep};
     applyPrefs();setMode("write",true);persist();
     toast("Preferences reset",{kind:"ok",icon:IC.check,dur:2000});
