@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Tabula — a spreadsheet console for iPad  ·  v3.5
+  Tabula — a spreadsheet console for iPad  ·  v3.6
   ─────────────────────────────────────────────────────────────
   INSTALL (GitHub Pages + iPad Home Screen):
   1. Repo → Settings → Pages → Deploy from branch → / root.
@@ -1143,7 +1143,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
 <div id="app" data-mode="write" class="sb-closed">
   <aside id="sidebar" aria-label="Sheets and folders">
     <div class="sb-top">
-      <div class="brand"><span class="pr">❯</span>Tabula<span class="cursor">▍</span><span class="ver">v3.5</span></div>
+      <div class="brand"><span class="pr">❯</span>Tabula<span class="cursor">▍</span><span class="ver">v3.6</span></div>
       <button id="sbClose" class="ib" aria-label="Close sidebar"></button>
     </div>
     <div class="sb-tools">
@@ -1323,7 +1323,8 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
     <dd>New sheet asks for a file name · ⋯ → rename, move, export · tap the open sheet again to close it.</dd>
     <dd>Colours, number formats, column widths, merged cells and charts are kept beside them in <code>.tabula.json</code>, so the .csv files stay plain.</dd>
     <dt>Cells</dt>
-    <dd>Type to fill the selected cell. Return goes down, Tab goes right. Double-click, Return or <b>F2</b> edits; on a touch screen, tap the selected cell again.</dd>
+    <dd>Type to fill the selected cell. Return goes down, Tab goes right. Double-click, Return or <b>F2</b> edits; on a touch screen, tap the cell twice quickly.</dd>
+    <dd>To select nothing, tap what is selected, tap an empty part of the window, or press <b>Esc</b>.</dd>
     <dd><code>12.5</code> number · <code>$5</code> <code>€5</code> money · <code>20%</code> percent · <code>2026-12-31</code> date · <code>14:30</code> time · <code>TRUE</code></dd>
     <dd>Codes such as <code>007</code> stay as text. Start with <code>'</code> to keep anything as text.</dd>
     <dd>Option-Return puts a line break in a cell.</dd>
@@ -1424,7 +1425,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
     <button class="menu-row" id="setExportPDF" type="button"><span id="setPdfIco"></span><span class="mlab">Export all sheets as PDF</span></button>
     <div class="pop-div"></div>
     <button class="menu-row" id="setReset" type="button"><span id="setResetIco"></span><span class="mlab">Reset preferences</span></button>
-    <div class="pop-foot" id="setStats">Tabula v3.5 · sheets stored in GitHub</div>
+    <div class="pop-foot" id="setStats">Tabula v3.6 · sheets stored in GitHub</div>
   </div>
 </div>
 <div id="popSheet" class="pop" hidden></div>
@@ -1641,7 +1642,7 @@ function ensureWebFonts(){
 }
 
 /* ============================== STATE ============================== */
-const KEY="tabula.v1",VERSION="v3.5";
+const KEY="tabula.v1",VERSION="v3.6";
 const DEF_PREFS={theme:"midnight",mode:"write",fontSize:15,lineNumbers:true,gridLines:true,crt:true,sound:true,type:false,mixAudio:true,sort:"edited",filter:"folder",font:"sf",lastFolder:null,readMargin:3,pdf:{},myCols:[],edW:0};
 let sheets=[],folders=[],activeId=null,prefs={...DEF_PREFS},storageOK=true;
 const ui={query:"",folderId:null,selectMode:false,selection:new Set(),sbOpen:window.innerWidth>=900,mode:"write",slices:{},fns:false,fnGroup:"Sums & statistics",focus:false,setTab:"appearance"};
@@ -2546,7 +2547,7 @@ function updateCounts(){updatePos();}
 function updatePos(){
   if(!S||!activeSheet()){$("stPos").textContent="—";$("stSum").textContent="";return;}
   if(ui.mode!=="write"){$("stPos").textContent=ui.mode==="board"?plural(Object.keys(S.look.charts).length,"chart"):"table";$("stSum").textContent=`${S.used.h} × ${S.used.w}`;return;}
-  $("stPos").textContent=$("fxRef").textContent;
+  $("stPos").textContent=$("fxRef").textContent||"—";
   const R=selUsed(),v=[];let filled=0;
   if(S.sel.full||R.r1!==R.r2||R.c1!==R.c2)for(let r=R.r1;r<=Math.min(R.r2,S.used.h-1);r++)for(let c=R.c1;c<=Math.min(R.c2,S.used.w-1);c++){const x=S.calc.get(r,c);if(x!=null&&x!=="")filled++;if(typeof x==="number")v.push([x,r,c]);}
   if(v.length>1){
@@ -3223,7 +3224,7 @@ function applyTrim(T){
   const R=selR();if(!("r"in T))S.growR=0;if(!("c"in T))S.growC=0;
   edit(()=>{S.look.trim=Object.keys(T).length?T:null;});recalc();
   /* a selection that is now hidden moves to the nearest cell that isn't */
-  if(R.r2>=S.nR||R.c2>=S.nC){const r=Math.min(R.r1,S.nR-1),c=Math.min(R.c1,S.nC-1),m=mergeAt(r,c)||{r1:r,c1:c};S.sel={ar:m.r1,ac:m.c1,fr:m.r1,fc:m.c1,full:null};}
+  if(R.r2>=S.nR||R.c2>=S.nC){const r=Math.min(R.r1,S.nR-1),c=Math.min(R.c1,S.nC-1),m=mergeAt(r,c)||{r1:r,c1:c};S.sel={ar:m.r1,ac:m.c1,fr:m.r1,fc:m.c1,full:null,none:S.sel.none};}
   renderGrid();syncFx();updatePos();syncBar();sfx("toggle");
 }
 const showAll=()=>applyTrim({});
@@ -3291,7 +3292,7 @@ function undo(redo){
   const h=hist(),from=redo?h.r:h.u,to=redo?h.u:h.r;
   if(!from.length)return;
   to.push(snap());const x=from.pop();
-  S.rows=parseCSV(x.text);S.look=JSON.parse(x.look);S.sel={...x.sel};
+  S.rows=parseCSV(x.text);S.look=JSON.parse(x.look);{const none=S.sel.none;S.sel={...x.sel,none};}
   store(x.text);scrollToCell(S.sel.fr,S.sel.fc);sfx("tick");
 }
 function syncUndo(){const h=S&&HIST.get(S.id);$("fbUndo").disabled=!h||!h.u.length;$("fbRedo").disabled=!h||!h.r.length;}
@@ -3415,7 +3416,7 @@ function rowHTML(r,top,R,a=G.c1,z=G.c2){
     if(c<skip)cls+=" sp";
     if(x)cls+=cellCls(x.f);
     if(r>=R.r1&&r<=R.r2&&c>=R.c1&&c<=R.c2)cls+=" sel";
-    if(!s.full&&r===s.ar&&c===s.ac)cls+=" cur";
+    if(!s.full&&!s.none&&r===s.ar&&c===s.ac)cls+=" cur";
     h+=`<div class="${cls}" style="left:${G.x[c]}px;top:${top}px;width:${w}px;${cellStyle(x&&x.f)}${gridEdges(r,c,r,c,c<skip)}">${t?`<span${span}>${esc(t)}</span>`:""}</div>`;
   }
   return h;
@@ -3438,7 +3439,7 @@ function mergedHTML(R,q,top){
     const c2=Math.min(m.c2,S.nC-1),x=cellView(m.r1,m.c1),w=G.x[c2+1]-G.x[m.c1],H=(m.r2-m.r1+1)*G.rh;let t=x?x.t:"",cls="c mg"+(m.r1<S.look.head?" hd":"")+(m.c1<S.look.side?" sd":"");
     if(x&&x.num&&t.length*G.ch>w-13)t="#".repeat(Math.max(1,Math.floor((w-13)/G.ch)));
     if(x)cls+=" a"+x.al+(x.err?" e":typeof x.v==="boolean"?" bo":"")+cellCls(x.f);
-    const ln=mergedEdges(m,c2);if(meets(m,R))cls+=" sel";if(!s.full&&mergeAt(s.ar,s.ac)===m)cls+=" cur";
+    const ln=mergedEdges(m,c2);if(meets(m,R))cls+=" sel";if(!s.full&&!s.none&&mergeAt(s.ar,s.ac)===m)cls+=" cur";
     h+=`<div class="${cls}" style="left:${G.x[m.c1]}px;top:${top(m.r1)}px;width:${w}px;height:${H}px;${cellStyle(x&&x.f)}${ln.css}">${t?`<span>${esc(t)}</span>`:""}${ln.strips}</div>`;
   }
   return h;
@@ -3449,7 +3450,7 @@ function renderGrid(){
   G.lines=hasLines(S.look.cells);frozen();const hr=G.hr,sc=G.sc;
   G.r1=Math.max(hr,Math.floor(st/G.rh)-6);G.r2=Math.min(S.nR-1,Math.ceil((st+vh)/G.rh)+6);
   G.c1=Math.max(sc,colAt(sl)-6);G.c2=Math.min(S.nC-1,colAt(Math.max(0,sl+vw-G.gw))+2);
-  const R=selR();
+  const R=S.sel.none?{r1:-1,r2:-2,c1:-1,c2:-2}:selR();
   /* column letters */
   let h=`<div class="g-corner${S.sel.full==="all"?" on":""}" data-all>`;
   const letter=c=>`<div class="g-col${c>=R.c1&&c<=R.c2?" on":""}${S.sel.full==="col"&&c>=R.c1&&c<=R.c2?" full":""}" style="left:${G.gw+G.x[c]}px;width:${G.x[c+1]-G.x[c]}px">${colName(c)}<i data-rz="${c}"></i></div>`;
@@ -3470,6 +3471,7 @@ function renderGrid(){
 }
 let FILL=null;   /* the block being filled by dragging the dot */
 function drawSel(){
+  if(S.sel.none){gSize.querySelectorAll(".selpart").forEach(x=>x.remove());selBox.hidden=true;return;}
   const L=outlineOf(FILL||selR());gSize.querySelectorAll(".selpart").forEach(x=>x.remove());
   /* the piece with the last cell also holds the dot for filling */
   for(const p of L){
@@ -3507,9 +3509,22 @@ function select(r,c,{extend=false,full=null,scroll=true}={}){
   if(!T.r&&r>=S.nR-3||!T.c&&c>=S.nC-1){if(!T.r){S.growR=Math.max(S.growR,Math.min(MAXR,r+40));S.nR=Math.max(S.nR,S.growR);}if(!T.c){S.growC=Math.max(S.growC,Math.min(MAXC,c+5));S.nC=Math.max(S.nC,S.growC);}layout();}
   if(!full&&!extend){const m=mergeAt(r,c);if(m){r=m.r1;c=m.c1;}}
   const s=S.sel;
-  if(extend){s.box=null;s.fr=r;s.fc=c;if(full)s.full=full;}else S.sel={ar:r,ac:c,fr:r,fc:c,full};
+  if(extend&&!s.none){s.box=null;s.fr=r;s.fc=c;if(full)s.full=full;}else S.sel={ar:r,ac:c,fr:r,fc:c,full};
   if(scroll)scrollToCell(full==="col"?Math.round(gridEl.scrollTop/G.rh)+1:r,full==="row"?colAt(gridEl.scrollLeft):c);
   renderGrid();syncFx();updatePos();syncBar();
+}
+/* nothing selected. The place is remembered, so that the arrow keys go on from there */
+function deselect(){
+  if(!S||S.sel.none)return;if(ED)commitEdit(0,0);const s=S.sel;S.sel={ar:s.ar,ac:s.ac,fr:s.ar,fc:s.ac,full:null,none:true};
+  renderGrid();syncFx();updatePos();syncBar();
+}
+let NEED=0;
+/* for whatever works on the selected cells: says so when there are none */
+function needSel(){if(!S||!S.sel.none)return false;if(Date.now()-NEED>2500){NEED=Date.now();toast("Select a cell first",{icon:IC.info,dur:2000});}return true;}
+/* is this place, a cell or a row or column header, selected already? */
+function inSel(o){
+  const s=S.sel;if(s.none)return false;const R=selR(),r=o.r>=R.r1&&o.r<=R.r2,c=o.c>=R.c1&&o.c<=R.c2;
+  return o.zone==="all"?s.full==="all":o.zone==="col"?s.full==="col"&&c:o.zone==="row"?s.full==="row"&&r:o.zone==="cell"&&r&&c;
 }
 const focusGrid=()=>gridEl.focus({preventScroll:true});
 
@@ -3517,6 +3532,7 @@ const focusGrid=()=>gridEl.focus({preventScroll:true});
 function syncFx(){
   if(ED)return;
   if(!S){fx.value="";$("fxRef").textContent="";paintFx();return;}
+  if(S.sel.none){fx.value="";$("fxRef").textContent="";paintFx();return;}
   fx.value=rawAt(S.sel.ar,S.sel.ac);
   const R=selR(),f=S.sel.full;
   $("fxRef").textContent=f==="all"?"all":f==="col"?colName(R.c1)+(R.c1===R.c2?"":":"+colName(R.c2)):f==="row"?(R.r1+1)+(R.r1===R.r2?"":":"+(R.r2+1)):A1(R.r1,R.c1)+(R.r1===R.r2&&R.c1===R.c2?"":":"+A1(R.r2,R.c2));
@@ -3566,6 +3582,7 @@ const edBox=()=>ED&&ED.src==="fx"?fx:cellEd;
 function startEdit(src,initial){
   if(!S||ui.mode!=="write")return;
   if(ED){ED.src=src;return;}
+  if(needSel()){if(src==="fx"){fx.value="";fx.blur();}return;}
   const{ar:r,ac:c}=S.sel,v=initial!=null?initial:rawAt(r,c);
   if(S.sel.full)select(r,c,{scroll:false});
   else if(!oneCell())S.sel={ar:r,ac:c,fr:r,fc:c,full:null,box:selR()};
@@ -3586,6 +3603,7 @@ function placeEd(){
 }
 function edInput(box){
   if(!ED)startEdit(box===fx?"fx":"cell",box.value);
+  if(!ED)return;
   ED.src=box===fx?"fx":"cell";ED.val=box.value;ED.pt=null;
   const o=box===fx?cellEd:fx;if(o.value!==ED.val)o.value=ED.val;
   placeEd();paintFx();drawRefs();suggest();
@@ -3667,7 +3685,7 @@ function takeSug(i){
 function insertFn(name){   /* from the Functions tab */
   closeFns();if(ui.mode!=="write")setMode("write",true);
   if(!S)return;
-  const cur=rawAt(S.sel.ar,S.sel.ac);
+  if(needSel())return;const cur=rawAt(S.sel.ar,S.sel.ac);
   startEdit("cell",(cur[0]==="="&&/[=(,;+\-*\/^&<>]\s*$/.test(cur)?cur:"=")+name+"(");
   if(NOARGS.has(name)){cellEd.value=ED.val+")";edInput(cellEd);}
 }
@@ -3722,8 +3740,8 @@ function putLines(v,Z,whole){
     }
   });
 }
-const setFmt=(attrs,whole)=>{if(!S)return;if(ED)commitEdit(0,0);edit(()=>putFmt(attrs,whole));syncBar();};
-const toggleFmt=a=>{if(!S)return;if(ED)commitEdit(0,0);const f=fmtOf(S.sel.ar,S.sel.ac);setFmt({[a]:f&&f[a]?0:1});};
+const setFmt=(attrs,whole)=>{if(!S)return;if(needSel()){syncBar();return;}if(ED)commitEdit(0,0);edit(()=>putFmt(attrs,whole));syncBar();};
+const toggleFmt=a=>{if(!S||needSel())return;if(ED)commitEdit(0,0);const f=fmtOf(S.sel.ar,S.sel.ac);setFmt({[a]:f&&f[a]?0:1});};
 function setNf(v){
   const m=/^currency(.)$/.exec(v);
   setFmt(m?{nf:"currency",cur:m[1],dp:null}:{nf:v,cur:null,dp:null});
@@ -3957,7 +3975,7 @@ function buildCellsMenu(){
   popCells.innerHTML=`<div class="pop-title">${esc($("fxRef").textContent.toUpperCase())}</div>`+rows.map((r,i)=>r?`<button class="menu-row${r.danger?" danger":""}" type="button" data-i="${i}">${r.ic}<span class="mlab">${r.lab}</span>${r.k?`<kbd>${r.k}</kbd>`:""}</button>`:`<div class="pop-div"></div>`).join("");
   popCells.querySelectorAll(".menu-row").forEach(b=>b.addEventListener("click",()=>{closePop();rows[+b.dataset.i].fn();if(!ED)focusGrid();}));
 }
-function openCellsMenu(anchor,align){if(!S)return;if(ED)commitEdit(0,0);buildCellsMenu();openPop(popCells,anchor,align||"left");}
+function openCellsMenu(anchor,align){if(!S||needSel())return;if(ED)commitEdit(0,0);buildCellsMenu();openPop(popCells,anchor,align||"left");}
 /* ---- choosing a colour: the theme's, or one's own ---- */
 let SWRM=false,LNALL=false;const MY_MAX=24;
 /* the user's colours: the ones kept on this device, then any others used in this sheet */
@@ -4013,6 +4031,7 @@ function buildLinesPop(){
 function runCmd(cmd,b){
   if(!S)return;
   if(cmd==="undo"||cmd==="redo"){undo(cmd==="redo");return;}
+  if(!/^(head|trim|chart)$/.test(cmd)&&needSel())return;
   if("bius".includes(cmd)&&cmd.length===1)toggleFmt(cmd);
   else if(/^al-/.test(cmd)){const a=cmd[3],x=cellView(S.sel.ar,S.sel.ac);setFmt({al:x&&x.f&&x.f.al===a?null:a});}
   else if(cmd==="bg"||cmd==="fg"){if(ED)commitEdit(0,0);SWRM=false;buildColourPop(cmd);openPop(popColour,b,"left");return;}
@@ -4028,10 +4047,10 @@ function runCmd(cmd,b){
 }
 function syncBar(){
   if(!S)return;
-  const f=fmtOf(S.sel.ar,S.sel.ac)||{},on=(c,v)=>{const b=document.querySelector(`#formatbar [data-cmd="${c}"]`);if(b)b.classList.toggle("on",!!v);};
+  const f=!S.sel.none&&fmtOf(S.sel.ar,S.sel.ac)||{},on=(c,v)=>{const b=document.querySelector(`#formatbar [data-cmd="${c}"]`);if(b)b.classList.toggle("on",!!v);};
   for(const k of"bius")on(k,f[k]);
   for(const a of"lcr")on("al-"+a,f.al===a);
-  on("bg",f.bg);on("fg",f.fg);on("lines",anyLine(f));on("head",S.look.head||S.look.side);on("trim",S.look.trim);on("merge",!S.sel.full&&mergeAt(S.sel.ar,S.sel.ac));
+  on("bg",f.bg);on("fg",f.fg);on("lines",anyLine(f));on("head",S.look.head||S.look.side);on("trim",S.look.trim);on("merge",!S.sel.full&&!S.sel.none&&mergeAt(S.sel.ar,S.sel.ac));
   $("nfSel").value=f.nf==="currency"?"currency"+(f.cur||"$"):f.nf||"auto";
   syncUndo();
 }
@@ -4045,7 +4064,7 @@ function hitCell(e){
   if(vy>=G.hh&&vy<G.hh+G.hr*G.rh)o.r=Math.floor((vy-G.hh)/G.rh);
   if(o.zone==="cell"){const m=mergeAt(o.r,o.c);if(m){o.r=m.r1;o.c=m.c1;}}
   if(S.look.trim&&(S.look.trim.c&&x>=G.x[S.nC]||S.look.trim.r&&y>=S.nR*G.rh)&&!(vy<G.hh&&vx<G.gw)){o.zone=null;o.out=true;}   /* past the edge of a sheet that is cut off */
-  if(vx>gridEl.clientWidth||vy>gridEl.clientHeight)o.zone=null;   /* on a scrollbar */
+  if(vx>gridEl.clientWidth||vy>gridEl.clientHeight){o.zone=null;o.out=false;}   /* on a scrollbar */
   return o;
 }
 /* follow a drag to its end; near an edge the grid scrolls along */
@@ -4078,7 +4097,6 @@ function tapAt(o,{shift=false,touch=false}={}){
     if(touch&&s.full==="row"&&o.r>=selR().r1&&o.r<=selR().r2){const g=gridEl.getBoundingClientRect(),y=g.top+topOf(o.r)-gridEl.scrollTop;openCellsMenu({left:g.left+8,right:g.left+60,top:y,bottom:y+G.rh});return"stop";}
     select(o.r,shift?s.fc:0,{extend:shift,full:"row"});return"row";
   }
-  if(touch&&oneCell()&&s.ar===o.r&&s.ac===o.c){startEdit("cell");return"stop";}
   if(shift)s.full=null;
   select(o.r,o.c,{extend:shift});focusGrid();return"cell";
 }
@@ -4093,7 +4111,12 @@ function wireGrid(){
     if(e.target.id==="fillDot"){e.preventDefault();dotDrag(e);return;}
     if(e.pointerType==="touch")return;       /* touch: a tap comes as a click, a swipe scrolls */
     if(e.target===gMore)return;
-    const o=hitCell(e);if(!o.zone){if(o.out&&ED)commitEdit(0,0);return;}
+    const o=hitCell(e);if(!o.zone){if(o.out)deselect();return;}
+    /* a click on what is selected lets go of it; a drag from there begins a new selection */
+    if(!e.shiftKey&&!ED&&inSel(o)){
+      const same=q=>o.zone==="all"||(o.zone==="col"||q.r===o.r)&&(o.zone==="row"||q.c===o.c);let moved=false,k=null;
+      drag(e,ev=>{const q=clampHit(ev);if(!moved){if(same(q))return;moved=true;k=tapAt(o);}select(k==="col"?0:q.r,k==="row"?0:q.c,{extend:true,scroll:false,full:k==="cell"?null:k});},ev=>{if(!moved&&ev.type!=="pointercancel"){const was=S.sel;setTimeout(()=>{if(S&&S.sel===was&&!ED){deselect();focusGrid();}},0);}});return;   /* after a double-click has been told apart */
+    }
     const k=tapAt(o,{shift:e.shiftKey});
     if(k==="stop")return;
     if(k==="point"){const a=o;drag(e,ev=>{const q=clampHit(ev);if(ED&&ED.pt)pointTo(a.r,a.c,q.r,q.c);});return;}
@@ -4101,18 +4124,23 @@ function wireGrid(){
   });
   gridEl.addEventListener("click",e=>{
     if(!S||e.pointerType==="mouse"||e.pointerType==="pen"||!TOUCH||e.target===cellEd||e.target.closest("[data-rz]")||e.target.id==="fillDot")return;
-    const o=hitCell(e);if(o.zone)tapAt(o,{touch:true});
+    const o=hitCell(e),t=performance.now(),q=TAP;TAP=null;if(!o.zone){if(o.out)deselect();return;}
+    if(o.zone==="cell"&&!ED){
+      if(q&&q.r===o.r&&q.c===o.c&&t-q.t<450){select(o.r,o.c);startEdit("cell");return;}   /* two quick taps */
+      TAP={r:o.r,c:o.c,t};if(inSel(o)){deselect();return;}
+    }
+    tapAt(o,{touch:true});
   });
-  let TOUCH=false;
+  let TOUCH=false,TAP=null;
   document.addEventListener("pointerdown",e=>{TOUCH=e.pointerType==="touch";},true);
   gridEl.addEventListener("dblclick",e=>{
     if(!S||TOUCH||e.target===cellEd)return;
     const rz=e.target.closest("[data-rz]");if(rz){const c=+rz.dataset.rz,R=selR();S.sel.full==="col"&&c>=R.c1&&c<=R.c2?autoFit(R.c1,R.c2):autoFit(c,c);return;}
-    if(hitCell(e).zone==="cell"&&!ED)startEdit("cell");
+    const o=hitCell(e);if(o.zone==="cell"&&!ED){if(!inSel(o)||!oneCell())select(o.r,o.c);startEdit("cell");}
   });
   gridEl.addEventListener("contextmenu",e=>{
     if(!S||e.target===cellEd)return;e.preventDefault();if(TOUCH)return;
-    const o=hitCell(e);if(!o.zone)return;const R=selR();
+    const o=hitCell(e);if(!o.zone)return;const R=S.sel.none?{r1:-1,r2:-2,c1:-1,c2:-2}:selR();
     if(ED)commitEdit(0,0);
     if(o.zone==="col"?!(S.sel.full==="col"&&o.c>=R.c1&&o.c<=R.c2):o.zone==="row"?!(S.sel.full==="row"&&o.r>=R.r1&&o.r<=R.r2):o.zone==="cell"?!(o.r>=R.r1&&o.r<=R.r2&&o.c>=R.c1&&o.c<=R.c2):true)tapAt(o);
     openCellsMenu({left:e.clientX,right:e.clientX,top:e.clientY-8,bottom:e.clientY-8});
@@ -4135,10 +4163,15 @@ function wireGrid(){
   $("fxOk").addEventListener("mousedown",e=>e.preventDefault());$("fxNo").addEventListener("mousedown",e=>e.preventDefault());
   $("fxOk").addEventListener("click",()=>commitEdit(0,0));$("fxNo").addEventListener("click",()=>cancelEdit());
   document.addEventListener("keydown",gridKey);
+  /* a click on an empty part of the window, away from the cells and the controls, lets go of the selection too */
+  const KEEP="#grid,#formatbar,#fxbar,#pickBar,.pop,#dlgWrap,#pdfWrap,#gate,#toasts,.toast,button,input,select,textarea,a,label,[role=button],[role=separator]";let away=false;
+  const isAway=e=>!!(S&&ui.mode==="write"&&!ui.fns&&e.target.closest&&!e.target.closest(KEEP));
+  document.addEventListener("pointerdown",e=>{away=!curPop&&!e.button&&isAway(e);},true);
+  document.addEventListener("click",e=>{if(away&&isAway(e))deselect();away=false;});
   const inGrid=()=>S&&ui.mode==="write"&&!ED&&!ui.fns&&dlgWrap.hidden&&(document.activeElement===gridEl||document.activeElement===document.body);
-  document.addEventListener("copy",e=>{if(!inGrid())return;const t=copySel(false);if(t!=null){e.clipboardData.setData("text/plain",t);e.preventDefault();sfx("tick");}});
-  document.addEventListener("cut",e=>{if(!inGrid())return;const t=copySel(true);if(t!=null){e.clipboardData.setData("text/plain",t);e.preventDefault();sfx("tick");}});
-  document.addEventListener("paste",e=>{if(!inGrid())return;e.preventDefault();pasteText(e.clipboardData.getData("text/plain"));});
+  document.addEventListener("copy",e=>{if(!inGrid())return;if(S.sel.none)return;const t=copySel(false);if(t!=null){e.clipboardData.setData("text/plain",t);e.preventDefault();sfx("tick");}});
+  document.addEventListener("cut",e=>{if(!inGrid())return;if(S.sel.none)return;const t=copySel(true);if(t!=null){e.clipboardData.setData("text/plain",t);e.preventDefault();sfx("tick");}});
+  document.addEventListener("paste",e=>{if(!inGrid())return;e.preventDefault();if(needSel())return;pasteText(e.clipboardData.getData("text/plain"));});
   if(window.ResizeObserver)new ResizeObserver(()=>renderGrid()).observe(gridEl);
 }
 function edKey(e,b){
@@ -4174,6 +4207,11 @@ function gridKey(e){
   if(!S||ED||ui.mode!=="write"||ui.fns||!dlgWrap.hidden||curPop||e.defaultPrevented||e.isComposing||!$("gate").hidden)return;
   const a=document.activeElement;if(a!==gridEl&&a!==document.body)return;
   const mod=e.metaKey||e.ctrlKey,s=S.sel,k=e.key,arrow={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[k];
+  if(s.none){   /* keys that move bring the selection back where it was; the others need one */
+    if(arrow||/^(Home|End|Page(Up|Down)|Tab|Enter)$/.test(k)){e.preventDefault();select(s.ar,s.ac);return;}
+    if(mod?/^[dbiux]$/i.test(k)&&!e.altKey:k==="F2"||k==="Delete"||k==="Backspace"||k.length===1){e.preventDefault();needSel();return;}
+    if(!mod)return;
+  }
   if(arrow){
     e.preventDefault();const[dr,dc]=arrow,x=e.shiftKey,r=x?s.fr:s.ar,c=x?s.fc:s.ac;if(!x)s.full=null;
     const[nr,nc]=mod?jump(r,c,dr,dc):beyond(r,c,dr,dc);select(nr,nc,{extend:x});return;
@@ -5201,7 +5239,7 @@ function endPick(ok){
   const p=PICK;if(!p)return;PICK=null;$("pickBar").hidden=true;
   if(!S||S.id!==p.sheet||p.id&&!S.look.charts[p.id])return;if(ED)commitEdit(0,0);
   if(!p.id){if(ok)addChart();else setMode("board",true);return;}
-  if(ok){const s=S.sel;setChart(p.id,{own:0,range:!s.full&&oneCell()?A1(s.ar,s.ac):selRange()});}
+  if(ok&&!S.sel.none){const s=S.sel;setChart(p.id,{own:0,range:!s.full&&oneCell()?A1(s.ar,s.ac):selRange()});}
   setMode("board",true);openChartEd(p.id);sfx("tick");
 }
 /* ---- the little box with a mark's numbers ---- */
@@ -5657,7 +5695,7 @@ function saveViewsNow(){clearTimeout(viewT);try{localStorage.setItem(VIEW_KEY,JS
 function capturePos(n){
   if(!n)return;
   const v=viewOf(n);v.mode=ui.mode;v.t=Date.now();
-  if(ui.mode==="write"&&S&&S.id===n.id&&!ui.fns){v.w=[gridEl.scrollTop,gridEl.scrollLeft];const s=S.sel;v.s=[s.ar,s.ac,s.fr,s.fc,s.full];}
+  if(ui.mode==="write"&&S&&S.id===n.id&&!ui.fns){v.w=[gridEl.scrollTop,gridEl.scrollLeft];const s=S.sel;v.s=[s.ar,s.ac,s.fr,s.fc,s.full,s.none?1:0];}
   else if(ui.mode==="read"&&!ui.fns)v.r=previewPane.scrollTop;
   else if(ui.mode==="board"&&!ui.fns)v.d=boardPane.scrollTop;
   saveViewsSoon();
@@ -5668,9 +5706,9 @@ function restorePos(n){
   if(ui.mode==="board"){boardPane.scrollTop=fresh&&v.d||0;return;}
   if(!S)return;
   if(fresh&&Array.isArray(v.s)){
-    const[ar,ac,fr,fc,full]=v.s,cl=(x,m)=>Math.max(0,Math.min(m-1,+x||0));
+    const[ar,ac,fr,fc,full,none]=v.s,cl=(x,m)=>Math.max(0,Math.min(m-1,+x||0));
     S.growR=Math.min(MAXR,cl(Math.max(ar,fr),MAXR)+20);S.growC=Math.min(MAXC,cl(Math.max(ac,fc),MAXC)+3);recalc();
-    S.sel={ar:cl(ar,S.nR),ac:cl(ac,S.nC),fr:cl(fr,S.nR),fc:cl(fc,S.nC),full:["col","row","all"].includes(full)?full:null};
+    S.sel={ar:cl(ar,S.nR),ac:cl(ac,S.nC),fr:cl(fr,S.nR),fc:cl(fc,S.nC),full:["col","row","all"].includes(full)?full:null,none:!!none};
   }
   gridEl.scrollTop=fresh&&v.w?v.w[0]:0;gridEl.scrollLeft=fresh&&v.w?v.w[1]:0;
   renderGrid();syncFx();syncBar();updatePos();
@@ -6237,7 +6275,8 @@ function globalKey(e){
     if(ui.fns){closeFns();return;}
     if(ui.focus){setFocus(false);return;}
     if(ui.selectMode){setSelectMode(false);return;}
-    if(!mqWide.matches&&ui.sbOpen)setSidebar(false);
+    if(!mqWide.matches&&ui.sbOpen){setSidebar(false);return;}
+    if(S&&ui.mode==="write"&&!ED&&!e.defaultPrevented&&(document.activeElement===gridEl||document.activeElement===document.body))deselect();
     return;
   }
   if(!mod||!$("gate").hidden)return;

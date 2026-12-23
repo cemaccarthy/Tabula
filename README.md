@@ -1,5 +1,9 @@
 # Tabula
 
+**New in v3.6:**
+- **Nothing has to be selected any more.** Click or tap the selected cells again to let go of them, or click away.
+- On a touch screen, a cell is now edited with two quick taps. A slow second tap deselects it.
+
 **New in v3.5:**
 - Fixed: a line beside or below merged cells could be twice as thick along part of its length.
 
@@ -88,7 +92,8 @@ As in mdnotes, up to **three** repositories can be linked, and you switch betwee
 | To… | Do this |
 |---|---|
 | Fill a cell | Select it and type. Return goes down, Tab goes right. |
-| Edit a cell | Double-click it, or press Return or `F2`. On a touch screen, tap the selected cell again. |
+| Edit a cell | Double-click it, or press Return or `F2`. On a touch screen, tap the cell twice quickly. |
+| Select nothing | Click or tap the selected cells again, click an empty part of the window, or press `Esc`. An arrow key brings the selection back |
 | Calculate | Start with `=`, for example `=B2*1.2` or `=SUM(B2:B9)`. Tap or drag over cells to put them in the formula. |
 | Fill a series | Drag the dot at the corner of the selection. With a finger, the dot makes the selection bigger; then use **Cells → Fill**. |
 | Insert, delete or sort | The **Cells** button, or right-click. |
