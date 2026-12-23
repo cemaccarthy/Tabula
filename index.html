@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Tabula — a spreadsheet console for iPad  ·  v2.1
+  Tabula — a spreadsheet console for iPad  ·  v2.2
   ─────────────────────────────────────────────────────────────
   INSTALL (GitHub Pages + iPad Home Screen):
   1. Repo → Settings → Pages → Deploy from branch → / root.
@@ -1062,7 +1062,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
 <div id="app" data-mode="write" class="sb-closed">
   <aside id="sidebar" aria-label="Sheets and folders">
     <div class="sb-top">
-      <div class="brand"><span class="pr">❯</span>Tabula<span class="cursor">▍</span><span class="ver">v2.1</span></div>
+      <div class="brand"><span class="pr">❯</span>Tabula<span class="cursor">▍</span><span class="ver">v2.2</span></div>
       <button id="sbClose" class="ib" aria-label="Close sidebar"></button>
     </div>
     <div class="sb-tools">
@@ -1328,7 +1328,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
     <button class="menu-row" id="setExportPDF" type="button"><span id="setPdfIco"></span><span class="mlab">Export all sheets as PDF</span></button>
     <div class="pop-div"></div>
     <button class="menu-row" id="setReset" type="button"><span id="setResetIco"></span><span class="mlab">Reset preferences</span></button>
-    <div class="pop-foot" id="setStats">Tabula v2.1 · sheets stored in GitHub</div>
+    <div class="pop-foot" id="setStats">Tabula v2.2 · sheets stored in GitHub</div>
   </div>
 </div>
 <div id="popSheet" class="pop" hidden></div>
@@ -1542,7 +1542,7 @@ function ensureWebFonts(){
 }
 
 /* ============================== STATE ============================== */
-const KEY="tabula.v1",VERSION="v2.1";
+const KEY="tabula.v1",VERSION="v2.2";
 const DEF_PREFS={theme:"midnight",mode:"write",fontSize:15,lineNumbers:true,gridLines:true,crt:true,sound:true,type:false,mixAudio:true,sort:"edited",filter:"folder",font:"sf",lastFolder:null,readMargin:3,pdf:{}};
 let sheets=[],folders=[],activeId=null,prefs={...DEF_PREFS},storageOK=true;
 const ui={query:"",folderId:null,selectMode:false,selection:new Set(),sbOpen:window.innerWidth>=900,mode:"write",slices:{},fns:false,fnGroup:"Sums & statistics",focus:false,setTab:"appearance"};
@@ -3055,7 +3055,7 @@ function cleanLook(l){
   const okv={b:x=>+!!x,i:x=>+!!x,u:x=>+!!x,s:x=>+!!x,al:x=>["l","c","r"].includes(x)?x:null,nf:x=>NFS[x]?x:null,cur:x=>/^[$€£¥]$/.test(x)?x:null,
     dp:x=>Number.isInteger(x)&&x>=0&&x<=10?x:null,bg:x=>x===0||HL_ORDER.includes(x)?x:null,fg:x=>x===0||HL_ORDER.includes(x)?x:null};
   for(const k in l.cells||{}){
-    if(!/^[A-Z]{1,3}([1-9]\d{0,5})?$/.test(k)||!l.cells[k]||typeof l.cells[k]!=="object")continue;
+    if(!/^(\*|[1-9]\d{0,5}|[A-Z]{1,3}([1-9]\d{0,5})?)$/.test(k)||!l.cells[k]||typeof l.cells[k]!=="object")continue;
     const f={};for(const a in okv){const v=l.cells[k][a];if(v==null)continue;const w=okv[a](v);if(w!=null)f[a]=w;}
     if(Object.keys(f).length)o.cells[k]=f;
   }
@@ -3094,7 +3094,9 @@ function setRaw(r,c,v){
 }
 /* a cell's own style over its column's. A cell with its own number format doesn't take the column's decimals or currency */
 const mixFmt=(a,b)=>{if(!a||!b)return b||a||null;const f={...a,...b};if(b.nf){if(b.dp==null)delete f.dp;if(b.cur==null)delete f.cur;}return f;};
-const fmtOf=(r,c)=>mixFmt(S.look.cells[colName(c)],S.look.cells[A1(r,c)]);
+/* styles are kept for the whole sheet ("*"), a column ("B"), a row ("5") or a cell ("B5"); the later ones win */
+const baseFmt=(F,r,c)=>mixFmt(mixFmt(F["*"],F[colName(c)]),F[r+1]),fmtIn=(F,r,c)=>mixFmt(baseFmt(F,r,c),F[A1(r,c)]);
+const fmtOf=(r,c)=>fmtIn(S.look.cells,r,c);
 /* a cell as it shows: text, value, style */
 function cellView(r,c,calc=S.calc,f=fmtOf(r,c)){
   const v=calc.get(r,c);
@@ -3211,7 +3213,7 @@ function rowHTML(r,top,R,a=G.c1,z=G.c2){
     if(c<skip)cls+=" sp";
     if(x)cls+=cellCls(x.f);
     if(r>=R.r1&&r<=R.r2&&c>=R.c1&&c<=R.c2)cls+=" sel";
-    if(r===s.ar&&c===s.ac)cls+=" cur";
+    if(!s.full&&r===s.ar&&c===s.ac)cls+=" cur";
     h+=`<div class="${cls}" style="left:${G.x[c]}px;top:${top}px;width:${w}px;${cellStyle(x&&x.f)}">${t?`<span${span}>${esc(t)}</span>`:""}</div>`;
   }
   return h;
@@ -3224,7 +3226,7 @@ function mergedHTML(R,q,top){
     const c2=Math.min(m.c2,S.nC-1),x=cellView(m.r1,m.c1),w=G.x[c2+1]-G.x[m.c1],H=(m.r2-m.r1+1)*G.rh;let t=x?x.t:"",cls="c mg"+(m.r1<S.look.head?" hd":"")+(m.c1<S.look.side?" sd":"");
     if(x&&x.num&&t.length*G.ch>w-13)t="#".repeat(Math.max(1,Math.floor((w-13)/G.ch)));
     if(x)cls+=" a"+x.al+(x.err?" e":typeof x.v==="boolean"?" bo":"")+cellCls(x.f);
-    if(meets(m,R))cls+=" sel";if(mergeAt(s.ar,s.ac)===m)cls+=" cur";
+    if(meets(m,R))cls+=" sel";if(!s.full&&mergeAt(s.ar,s.ac)===m)cls+=" cur";
     h+=`<div class="${cls}" style="left:${G.x[m.c1]}px;top:${top(m.r1)}px;width:${w}px;height:${H}px;${cellStyle(x&&x.f)}">${t?`<span>${esc(t)}</span>`:""}</div>`;
   }
   return h;
@@ -3454,26 +3456,23 @@ function insertFn(name){   /* from the Functions tab */
 /* ============================== CHANGING THE SHEET ============================== */
 const eachSel=(R,fn)=>{for(let r=R.r1;r<=R.r2;r++)for(let c=R.c1;c<=R.c2;c++)fn(r,c);};
 function clearSel(){const R=selUsed();if(edit(()=>eachSel(R,(r,c)=>{if(rawAt(r,c))setRaw(r,c,"");})))sfx("delete");}
-/* one style for the selection. Whole columns keep it as a single entry ("B"), cells as their own ("B2") */
+/* one style for the selection. A whole sheet, column or row keeps it as a single entry, so it also holds for cells still empty */
 function putFmt(attrs){
-  const F=S.look.cells,clean=(k,f)=>{if(Object.keys(f).length)F[k]=f;else delete F[k];};
-  const R=selR(),whole=S.sel.full==="col"||S.sel.full==="all";
-  if(whole){
-    const last=S.sel.full==="all"?Math.max(0,S.used.w-1,...Object.keys(F).map(k=>colIdx(k.replace(/\d+/,"")))):R.c2;
-    for(const k of Object.keys(F)){const m=/^([A-Z]+)(\d+)$/.exec(k);if(!m)continue;const c=colIdx(m[1]);if(c<R.c1||c>last)continue;const f={...F[k]};for(const a in attrs)delete f[a];clean(k,f);}
-    for(let c=R.c1;c<=last;c++){const f={...F[colName(c)]};for(const a in attrs)if(attrs[a]==null||attrs[a]===0||attrs[a]==="auto")delete f[a];else f[a]=attrs[a];clean(colName(c),f);}
-    return;
-  }
-  const c2=S.sel.full==="row"?Math.max(S.used.w-1,0):R.c2;
-  for(let r=R.r1;r<=R.r2;r++)for(let c=R.c1;c<=c2;c++){
-    const base=F[colName(c)]||{},f={...F[A1(r,c)]};
-    for(const a in attrs){
-      const v=attrs[a],none=v==null||v===0||v==="auto";
-      if(none){delete f[a];if(base[a]!=null){if(a==="nf")f.nf="auto";else if(a!=="dp"&&a!=="cur"&&a!=="al")f[a]=0;else if(a==="al")f.al="l";}}
-      else if(base[a]===v)delete f[a];else f[a]=v;
-    }
-    clean(A1(r,c),f);
-  }
+  const F=S.look.cells,R=selR(),full=S.sel.full,A=Object.keys(attrs),clean=(k,f)=>{if(Object.keys(f).length)F[k]=f;else delete F[k];};
+  const put=(k,base)=>{const f={...F[k]};base=base||{};
+    for(const a of A){const v=attrs[a],none=v==null||v===0||v==="auto";
+      if(none){delete f[a];if(base[a]!=null){if(a==="nf")f.nf="auto";else if(a==="al")f.al="l";else if(a!=="dp"&&a!=="cur")f[a]=0;}}
+      else if(base[a]===v)delete f[a];else f[a]=v;}
+    clean(k,f);};
+  const wipe=hit=>{for(const k of Object.keys(F)){const m=/^([A-Z]*)(\d*)$/.exec(k);if(!m||!hit(m[1]?colIdx(m[1]):null,m[2]?+m[2]-1:null))continue;const f={...F[k]};for(const a of A)delete f[a];clean(k,f);}};
+  if(full==="all"){wipe(()=>true);put("*");}
+  else if(full==="col"){
+    wipe((c,r)=>c!=null&&r!=null&&c>=R.c1&&c<=R.c2);for(let c=R.c1;c<=R.c2;c++)put(colName(c),F["*"]);
+    for(const k of Object.keys(F))if(/^\d+$/.test(k)&&A.some(a=>F[k][a]!=null))for(let c=R.c1;c<=R.c2;c++)put(A1(k-1,c),baseFmt(F,k-1,c));   /* where it crosses a styled row, the newer style shows */
+  }else if(full==="row"){
+    wipe((c,r)=>c!=null&&r!=null&&r>=R.r1&&r<=R.r2);const under={};for(const k in F)if(!/\d/.test(k))for(const a of A)if(F[k][a]!=null)under[a]=NaN;   /* some column has it: say so even when it's "none" */
+    for(let r=R.r1;r<=R.r2;r++)put(String(r+1),under);
+  }else eachSel(R,(r,c)=>put(A1(r,c),baseFmt(F,r,c)));
 }
 const setFmt=attrs=>{if(!S)return;if(ED)commitEdit(0,0);edit(()=>putFmt(attrs));syncBar();};
 const toggleFmt=a=>{if(!S)return;if(ED)commitEdit(0,0);const f=fmtOf(S.sel.ar,S.sel.ac);setFmt({[a]:f&&f[a]?0:1});};
@@ -3495,9 +3494,10 @@ function structure(dim,at,n){
     else for(const R of S.rows){if(del)R.splice(at,del);else if(at<R.length)R.splice(at,0,...Array(n).fill(""));}
     const F={},W={};
     for(const k in S.look.cells){
-      const m=/^([A-Z]+)(\d*)$/.exec(k);let c=colIdx(m[1]),r=m[2]?+m[2]-1:null;const v=dim==="r"?r:c;
+      if(k==="*"){F[k]=S.look.cells[k];continue;}
+      const m=/^([A-Z]*)(\d*)$/.exec(k);let c=m[1]?colIdx(m[1]):null,r=m[2]?+m[2]-1:null;const v=dim==="r"?r:c;
       if(v!=null&&v>=at){if(del&&v<at+del)continue;if(dim==="r")r+=n;else c+=n;}
-      if(c<MAXC&&(r==null||r<MAXR))F[colName(c)+(r==null?"":r+1)]=S.look.cells[k];
+      if((c==null||c<MAXC)&&(r==null||r<MAXR))F[(c==null?"":colName(c))+(r==null?"":r+1)]=S.look.cells[k];
     }
     S.look.cells=F;
     const MG={};
@@ -3535,8 +3535,9 @@ function sortBy(dir){
   const blank=v=>v==null||v==="";
   order.sort((a,b)=>blank(a.v)||blank(b.v)?blank(a.v)-blank(b.v):(a.v instanceof XErr)||(b.v instanceof XErr)?(a.v instanceof XErr)-(b.v instanceof XErr):(typeof a.v==="string"&&typeof b.v==="string"?a.v.localeCompare(b.v,undefined,{sensitivity:"base",numeric:true}):cmp(a.v,b.v))*dir);
   edit(()=>{
-    const cells=order.map(({r})=>{const o=[];for(let c=R.c1;c<=R.c2;c++)o.push([rawAt(r,c),S.look.cells[A1(r,c)]]);return o;});
-    order.forEach(({r},i)=>cells[i].forEach(([v,f],j)=>{const nr=R.r1+i,c=R.c1+j;setRaw(nr,c,v[0]==="="?shiftCopy(v,nr-r,0):v);if(f)S.look.cells[A1(nr,c)]=f;else delete S.look.cells[A1(nr,c)];}));
+    const F=S.look.cells,cells=order.map(({r})=>{const o=[];for(let c=R.c1;c<=R.c2;c++)o.push([rawAt(r,c),fmtOf(r,c)]);return o;});
+    if(R.c1===0&&R.c2>=S.used.w-1){const own=order.map(({r})=>F[r+1]);own.forEach((f,i)=>{if(f)F[R.r1+i+1]=f;else delete F[R.r1+i+1];});}   /* a style given to a whole row goes with it */
+    order.forEach(({r},i)=>cells[i].forEach(([v,f],j)=>{const nr=R.r1+i,c=R.c1+j;setRaw(nr,c,v[0]==="="?shiftCopy(v,nr-r,0):v);putCell(nr,c,f);}));
   });
   sfx("tick");
 }
@@ -3548,7 +3549,7 @@ function fill(src,dst){
     unmergeIn(dst,m=>meets(m,src));
     for(let o=vert?src.c1:src.r1;o<=(vert?src.c2:src.r2);o++){
       const at=i=>vert?[src.r1+i,o]:[o,src.c1+i];
-      const raws=Array.from({length:len},(_,i)=>rawAt(...at(i))),lits=raws.map(literal),fs=raws.map((_,i)=>S.look.cells[A1(...at(i))]);
+      const raws=Array.from({length:len},(_,i)=>rawAt(...at(i))),lits=raws.map(literal),fs=raws.map((_,i)=>fmtOf(...at(i)));
       const isN=raws.every((x,i)=>x&&x[0]!=="="&&typeof lits[i].v==="number"),isDt=isN&&lits.every(x=>x.f&&x.f.nf==="date");
       const step=isN?len>1?(lits[len-1].v-lits[0].v)/(len-1):isDt?1:0:0;
       const even=isN&&lits.every((x,i)=>Math.abs(x.v-lits[0].v-step*i)<1e-9);
@@ -3560,7 +3561,7 @@ function fill(src,dst){
         else if(even&&step){const x=lits[0].v+step*i,f=lits[0].f;v=isDt?fmtVal(x,{nf:"date"}):f?fmtVal(x,f):plainNum(x);}
         else if(m&&+m[2]+i>=0)v=m[1]+String(+m[2]+i).padStart(m[2].length,"0");
         setRaw(r,c,v);
-        if(fs[j])S.look.cells[A1(r,c)]={...fs[j]};else delete S.look.cells[A1(r,c)];
+        putCell(r,c,fs[j]);
       }
     }
   });
@@ -3571,8 +3572,8 @@ function fillSel(vert){   /* ⌘D and the Cells menu: the first row (or column) 
   edit(()=>eachSel(R,(r,c)=>{
     if(r===R.r1&&c===R.c1)unmergeIn(R);
     if(vert?r===R.r1:c===R.c1)return;
-    const r0=vert?R.r1:r,c0=vert?c:R.c1,v=rawAt(r0,c0),f=S.look.cells[A1(r0,c0)];
-    setRaw(r,c,v[0]==="="?shiftCopy(v,r-r0,c-c0):v);if(f)S.look.cells[A1(r,c)]={...f};else delete S.look.cells[A1(r,c)];
+    const r0=vert?R.r1:r,c0=vert?c:R.c1,v=rawAt(r0,c0),f=fmtOf(r0,c0);
+    setRaw(r,c,v[0]==="="?shiftCopy(v,r-r0,c-c0):v);putCell(r,c,f);
   }));sfx("tick");
 }
 /* moved ranges: charts keep pointing at their cells */
@@ -3587,7 +3588,7 @@ function toggleMerge(){
   let lost=0;
   edit(()=>{
     let v=rawAt(R.r1,R.c1);
-    eachSel(R,(r,c)=>{if(r===R.r1&&c===R.c1)return;const x=rawAt(r,c);if(!x)return;if(!v){v=x;setRaw(R.r1,R.c1,x);const f=S.look.cells[A1(r,c)];if(f)S.look.cells[A1(R.r1,R.c1)]={...f};}else lost++;setRaw(r,c,"");});
+    eachSel(R,(r,c)=>{if(r===R.r1&&c===R.c1)return;const x=rawAt(r,c);if(!x)return;if(!v){v=x;setRaw(R.r1,R.c1,x);putCell(R.r1,R.c1,fmtOf(r,c));}else lost++;setRaw(r,c,"");});
     S.look.merges[A1(R.r1,R.c1)]=A1(R.r2,R.c2);
   });
   S.sel={ar:R.r1,ac:R.c1,fr:R.r1,fc:R.c1,full:null};renderGrid();syncFx();syncBar();updatePos();sfx("toggle");
@@ -3630,7 +3631,7 @@ function copySel(cut){
   const R=selUsed();if(R.r2<R.r1||R.c2<R.c1)return null;
   const cells=[];let text="";
   for(let r=R.r1;r<=R.r2;r++){const o=[],t=[];for(let c=R.c1;c<=R.c2;c++){o.push([rawAt(r,c),fmtOf(r,c)]);const x=cellView(r,c);t.push(/["\t\n]/.test(x?x.t:"")?'"'+x.t.replace(/"/g,'""')+'"':x?x.t:"");}cells.push(o);text+=(r>R.r1?"\n":"")+t.join("\t");}
-  CLIP={text,cells,R,cut:!!cut,id:S.id,mg:S.mg.filter(m=>m.r1>=R.r1&&m.r2<=R.r2&&m.c1>=R.c1&&m.c2<=R.c2).map(m=>({...m}))};
+  CLIP={text,cells,R,rowF:S.sel.full==="row"?cells.map((_,i)=>S.look.cells[R.r1+i+1]):null,cut:!!cut,id:S.id,mg:S.mg.filter(m=>m.r1>=R.r1&&m.r2<=R.r2&&m.c1>=R.c1&&m.c2<=R.c2).map(m=>({...m}))};
   return text;
 }
 const normClip=t=>String(t||"").replace(/\r\n?/g,"\n").replace(/\n$/,"");
@@ -3646,8 +3647,9 @@ function pasteText(text){
   if(r0+h*nr>MAXR||c0+w*nc>MAXC){toast("That doesn't fit in the sheet",{kind:"danger",icon:IC.warn});return;}
   const D={r1:r0,c1:c0,r2:r0+h*nr-1,c2:c0+w*nc-1},into=h===1&&w===1&&!full&&mergeAt(r0,c0);   /* one value into a merged cell leaves it merged */
   const remerge=()=>{if(!mine)return;for(let a=0;a<nr;a++)for(let b=0;b<nc;b++)for(const m of K.mg){const dr=r0+a*h-K.R.r1,dc=c0+b*w-K.R.c1,q={r1:m.r1+dr,r2:m.r2+dr,c1:m.c1+dc,c2:m.c2+dc};if(!crossHead(q))S.look.merges[A1(q.r1,q.c1)]=A1(q.r2,q.c2);}};
+  const rowStyles=()=>{if(!mine||!K.rowF||c0)return;const F=S.look.cells;if(K.cut&&K.id===S.id)K.rowF.forEach((_,i)=>delete F[K.R.r1+i+1]);for(let a=0;a<nr;a++)K.rowF.forEach((f,i)=>{const k=r0+a*h+i+1;if(f)F[k]={...f};else delete F[k];});};   /* whole rows bring their style */
   const done=edit(()=>{
-    if(mine&&K.cut&&K.id===S.id)unmergeIn(K.R);
+    rowStyles();if(mine&&K.cut&&K.id===S.id)unmergeIn(K.R);
     if(!into)unmergeIn(D);
     if(mine&&K.cut&&K.id===S.id){
       const dr=r0-K.R.r1,dc=c0-K.R.c1;
@@ -3667,8 +3669,14 @@ function pasteText(text){
   if(mine&&K.cut)CLIP=null;
   if(done){S.sel={ar:r0,ac:c0,fr:r0+h*nr-1,fc:c0+w*nc-1,full:null};recalc();renderGrid();syncFx();updatePos();sfx("tick");}
 }
-function putCell(r,c,f){const k=A1(r,c),base=S.look.cells[colName(c)];if(f&&Object.keys(f).length)S.look.cells[k]={...f};else delete S.look.cells[k];
-  if(base)for(const a in base)if(!f||f[a]==null){if(["b","i","u","s","bg","fg"].includes(a))(S.look.cells[k]=S.look.cells[k]||{})[a]=0;else if(a==="nf")(S.look.cells[k]=S.look.cells[k]||{}).nf="auto";}}
+/* make a cell look like f, saying only what its row, column and sheet don't already */
+function putCell(r,c,f){
+  const F=S.look.cells,k=A1(r,c),b=baseFmt(F,r,c)||{},o={};f=f||{};
+  for(const a of["b","i","u","s","bg","fg"])if((f[a]||0)!==(b[a]||0))o[a]=f[a]||0;
+  if((f.al||null)!==(b.al||null))o.al=f.al||(cellView(r,c,S.calc,null)||{}).al||"l";
+  if(["nf","dp","cur"].some(a=>(f[a]==null?null:f[a])!==(b[a]==null?null:b[a]))){if(f.nf||b.nf)o.nf=f.nf||"auto";if(f.dp!=null)o.dp=f.dp;if(f.cur!=null)o.cur=f.cur;}
+  if(Object.keys(o).length)F[k]=o;else delete F[k];
+}
 async function menuCopy(cut){const t=copySel(cut);if(t==null)return;const ok=await copyText(t);toast(ok?cut?"Cut — paste it where it should go":"Copied":"Copy failed",{kind:ok?"ok":"danger",icon:ok?IC.copy:IC.warn,dur:1800});focusGrid();}
 async function menuPaste(){
   let t=null;try{t=await navigator.clipboard.readText();}catch(e){}
@@ -3930,7 +3938,7 @@ const READ_MAX=3000;
 function sheetHTML(n,title=true){
   const open=S&&S.id===n.id,rows=open?S.rows:parseCSV(n.content),calc=open?S.calc:makeCalc(rows),look=open?S.look:cleanLook(n.look),{h,w}=usedSize(rows);
   calc.head=look.head;const hN=Math.min(look.head,h);
-  const F=look.cells,f=(r,c)=>mixFmt(F[colName(c)],F[A1(r,c)]);
+  const F=look.cells,f=(r,c)=>fmtIn(F,r,c);
   let o=title?`<h1>${esc(titleOf(n))}</h1>`:"";
   if(!h)return o+`<p class="pv-empty">Nothing here yet — switch to Edit.</p>`;
   o+=`<table>`;
@@ -4072,7 +4080,7 @@ function sheetX(n){
   if(S&&S.id===n.id)return{id:n.id,rows:S.rows,calc:S.calc,look:S.look,used:S.used};
   const rows=parseCSV(n.content),calc=makeCalc(rows),look=cleanLook(n.look);calc.head=look.head;return{id:n.id,rows,calc,look,used:usedSize(rows)};
 }
-const viewX=(X,r,c)=>cellView(r,c,X.calc,mixFmt(X.look.cells[colName(c)],X.look.cells[A1(r,c)]));
+const viewX=(X,r,c)=>cellView(r,c,X.calc,fmtIn(X.look.cells,r,c));
 const isDate=x=>x&&x.num&&x.nf&&/^date/.test(x.nf.nf||"");
 /* numbers typed into a chart: a small table of its own. Row 1 names the series, column 1 the rows */
 const OWN_ROWS=500,OWN_COLS=24,OWNX=new Map();
@@ -4996,7 +5004,7 @@ async function copyText(text){
 /* the results only: no formulas, numbers as they are shown */
 function valuesOf(n){
   const rows=parseCSV(n.content),calc=makeCalc(rows),L=cleanLook(n.look),{h,w}=usedSize(rows),out=[];
-  for(let r=0;r<h;r++){const o=[];for(let c=0;c<w;c++){const x=cellView(r,c,calc,mixFmt(L.cells[colName(c)],L.cells[A1(r,c)]));o.push(x?x.t:"");}out.push(o);}
+  for(let r=0;r<h;r++){const o=[];for(let c=0;c<w;c++){const x=cellView(r,c,calc,fmtIn(L.cells,r,c));o.push(x?x.t:"");}out.push(o);}
   return out;
 }
 function exportSheet(id,values){

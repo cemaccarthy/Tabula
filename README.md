@@ -1,5 +1,10 @@
 # Tabula
 
+**New in v2.2:** **Whole rows and columns are coloured all the way.**
+- Colours and other formatting on a whole row, or on the whole sheet, now reach every cell, including empty ones and any you fill in later. Before, they stopped at the last column with something in it.
+- Selecting a whole row or column highlights all of it, including the first cell.
+- Update Tabula on every device: an older version can remove the formatting of whole rows when it saves.
+
 **New in v2.1:** **Several header rows, footer columns, and dashboards you type into.**
 - **Header rows** can be more than one, for example years above quarters. They all stay in view as you scroll down.
 - **Footer columns** do the same on the left side, and can also be more than one.
