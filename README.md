@@ -1,5 +1,12 @@
 # Tabula
 
+**New in v2.1:** **Several header rows, footer columns, and dashboards you type into.**
+- **Header rows** can be more than one, for example years above quarters. They all stay in view as you scroll down.
+- **Footer columns** do the same on the left side, and can also be more than one.
+- **Add chart** in Dashboard now makes a chart with numbers you type into it, kept apart from the spreadsheet. **From spreadsheet…** still makes charts that follow cells, and any chart can be switched over in its settings.
+- **New sheet** also offers **Dashboard**, for one that needs no spreadsheet at all.
+- Update Tabula on every device before you use these. An older version can remove them when it saves.
+
 **New in v2.0:** **Charts, dashboards, merged cells and a real PDF export.**
 - **Dashboard**, a new tab beside Edit and Read, shows a sheet's charts as cards you can move, resize and colour. There are 12 kinds; see [Charts](#charts).
 - **Filter buttons** narrow every chart made from the same table, for example to one year or quarter.
@@ -48,7 +55,8 @@ As in mdnotes, up to **three** repositories can be linked, and you switch betwee
 | Fill a series | Drag the dot at the corner of the selection. With a finger, the dot makes the selection bigger; then use **Cells → Fill**. |
 | Insert, delete or sort | The **Cells** button, or right-click. |
 | Resize a column | Drag its edge. Double-click the edge to fit the contents. |
-| Keep the first row in view | **Header** |
+| Keep rows at the top in view | The **Headers & footers** button (a table with a filled top), then set **Header rows** |
+| Keep columns on the left in view | The same button, then set **Footer columns** |
 | See a clean table | **Read** |
 | Merge cells | Select them, then **Merge** (next to Chart). Press it again to split them. Only the first value is kept. |
 | Make a chart | Select a table, or any cell in it, then **Chart** |
@@ -57,6 +65,10 @@ As in mdnotes, up to **three** repositories can be linked, and you switch betwee
 **What you type is understood** as a number (`12.5`), money (`$5`, `€5`), a percentage (`20%`), a date (`2026-12-31`), a time (`14:30`) or `TRUE`/`FALSE`. Codes such as `007` stay as text. Start with `'` to keep anything as text.
 
 ### Charts
+A chart gets its numbers in one of two ways:
+- **Typed here** (the default for **Add chart**): type or paste a small table in the chart's settings. `$1,200`, `58%` and `2026-12-31` work as in cells.
+- **Spreadsheet**: the chart follows cells you choose. With several header rows or footer columns, their names are joined, for example "2028 Q1".
+
 | Kind | Cells it needs |
 |---|---|
 | Columns (grouped, stacked, or against a target) | names, then a column of numbers for each series |
@@ -66,15 +78,15 @@ As in mdnotes, up to **three** repositories can be linked, and you switch betwee
 | Progress, Ring, Gauge | one number, and optionally a goal |
 | Timeline | names, starts, ends (numbers or dates) |
 | Compare | names, then two columns |
-| Buttons | a column whose values become filters |
+| Buttons | the values to filter by. Typed ones work on rows or series with the same names; ones from a column work on charts made from the same table |
 
-- Charts follow their cells, and keep pointing at them when you insert or delete rows and columns.
+- Charts from the spreadsheet follow their cells, and keep pointing at them when you insert or delete rows and columns.
 - On a card, the **pencil** opens its settings, the **grip** moves it and the **bottom right corner** resizes it. Point at or tap a mark to see its numbers.
 - Colours come from the app theme. Each card can **glow**, be **filled** or be **plain**.
 - Filter buttons last until you close the app. They change which rows the charts use, not the results of formulas.
 
 ### PDF
-Choose the paper, direction, colours (for paper, or the app theme), typeface and text size, and whether to include the dashboard, the table or both. Wide tables shrink to fit or continue on more pages, and the header row repeats on every page. The file is made on your device and works offline. Text can be selected and searched, except in alphabets such as Greek, Cyrillic or Japanese, which are drawn as pictures.
+Choose the paper, direction, colours (for paper, or the app theme), typeface and text size, and whether to include the dashboard, the table or both. Wide tables shrink to fit or continue on more pages, and header rows and footer columns repeat on every page. The file is made on your device and works offline. Text can be selected and searched, except in alphabets such as Greek, Cyrillic or Japanese, which are drawn as pictures.
 
 ### Functions
 There are 95, listed with examples in the **Functions** tab:
@@ -100,7 +112,7 @@ There are 95, listed with examples in the **Functions** tab:
 |---|---|
 | A folder | A folder. An empty one gets a hidden `.gitkeep` file. |
 | A sheet | A `.csv` file. Formulas are kept as you typed them (`=SUM(A1:A9)`). |
-| Colours, number formats, column widths, header row, merged cells, charts | `.tabula.json` at the top of the master folder |
+| Colours, number formats, column widths, header rows, footer columns, merged cells, charts and the numbers typed into them | `.tabula.json` at the top of the master folder |
 | Pins, manual order, dates | `.tabula.json` too |
 | Deleting a sheet | The file is removed. It can still be recovered from the repository's history. |
 
