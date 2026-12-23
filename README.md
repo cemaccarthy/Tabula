@@ -1,5 +1,10 @@
 # Tabula
 
+**New in v3.9:** **Row heights.**
+- Drag the lower edge of a row number to make the row taller or shorter. In a taller row, long text wraps.
+- Read now shows the same column widths and row heights as Edit, at every zoom.
+- Update Tabula on every device before you use this. An older version can remove the row heights when it saves.
+
 **New in v3.8:**
 - Fixed: holding `Shift` and scrolling didn't zoom on an iPad with a Magic Keyboard.
 
@@ -105,6 +110,7 @@ As in mdnotes, up to **three** repositories can be linked, and you switch betwee
 | Fill a series | Drag the dot at the corner of the selection. With a finger, the dot makes the selection bigger; then use **Cells → Fill**. |
 | Insert, delete or sort | The **Cells** button, or right-click. |
 | Resize a column | Drag its edge. Double-click the edge to fit the contents. |
+| Resize a row | Drag the lower edge of its number. Double-click the edge to fit the text, or use **Cells** → **Fit row height**. Select several whole rows to resize them together |
 | Keep rows at the top in view | The **Headers & footers** button (a table with a filled top), then set **Header rows** |
 | Keep columns on the left in view | The same button, then set **Footer columns** |
 | See a clean table, with its dashboard | **Read**. The small buttons at the top choose where each goes |
@@ -193,7 +199,7 @@ There are 95, listed with examples in the **Functions** tab:
 |---|---|
 | A folder | A folder. An empty one gets a hidden `.gitkeep` file. |
 | A sheet | A `.csv` file. Formulas are kept as you typed them (`=SUM(A1:A9)`). |
-| Colours, cell lines, number formats, column widths, header rows, footer columns, merged cells, charts, the numbers typed into them, the dashboard style, the places on a PDF, and which empty cells are hidden | `.tabula.json` at the top of the master folder |
+| Colours, cell lines, number formats, column widths, row heights, header rows, footer columns, merged cells, charts, the numbers typed into them, the dashboard style, the places on a PDF, and which empty cells are hidden | `.tabula.json` at the top of the master folder |
 | Pins, manual order, dates | `.tabula.json` too |
 | Deleting a sheet | The file is removed. It can still be recovered from the repository's history. |
 

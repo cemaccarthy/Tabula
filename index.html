@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Tabula — a spreadsheet console for iPad  ·  v3.8
+  Tabula — a spreadsheet console for iPad  ·  v3.9
   ─────────────────────────────────────────────────────────────
   INSTALL (GitHub Pages + iPad Home Screen):
   1. Repo → Settings → Pages → Deploy from branch → / root.
@@ -944,6 +944,13 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
 .md a{color:var(--text);text-decoration:underline;text-decoration-color:var(--muted);text-underline-offset:3px;}
 
 /* ---------- merged cells ---------- */
+.g-num i{position:absolute;left:0;right:0;bottom:0;height:6px;cursor:row-resize;touch-action:none;}.g-num i:hover{background:linear-gradient(0deg,var(--accent) 2px,transparent 2px);}@media (hover:none){.g-num i{height:10px;}}
+.c.wr{display:flex;align-items:center;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere;}.c.wr>span,.rv.wr>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--n);width:100%;}
+/* Read has the widths and heights of Edit */
+#preview{max-width:none;margin:0;}#preview table{display:table;table-layout:fixed;max-width:none;overflow:visible;font-family:var(--mono);font-size:calc(var(--fs) - 2px);font-kerning:none;}
+#preview th,#preview td{position:relative;padding:0;box-sizing:border-box;}
+.rv{position:absolute;inset:0;padding:0 6px;display:flex;align-items:center;white-space:pre;overflow:hidden;line-height:1.4;}.rv>span{width:100%;overflow:hidden;text-overflow:ellipsis;}
+.rv.run{right:auto;z-index:1;}.rv.mg,.rv.wr{white-space:pre-wrap;overflow-wrap:anywhere;}.rv.mg{line-height:1.35;}.rv.mg>span{max-height:100%;}
 .c.mg{height:auto;display:flex;align-items:center;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere;background-color:var(--bg);}
 .c.mg>span{width:100%;max-height:100%;}
 .c.mg.hd,.c.mg.sd{background-color:var(--raised);}
@@ -1146,7 +1153,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
 <div id="app" data-mode="write" class="sb-closed">
   <aside id="sidebar" aria-label="Sheets and folders">
     <div class="sb-top">
-      <div class="brand"><span class="pr">❯</span>Tabula<span class="cursor">▍</span><span class="ver">v3.8</span></div>
+      <div class="brand"><span class="pr">❯</span>Tabula<span class="cursor">▍</span><span class="ver">v3.9</span></div>
       <button id="sbClose" class="ib" aria-label="Close sidebar"></button>
     </div>
     <div class="sb-tools">
@@ -1324,7 +1331,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
     <dt>Sheets</dt>
     <dd>Sheets are <code>.csv</code> files in your GitHub repository; folders mirror its folders. Up to 3 repositories — switch on the launch screen or in Settings → GitHub.</dd>
     <dd>New sheet asks for a file name · ⋯ → rename, move, export · tap the open sheet again to close it.</dd>
-    <dd>Colours, number formats, column widths, merged cells and charts are kept beside them in <code>.tabula.json</code>, so the .csv files stay plain.</dd>
+    <dd>Colours, number formats, column widths, row heights, merged cells and charts are kept beside them in <code>.tabula.json</code>, so the .csv files stay plain.</dd>
     <dt>Cells</dt>
     <dd>Type to fill the selected cell. Return goes down, Tab goes right. Double-click, Return or <b>F2</b> edits; on a touch screen, tap the cell twice quickly.</dd>
     <dd>To select nothing, tap what is selected, tap an empty part of the window, or press <b>Esc</b>.</dd>
@@ -1344,7 +1351,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
     <dd>The fill and text colour buttons offer the theme’s colours, and below them <b>your colours</b>: tap + for any colour, or write its code. They are kept on this device, and in the sheets that use them.</dd>
     <dd>The button with three lines changes the lines between cells, for the selected cells or the whole sheet. Pick the <b>sides</b> first: all, the outline, the inside, or single sides. Then pick a <b>number</b> for the thickness, from 0 (hidden) and 1 (usual) to 10, and a colour.</dd>
     <dt>Rows &amp; columns</dt>
-    <dd><b>Cells</b> (or a right-click) inserts, deletes, sorts, fills and copies. Drag a column's edge to resize it; double-click it to fit.</dd>
+    <dd><b>Cells</b> (or a right-click) inserts, deletes, sorts, fills and copies. Drag a column's edge to resize it; double-click it to fit. The lower edge of a row number does the same for the row's height. Text wraps in a row that is tall enough, and Read shows the same widths and heights.</dd>
     <dd><b>Headers &amp; footers</b> (the button with a table on it) sets how many rows at the top are headers and how many columns on the left are footers. They are bold, stay in view, and repeat on every page of a PDF. Header rows also stay in place when sorting.</dd>
     <dd>Drag the dot at the corner of the selection to fill: <code>1, 2</code> carries on <code>3, 4…</code> With a finger, the dot makes the selection bigger; use Cells → Fill.</dd>
     <dd><b>Merge</b> joins the selected cells into one, and splits them again. Only the first value is kept.</dd>
@@ -1430,7 +1437,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
     <button class="menu-row" id="setExportPDF" type="button"><span id="setPdfIco"></span><span class="mlab">Export all sheets as PDF</span></button>
     <div class="pop-div"></div>
     <button class="menu-row" id="setReset" type="button"><span id="setResetIco"></span><span class="mlab">Reset preferences</span></button>
-    <div class="pop-foot" id="setStats">Tabula v3.8 · sheets stored in GitHub</div>
+    <div class="pop-foot" id="setStats">Tabula v3.9 · sheets stored in GitHub</div>
   </div>
 </div>
 <div id="popSheet" class="pop" hidden></div>
@@ -1526,6 +1533,7 @@ const IC={
   image:I('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m21 15-5-5-9 9"/>'),
   pdf:I('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 15.5h6"/>'),
   expand:I('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),
+  rows:I('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 12h18"/>'),
   chevR:I('<path d="m9 6 6 6-6 6"/>'),
 headCol:I('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 4v16M3 10h7M3 15h7M5 4.500v15M7.500 4.500v15"/>'),  redo:I('<path d="M20 10H9a5 5 0 0 0 0 10h3"/><path d="m16 6 4 4-4 4"/>'),
   merge:I('<path d="M9 5H4.500v14H9M15 5h4.500v14H15M7.500 12h9M14 9.500l2.500 2.500-2.500 2.500M10 9.500 7.500 12l2.500 2.500"/>'),
@@ -1649,7 +1657,7 @@ function ensureWebFonts(){
 }
 
 /* ============================== STATE ============================== */
-const KEY="tabula.v1",VERSION="v3.8";
+const KEY="tabula.v1",VERSION="v3.9";
 const DEF_PREFS={theme:"midnight",mode:"write",fontSize:15,lineNumbers:true,gridLines:true,crt:true,sound:true,type:false,mixAudio:true,sort:"edited",filter:"folder",font:"sf",lastFolder:null,readMargin:3,pdf:{},myCols:[],edW:0,zw:1,zr:1};
 let sheets=[],folders=[],activeId=null,prefs={...DEF_PREFS},storageOK=true;
 const ui={query:"",folderId:null,selectMode:false,selection:new Set(),sbOpen:window.innerWidth>=900,mode:"write",slices:{},fns:false,fnGroup:"Sums & statistics",focus:false,setTab:"appearance"};
@@ -1874,6 +1882,7 @@ function ghMetaText(){
     if(!lookIsEmpty(n.look)){
       const L=n.look,l={};if(L.trim)l.trim=so(L.trim);if(L.head)l.head=L.head>1?L.head:true;if(L.side)l.side=L.side;
       if(Object.keys(L.cols).length)l.cols=so(L.cols);
+      if(Object.keys(L.rows||{}).length)l.rows=so(L.rows);
       if(Object.keys(L.cells).length)l.cells=so(L.cells);
       if(Object.keys(L.merges||{}).length)l.merges=so(L.merges);
       if(Object.keys(L.charts||{}).length)l.charts=so(L.charts);
@@ -3157,15 +3166,17 @@ const HIST=new Map(),HIST_MAX=100;
 const editorPane=$("editorPane"),gridEl=$("grid"),gSize=$("gSize"),gHead=$("gHead"),gTop=$("gTop"),gLeft=$("gLeft"),gCells=$("gCells"),
   selBox=$("selBox"),cellEd=$("cellEd"),fx=$("fx"),fxHl=$("fxHl"),fxSug=$("fxSug");
 const HEAD_MAX=20,SIDE_MAX=10;   /* header rows at the top, footer columns on the left */
-const emptyLook=()=>({trim:null,head:0,side:0,cols:{},cells:{},merges:{},charts:{},board:{},pdf:{}});
+const emptyLook=()=>({trim:null,head:0,side:0,cols:{},rows:{},cells:{},merges:{},charts:{},board:{},pdf:{}});
 /* a colour of a cell: one of the theme's, by name, or one of the user's own, "#ff8800" */
 const okCol=x=>x===0||HL_ORDER.includes(x)?x:/^#[0-9a-f]{6}$/i.test(x)?x.toLowerCase():null;
 const own=k=>typeof k==="string"&&k[0]==="#",inkOn=h=>contrast(hx("#ffffff"),hx(h))>=contrast(hx("#16181d"),hx(h))?"#ffffff":"#16181d";
 const hlOf=(H,k)=>own(k)?{bg:k,fg:inkOn(k),ink:k}:H[k];
+const rowFit=h=>Math.min(600,Math.max(16,Math.round(h)));   /* the heights a row can have */
 function cleanLook(l){
   const o=emptyLook();if(!l||typeof l!=="object")return o;
   const many=(v,m)=>v===true?1:Number.isFinite(+v)?Math.max(0,Math.min(m,Math.floor(+v))):0;o.head=many(l.head,HEAD_MAX);o.side=many(l.side,SIDE_MAX);
   if(l.trim){const t={};if(l.trim.r>=1)t.r=Math.min(MAXR,Math.floor(l.trim.r));if(l.trim.c>=1)t.c=Math.min(MAXC,Math.floor(l.trim.c));if(t.r||t.c)o.trim=t;}
+  for(const k in l.rows||{})if(/^[1-9]\d{0,5}$/.test(k)&&+k<=MAXR&&+l.rows[k]>0)o.rows[k]=rowFit(+l.rows[k]);
   for(const k in l.cols||{})if(/^[A-Z]{1,3}$/.test(k)&&+l.cols[k]>0)o.cols[k]=Math.min(900,Math.max(36,Math.round(+l.cols[k])));
   const okv={b:x=>+!!x,i:x=>+!!x,u:x=>+!!x,s:x=>+!!x,al:x=>["l","c","r"].includes(x)?x:null,nf:x=>NFS[x]?x:null,cur:x=>/^[$€£¥]$/.test(x)?x:null,
     dp:x=>Number.isInteger(x)&&x>=0&&x<=10?x:null,bg:okCol,fg:okCol,};for(const s of"trbl"){okv["w"+s]=x=>Number.isInteger(x)&&x>=-1&&x<=LW_MAX?x:null;okv["c"+s]=okCol;}
@@ -3204,7 +3215,7 @@ function cleanChart(c){
   if(AGG[c.agg])o.agg=c.agg;if(c.names)o.names=s(c.names,40);if(c.max!=null&&c.max!=="")o.max=s(c.max,24);if(["area","columns","none"].includes(c.spark))o.spark=c.spark;
   return o;
 }
-const lookIsEmpty=l=>!l||(!l.trim&&!l.head&&!l.side&&!Object.keys(l.merges||{}).length&&!Object.keys(l.charts||{}).length&&!Object.keys(l.board||{}).length&&!Object.keys(l.pdf||{}).length&&!Object.keys(l.cols||{}).length&&!Object.keys(l.cells||{}).length);
+const lookIsEmpty=l=>!l||(!l.trim&&!l.head&&!l.side&&!Object.keys(l.merges||{}).length&&!Object.keys(l.charts||{}).length&&!Object.keys(l.board||{}).length&&!Object.keys(l.pdf||{}).length&&!Object.keys(l.cols||{}).length&&!Object.keys(l.rows||{}).length&&!Object.keys(l.cells||{}).length);
 function loadS(n){
   const rows=parseCSV(n.content);
   S={id:n.id,text:n.content,rows,look:cleanLook(n.look),sel:{ar:0,ac:0,fr:0,fc:0,full:null},growR:0,growC:0,calc:null,used:null};
@@ -3307,16 +3318,22 @@ function syncUndo(){const h=S&&HIST.get(S.id);$("fbUndo").disabled=!h||!h.u.leng
 
 /* ============================== GRID: LAYOUT & DRAWING ==============================
    Only the cells near the visible part are in the page, so long sheets scroll freely. */
-const G={z:1,hr:0,sc:0,sw:0,rh:29,hh:26,gw:44,ch:8,x:[0],r1:0,r2:-1,c1:0,c2:-1};
+const G={z:1,hr:0,sc:0,sw:0,rh:29,hh:26,gw:44,ch:8,x:[0],y:[0],r1:0,r2:-1,c1:0,c2:-1};
 const DEF_W=()=>Math.round(G.ch*11+14);
 const colW=c=>S.look.cols[colName(c)]||DEF_W();
+/* heights: a row has the usual one unless it was given its own */
+const DEF_H=()=>(prefs.fontSize||15)+14,rowH=r=>S.look.rows[r+1]||DEF_H();
+const yOf=r=>r<G.y.length?G.y[r]:G.y[G.y.length-1]+(r-G.y.length+1)*G.rh;   /* where row r begins, below the letters */
+function rowAt(px){let a=0,b=Math.max(0,S.nR-1);while(a<b){const m=(a+b+1)>>1;if(yOf(m)<=px)a=m;else b=m-1;}return a;}
+/* a row tall enough for two lines or more wraps its text */
+const TXT_LH=1.4,rowLines=r=>Math.max(1,Math.floor((rowH(r)-5)/(((prefs.fontSize||15)-2)*TXT_LH)));
 let chCtx=null;
 function measureCh(){
   const fs=(prefs.fontSize||15)-2;
   try{chCtx=chCtx||document.createElement("canvas").getContext("2d");chCtx.font=`${fs}px ${getComputedStyle(document.documentElement).getPropertyValue("--mono")}`;G.ch=chCtx.measureText("0".repeat(50)).width/50||fs*.6;}catch(e){G.ch=fs*.6;}
 }
 function layout(){
-  const z=G.z=zClamp(+prefs.zw);G.rh=Math.round(((prefs.fontSize||15)+14)*z);G.hh=Math.round(26*z);
+  const z=G.z=zClamp(+prefs.zw);G.rh=Math.round(DEF_H()*z);G.hh=Math.round(26*z);
   /* zoomed out, there is room for more rows and columns */
   if(z<1){
     const T=S.look.trim||{},n=Math.min(MAXR,Math.ceil(gridEl.clientHeight/G.rh)+12);if(!T.r&&S.nR<n)S.nR=S.growR=n;
@@ -3324,21 +3341,22 @@ function layout(){
   }
   G.gw=prefs.lineNumbers?Math.round(Math.max(38,String(S.nR).length*7.2+18)*z):0;
   const x=[0];for(let c=0;c<S.nC;c++)x.push(x[c]+Math.round(colW(c)*z));G.x=x;
-  gSize.style.width=(G.gw+x[S.nC])+"px";gSize.style.height=(G.hh+S.nR*G.rh+60)+"px";
+  const y=[0],own=S.look.rows;for(let r=0;r<S.nR;r++){const h=own[r+1];y.push(y[r]+(h?Math.round(h*z):G.rh));}G.y=y;
+  gSize.style.width=(G.gw+x[S.nC])+"px";gSize.style.height=(G.hh+y[S.nR]+60)+"px";
   editorPane.style.setProperty("--z",z);editorPane.style.setProperty("--rh",G.rh+"px");editorPane.style.setProperty("--hh",G.hh+"px");editorPane.style.setProperty("--gw",G.gw+"px");
   frozen();
 }
 /* how many header rows and footer columns stay in view: all of them, unless they'd fill the window */
 function frozen(){
   const vh=(gridEl.clientHeight||1e5)-G.hh,vw=(gridEl.clientWidth||1e5)-G.gw;let hr=S.look.head,sc=S.look.side;
-  if(hr)hr=Math.max(1,Math.min(hr,Math.floor(vh*.55/G.rh)));for(let m;hr&&(m=S.mg.find(m=>m.r1<hr&&m.r2>=hr));)hr=m.r1;
+  while(hr>1&&yOf(hr)>vh*.55)hr--;for(let m;hr&&(m=S.mg.find(m=>m.r1<hr&&m.r2>=hr));)hr=m.r1;
   while(sc&&G.x[sc]>vw*.62)sc--;
-  G.hr=hr;G.sc=sc;G.sw=G.x[sc];gTop.style.height=hr*G.rh+"px";gTop.hidden=!hr;
+  G.hr=hr;G.sc=sc;G.sw=G.x[sc];gTop.style.height=yOf(hr)+"px";gTop.hidden=!hr;
 }
 /* where a block of cells is drawn, and above which layer */
 function boxAt(R){
   const st=gridEl.scrollTop,sl=gridEl.scrollLeft,fr=R.r2<G.hr,fc=R.c2<G.sc;
-  return{x:G.gw+G.x[R.c1]+(fc?sl:0),y:topOf(R.r1)+(fr?st:0),z:fr?(fc||G.x[R.c1]>=sl+G.sw?3:1):fc&&R.r1*G.rh>=st+G.hr*G.rh?2:1};
+  return{x:G.gw+G.x[R.c1]+(fc?sl:0),y:topOf(R.r1)+(fr?st:0),z:fr?(fc||G.x[R.c1]>=sl+G.sw?3:1):fc&&yOf(R.r1)>=st+yOf(G.hr)?2:1};
 }
 /* a block's outline, in a piece for each part of the grid it lies in: the cells, the footer columns, the
    header rows, and the corner where those meet. The parts that stay in view are above the others */
@@ -3347,13 +3365,13 @@ function outlineOf(R){
   for(const top of[0,1])for(const left of[0,1]){
     const r1=top?R.r1:Math.max(R.r1,hr),r2=top?Math.min(R.r2,hr-1):R.r2,c1=left?R.c1:Math.max(R.c1,sc),c2=left?Math.min(R.c2,sc-1):R.c2;if(r1>r2||c1>c2)continue;
     const x=G.gw+G.x[c1]+(left?sl:0),y=topOf(r1)+(top?st:0);
-    o.push({x,y,w:G.x[c2+1]-G.x[c1],h:(r2-r1+1)*G.rh,z:top?3:left?2:1,end:r2===R.r2&&c2===R.c2,open:(r1>R.r1?" no-t":"")+(r2<R.r2?" no-b":"")+(c1>R.c1?" no-l":"")+(c2<R.c2?" no-r":""),
+    o.push({x,y,w:G.x[c2+1]-G.x[c1],h:yOf(r2+1)-yOf(r1),z:top?3:left?2:1,end:r2===R.r2&&c2===R.c2,open:(r1>R.r1?" no-t":"")+(r2<R.r2?" no-b":"")+(c1>R.c1?" no-l":"")+(c2<R.c2?" no-r":""),
       cut:top&&!left?Math.max(0,sl+G.gw+G.sw-x):0});   /* a header cell scrolled in under the footer columns */
   }
   return o;
 }
 const cutCss=(p,d)=>p.cut?`;clip-path:inset(-20px -20px -20px ${p.cut+d}px)`:"";
-const topOf=r=>G.hh+r*G.rh;
+const topOf=r=>G.hh+yOf(r);
 function colAt(px){let a=0,b=S.nC-1;while(a<b){const m=(a+b+1)>>1;if(G.x[m]<=px)a=m;else b=m-1;}return a;}
 const selR=()=>{const R=selRaw(),r=S.nR-1,c=S.nC-1;return{r1:Math.min(R.r1,r),r2:Math.min(R.r2,r),c1:Math.min(R.c1,c),c2:Math.min(R.c2,c)};};
 function selRaw(){
@@ -3414,15 +3432,15 @@ const roomIn=w=>w/G.z-13+(G.z===1?0:.6);
 function rowHTML(r,top,R,a=G.c1,z=G.c2){
   const s=S.sel;let h="",skip=-1;
   const mg=S.mg.filter(m=>r>=m.r1&&r<=m.r2);
-  const kind=r<S.look.head?" hd":"",end=z<G.sc?G.sc:S.nC;
+  const own=S.look.rows[r+1],H=own?yOf(r+1)-yOf(r):0,nl=own?rowLines(r):1,kind=r<S.look.head?" hd":"",end=z<G.sc?G.sc:S.nC;
   for(let c=a;c<=z;c++){
     const M=mg.find(m=>c>=m.c1&&c<=m.c2);if(M){c=Math.min(M.c2,z);continue;}   /* drawn by mergedHTML */
     const x=cellView(r,c),w=G.x[c+1]-G.x[c];let t=x?x.t:"",cls="c"+kind+(c<S.look.side?" sd":""),span="";
-    if(t&&!x.num&&!x.err)t=oneLine(t);
+    const wr=t&&nl>1&&!x.num&&!x.err;if(wr)cls+=" wr";else if(t&&!x.num&&!x.err)t=oneLine(t);
     if(t){
       const room=roomIn(w),need=t.length*G.ch;
       if(need>room&&x.num)t="#".repeat(Math.max(1,Math.floor(room/G.ch)));
-      else if(need>room&&x.al==="l"&&!(x.f&&x.f.bg)){   /* long text runs on over empty cells beside it */
+      else if(!wr&&need>room&&x.al==="l"&&!(x.f&&x.f.bg)){   /* long text runs on over empty cells beside it */
         let e=c;while(e+1<end&&roomIn(G.x[e+1]-G.x[c])<need&&!rawAt(r,e+1)&&e-c<40&&!mg.some(m=>e+1>=m.c1&&e+1<=m.c2))e++;
         if(e>c){skip=e;span=` style="width:${G.x[e+1]-G.x[c]-12*G.z-1}px"`;}
       }
@@ -3432,7 +3450,7 @@ function rowHTML(r,top,R,a=G.c1,z=G.c2){
     if(x)cls+=cellCls(x.f);
     if(r>=R.r1&&r<=R.r2&&c>=R.c1&&c<=R.c2)cls+=" sel";
     if(!s.full&&!s.none&&r===s.ar&&c===s.ac)cls+=" cur";
-    h+=`<div class="${cls}" style="left:${G.x[c]}px;top:${top}px;width:${w}px;${cellStyle(x&&x.f)}${gridEdges(r,c,r,c,c<skip)}">${t?`<span${span}>${esc(t)}</span>`:""}</div>`;
+    h+=`<div class="${cls}" style="left:${G.x[c]}px;top:${top}px;width:${w}px;${H?`height:${H}px;${wr?`--n:${nl};`:`line-height:${H-1}px;`}`:""}${cellStyle(x&&x.f)}${gridEdges(r,c,r,c,c<skip)}">${t?`<span${span}>${esc(t)}</span>`:""}</div>`;
   }
   return h;
 }
@@ -3442,7 +3460,7 @@ function mergedEdges(m,c2){
   for(const s of["r","b"]){const L=mergeSegs(S.look.cells,S.mg,{...m,c2},s);if(L.length<2)continue;
     css+=`border-${s==="r"?"right":"bottom"}:0;`;
     for(const g of L){const e=g.e,plain=plainEdge(e),w=plain?1:e.lw===-1?0:lineZ(e.lw||1);if(!w)continue;const col=plain?"var(--line)":e.lc?inkCss(e.lc):"var(--border)";
-      strips+=`<i class="mg-ln" style="background:${col};${s==="r"?`right:0;width:${w}px;top:${(g.a-m.r1)*G.rh}px;height:${(g.b-g.a+1)*G.rh}px`:`bottom:0;height:${w}px;left:${G.x[g.a]-G.x[m.c1]}px;width:${G.x[g.b+1]-G.x[g.a]}px`}"></i>`;}
+      strips+=`<i class="mg-ln" style="background:${col};${s==="r"?`right:0;width:${w}px;top:${yOf(g.a)-yOf(m.r1)}px;height:${yOf(g.b+1)-yOf(g.a)}px`:`bottom:0;height:${w}px;left:${G.x[g.a]-G.x[m.c1]}px;width:${G.x[g.b+1]-G.x[g.a]}px`}"></i>`;}
   }
   return{css,strips};
 }
@@ -3451,7 +3469,7 @@ function mergedHTML(R,q,top){
   let h="";const s=S.sel;
   for(const m of S.mg){
     if(!meets(m,q))continue;
-    const c2=Math.min(m.c2,S.nC-1),x=cellView(m.r1,m.c1),w=G.x[c2+1]-G.x[m.c1],H=(m.r2-m.r1+1)*G.rh;let t=x?x.t:"",cls="c mg"+(m.r1<S.look.head?" hd":"")+(m.c1<S.look.side?" sd":"");
+    const c2=Math.min(m.c2,S.nC-1),x=cellView(m.r1,m.c1),w=G.x[c2+1]-G.x[m.c1],H=yOf(m.r2+1)-yOf(m.r1);let t=x?x.t:"",cls="c mg"+(m.r1<S.look.head?" hd":"")+(m.c1<S.look.side?" sd":"");
     if(x&&x.num&&t.length*G.ch>roomIn(w))t="#".repeat(Math.max(1,Math.floor(roomIn(w)/G.ch)));
     if(x)cls+=" a"+x.al+(x.err?" e":typeof x.v==="boolean"?" bo":"")+cellCls(x.f);
     const ln=mergedEdges(m,c2);if(meets(m,R))cls+=" sel";if(!s.full&&!s.none&&mergeAt(s.ar,s.ac)===m)cls+=" cur";
@@ -3463,7 +3481,7 @@ function renderGrid(){
   if(!S||ui.mode!=="write"||!gridEl.offsetHeight)return;
   const st=gridEl.scrollTop,sl=gridEl.scrollLeft,vh=gridEl.clientHeight,vw=gridEl.clientWidth;
   G.lines=hasLines(S.look.cells);frozen();const hr=G.hr,sc=G.sc;
-  G.r1=Math.max(hr,Math.floor(st/G.rh)-6);G.r2=Math.min(S.nR-1,Math.ceil((st+vh)/G.rh)+6);
+  G.r1=Math.max(hr,rowAt(st)-6);G.r2=Math.min(S.nR-1,rowAt(st+vh)+7);
   G.c1=Math.max(sc,colAt(sl)-6);G.c2=Math.min(S.nC-1,colAt(Math.max(0,sl+vw-G.gw))+2);
   const R=S.sel.none?{r1:-1,r2:-2,c1:-1,c2:-2}:selR();
   /* column letters */
@@ -3471,15 +3489,15 @@ function renderGrid(){
   const letter=c=>`<div class="g-col${c>=R.c1&&c<=R.c2?" on":""}${S.sel.full==="col"&&c>=R.c1&&c<=R.c2?" full":""}" style="left:${G.gw+G.x[c]}px;width:${G.x[c+1]-G.x[c]}px">${colName(c)}<i data-rz="${c}"></i></div>`;
   for(let c=0;c<sc;c++)h+=letter(c);h+="</div>";for(let c=G.c1;c<=G.c2;c++)h+=letter(c);
   gHead.innerHTML=h;
-  const num=(r,top)=>`<div class="g-num${r>=R.r1&&r<=R.r2?" on":""}${S.sel.full==="row"&&r>=R.r1&&r<=R.r2?" full":""}" style="top:${top}px">${r+1}</div>`;
+  const num=(r,top)=>`<div class="g-num${r>=R.r1&&r<=R.r2?" on":""}${S.sel.full==="row"&&r>=R.r1&&r<=R.r2?" full":""}" style="top:${top}px${S.look.rows[r+1]?`;height:${yOf(r+1)-yOf(r)}px`:""}">${r+1}<i data-rzr="${r}"></i></div>`;
   let nums="",cells="";
-  for(let r=G.r1;r<=G.r2;r++){nums+=num(r,(r-hr)*G.rh);cells+=rowHTML(r,topOf(r),R);}
+  for(let r=G.r1;r<=G.r2;r++){nums+=num(r,yOf(r)-yOf(hr));cells+=rowHTML(r,topOf(r),R);}
   /* the footer columns of rows a…b, in a box of their own that stays at the left */
-  const side=(a,b,top)=>{if(!sc||b<a)return"";const y=r=>(r-a)*G.rh;let s="";for(let r=a;r<=b;r++)s+=rowHTML(r,y(r),R,0,sc-1);
-    return`<div class="g-sc" style="top:${top}px;width:${G.sw}px;height:${(b-a+1)*G.rh}px">${s+mergedHTML(R,{r1:a,r2:b,c1:0,c2:sc-1},y)}</div>`;};
-  gLeft.innerHTML=nums+side(G.r1,G.r2,(G.r1-hr)*G.rh);gCells.innerHTML=cells+mergedHTML(R,{r1:G.r1,r2:G.r2,c1:G.c1,c2:G.c2},topOf);
-  if(!hr)gTop.innerHTML="";else{let a="",b="";for(let r=0;r<hr;r++){a+=num(r,r*G.rh);b+=rowHTML(r,r*G.rh,R);}
-    gTop.innerHTML=`<div class="g-tl">${a+side(0,hr-1,0)}</div><div class="g-tc">${b+mergedHTML(R,{r1:0,r2:hr-1,c1:G.c1,c2:G.c2},r=>r*G.rh)}</div>`;}
+  const side=(a,b,top)=>{if(!sc||b<a)return"";const y=r=>yOf(r)-yOf(a);let s="";for(let r=a;r<=b;r++)s+=rowHTML(r,y(r),R,0,sc-1);
+    return`<div class="g-sc" style="top:${top}px;width:${G.sw}px;height:${yOf(b+1)-yOf(a)}px">${s+mergedHTML(R,{r1:a,r2:b,c1:0,c2:sc-1},y)}</div>`;};
+  gLeft.innerHTML=nums+side(G.r1,G.r2,yOf(G.r1)-yOf(hr));gCells.innerHTML=cells+mergedHTML(R,{r1:G.r1,r2:G.r2,c1:G.c1,c2:G.c2},topOf);
+  if(!hr)gTop.innerHTML="";else{let a="",b="";for(let r=0;r<hr;r++){a+=num(r,yOf(r));b+=rowHTML(r,yOf(r),R);}
+    gTop.innerHTML=`<div class="g-tl">${a+side(0,hr-1,0)}</div><div class="g-tc">${b+mergedHTML(R,{r1:0,r2:hr-1,c1:G.c1,c2:G.c2},yOf)}</div>`;}
   drawSel();drawRefs();
   if(ED)placeEd();
 }
@@ -3502,7 +3520,7 @@ function onGridScroll(){
     gridRaf=0;if(!S)return;
     /* more rows and columns appear as the end comes near */
     const e=gridEl;let grow=false;
-    if(e.scrollTop+e.clientHeight>G.hh+(S.nR-8)*G.rh&&S.nR<MAXR&&!(S.look.trim&&S.look.trim.r)){S.growR=Math.min(MAXR,S.nR+100);S.nR=S.growR;grow=true;}
+    if(e.scrollTop+e.clientHeight>G.hh+yOf(S.nR)-8*G.rh&&S.nR<MAXR&&!(S.look.trim&&S.look.trim.r)){S.growR=Math.min(MAXR,S.nR+100);S.nR=S.growR;grow=true;}
     if(e.scrollLeft+e.clientWidth>G.gw+G.x[S.nC]-60&&S.nC<MAXC&&e.scrollLeft>0&&!(S.look.trim&&S.look.trim.c)){S.growC=Math.min(MAXC,S.nC+10);S.nC=S.growC;grow=true;}
     if(grow)layout();
     renderGrid();
@@ -3510,8 +3528,8 @@ function onGridScroll(){
 }
 function scrollToCell(r,c){
   if(!S||!gridEl.offsetHeight)return;
-  frozen();const top=r*G.rh,bot=top+G.rh,fz=G.hr*G.rh,vh=gridEl.clientHeight-G.hh;
-  if(r>=G.hr){if(top<gridEl.scrollTop+fz)gridEl.scrollTop=Math.max(0,top-fz);else if(bot>gridEl.scrollTop+vh)gridEl.scrollTop=bot-vh+4;}
+  frozen();const top=yOf(r),bot=yOf(r+1),fz=yOf(G.hr),vh=gridEl.clientHeight-G.hh;
+  if(r>=G.hr){if(top<gridEl.scrollTop+fz)gridEl.scrollTop=Math.max(0,top-fz);else if(bot>gridEl.scrollTop+vh)gridEl.scrollTop=Math.min(top-fz,bot-vh+4);}
   const l=G.x[c],rt=G.x[c+1],vw=gridEl.clientWidth-G.gw;
   if(c<G.sc)return;
   if(l<gridEl.scrollLeft+G.sw)gridEl.scrollLeft=l-G.sw;else if(rt>gridEl.scrollLeft+vw)gridEl.scrollLeft=Math.min(l-G.sw,rt-vw+4);
@@ -3524,7 +3542,7 @@ function select(r,c,{extend=false,full=null,scroll=true}={}){
   if(!full&&!extend){const m=mergeAt(r,c);if(m){r=m.r1;c=m.c1;}}
   const s=S.sel;
   if(extend&&!s.none){s.box=null;s.fr=r;s.fc=c;if(full)s.full=full;}else S.sel={ar:r,ac:c,fr:r,fc:c,full};
-  if(scroll)scrollToCell(full==="col"?Math.round(gridEl.scrollTop/G.rh)+1:r,full==="row"?colAt(gridEl.scrollLeft):c);
+  if(scroll)scrollToCell(full==="col"?Math.min(S.nR-1,rowAt(gridEl.scrollTop)+1):r,full==="row"?colAt(gridEl.scrollLeft):c);
   renderGrid();syncFx();updatePos();syncBar();
 }
 /* nothing selected. The place is remembered, so that the arrow keys go on from there */
@@ -3613,7 +3631,7 @@ function placeEd(){
   const lines=val.split("\n"),need=Math.max(...lines.map(l=>l.length))*G.ch*G.z+(G.z===1?22:12*G.z+12),max=Math.max(w,gridEl.scrollLeft+gridEl.clientWidth-x-8);
   const ww=Math.min(max,Math.max(w,need)),nl=lines.reduce((a,l)=>a+Math.max(1,Math.ceil((l.length*G.ch*G.z+4)/(ww-12*G.z-4))),0);
   const f=fmtOf(r,c);
-  cellEd.style.cssText=`left:${x}px;top:${top}px;width:${ww}px;height:${Math.max(Math.min(8,nl)*(G.rh-10*G.z)+8*G.z+(G.z===1?2:4),M?(M.r2-M.r1+1)*G.rh:0)}px;z-index:${[0,1,3,5][at.z]};${f&&f.b?"font-weight:700;":""}`;
+  cellEd.style.cssText=`left:${x}px;top:${top}px;width:${ww}px;height:${Math.max(Math.min(8,nl)*(G.rh-10*G.z)+8*G.z+(G.z===1?2:4),M?yOf(M.r2+1)-yOf(M.r1):S.look.rows[r+1]?yOf(r+1)-yOf(r):0)}px;z-index:${[0,1,3,5][at.z]};${f&&f.b?"font-weight:700;":""}`;
 }
 function edInput(box){
   if(!ED)startEdit(box===fx?"fx":"cell",box.value);
@@ -3789,6 +3807,7 @@ function structure(dim,at,n){
     const T=S.look.trim;if(T){const k=dim==="r"?"r":"c";if(at<=T[k])S.look.trim={...T,[k]:Math.max(1,del?T[k]-Math.max(0,Math.min(del,T[k]-at)):Math.min(dim==="r"?MAXR:MAXC,T[k]+n))};}
     S.look.merges=MG;moveRanges(f=>shiftStruct(f,dim,at,n));
     if(dim==="c"){for(const k in S.look.cols){let c=colIdx(k);if(c>=at){if(del&&c<at+del)continue;c+=n;}if(c<MAXC)W[colName(c)]=S.look.cols[k];}S.look.cols=W;}
+    else{for(const k in S.look.rows){let r=+k-1;if(r>=at){if(del&&r<at+del)continue;r+=n;}if(r<MAXR)W[r+1]=S.look.rows[k];}S.look.rows=W;}
   });
 }
 function insertAt(dim,after){
@@ -3817,7 +3836,7 @@ function sortBy(dir){
   order.sort((a,b)=>blank(a.v)||blank(b.v)?blank(a.v)-blank(b.v):(a.v instanceof XErr)||(b.v instanceof XErr)?(a.v instanceof XErr)-(b.v instanceof XErr):(typeof a.v==="string"&&typeof b.v==="string"?a.v.localeCompare(b.v,undefined,{sensitivity:"base",numeric:true}):cmp(a.v,b.v))*dir);
   edit(()=>{
     const F=S.look.cells,cells=order.map(({r})=>{const o=[];for(let c=R.c1;c<=R.c2;c++)o.push([rawAt(r,c),fmtOf(r,c)]);return o;});
-    if(R.c1===0&&R.c2>=S.used.w-1){const own=order.map(({r})=>F[r+1]);own.forEach((f,i)=>{if(f)F[R.r1+i+1]=f;else delete F[R.r1+i+1];});}   /* a style given to a whole row goes with it */
+    if(R.c1===0&&R.c2>=S.used.w-1){const own=order.map(({r})=>F[r+1]);own.forEach((f,i)=>{if(f)F[R.r1+i+1]=f;else delete F[R.r1+i+1];});const L=S.look.rows,hs=order.map(({r})=>L[r+1]);hs.forEach((h,i)=>{if(h)L[R.r1+i+1]=h;else delete L[R.r1+i+1];});}   /* a style given to a whole row goes with it, and so does its height */
     order.forEach(({r},i)=>cells[i].forEach(([v,f],j)=>{const nr=R.r1+i,c=R.c1+j;setRaw(nr,c,v[0]==="="?shiftCopy(v,nr-r,0):v);putCell(nr,c,f);}));
   });
   sfx("tick");
@@ -3893,6 +3912,12 @@ function buildHeadsPop(){
 function autoFit(c1,c2){
   edit(()=>{for(let c=c1;c<=c2;c++){let m=0;for(let r=0;r<S.used.h;r++){if(mergeAt(r,c))continue;const x=cellView(r,c);if(x&&x.t)m=Math.max(m,oneLine(x.t).length);}
     if(m)S.look.cols[colName(c)]=Math.max(36,Math.min(600,Math.ceil(m*G.ch+18)));else delete S.look.cols[colName(c)];}});
+}
+/* as tall as the longest text in the row needs, wrapped; the usual height if one line will do */
+function wrapLines(t,n){let k=0;for(const p of t.split("\n")){let at=0;k++;for(const w of p.split(/(?<= )/)){let l=w.trimEnd().length;if(at&&at+l>n){k++;at=0;}while(l>n){k++;l-=n;at=0;}at+=at||l===w.trimEnd().length?w.length:l;}}return k;}
+function autoFitRows(r1,r2){
+  edit(()=>{for(let r=r1;r<=r2;r++){let m=1;for(let c=0;c<S.used.w;c++){if(mergeAt(r,c))continue;const x=cellView(r,c);if(x&&x.t&&!x.num&&!x.err)m=Math.max(m,wrapLines(x.t,Math.max(1,Math.floor((colW(c)-13)/G.ch))));}
+    if(m>1)S.look.rows[r+1]=rowFit(m*((prefs.fontSize||15)-2)*TXT_LH+7);else delete S.look.rows[r+1];}});
 }
 /* Σ: under a column of numbers (or beside a row of them), its SUM */
 function autoSum(){
@@ -3978,7 +4003,8 @@ function buildCellsMenu(){
   if(!f){add(IC.fillD,"Fill down",()=>fillSel(true),"⌘D");add(IC.fillR,"Fill right",()=>fillSel(false));}
   add(IC.merge,S.mg.some(m=>meets(m,R))?"Unmerge cells":"Merge cells",toggleMerge);
   add(IC.chart,"Make a chart",()=>addChart());
-  add(IC.cols,`Fit column width`,()=>{const u=selUsed();autoFit(u.c1,Math.max(u.c1,u.c2));});line();
+  add(IC.cols,`Fit column width`,()=>{const u=selUsed();autoFit(u.c1,Math.max(u.c1,u.c2));});
+  if(f!=="col")add(IC.rows,`Fit row height`,()=>{const u=selUsed();autoFitRows(u.r1,Math.max(u.r1,u.r2));});line();
   if(f==="col")add(IC.crop,`Hide from column ${colName(R.c1)} on`,()=>setTrim("c",R.c1));else if(f==="row")add(IC.crop,`Hide from row ${R.r1+1} on`,()=>setTrim("r",R.r1));
   else add(IC.crop,"Hide empty cells…",()=>{buildTrimPop();openPop($("popTrim"),document.querySelector('#formatbar [data-cmd="trim"]'),"left");});
   if(S.look.trim)add(IC.undo,"Show hidden cells",showAll);
@@ -4073,20 +4099,21 @@ function syncBar(){
 function hitCell(e){
   const r=gridEl.getBoundingClientRect(),vx=e.clientX-r.left,vy=e.clientY-r.top;
   const x=vx+gridEl.scrollLeft-G.gw,y=vy+gridEl.scrollTop-G.hh;
-  const o={c:vx>=G.gw&&vx<G.gw+G.sw?colAt(vx-G.gw):colAt(Math.max(0,x)),r:Math.max(0,Math.min(S.nR-1,Math.floor(y/G.rh)))};
+  const o={c:vx>=G.gw&&vx<G.gw+G.sw?colAt(vx-G.gw):colAt(Math.max(0,x)),r:rowAt(y)};
   if(vy<G.hh)o.zone=vx<G.gw?"all":"col";else if(vx<G.gw)o.zone="row";else o.zone="cell";
-  if(vy>=G.hh&&vy<G.hh+G.hr*G.rh)o.r=Math.floor((vy-G.hh)/G.rh);
+  if(vy>=G.hh&&vy<G.hh+yOf(G.hr))o.r=rowAt(vy-G.hh);
   if(o.zone==="cell"){const m=mergeAt(o.r,o.c);if(m){o.r=m.r1;o.c=m.c1;}}
-  if(S.look.trim&&(S.look.trim.c&&x>=G.x[S.nC]||S.look.trim.r&&y>=S.nR*G.rh)&&!(vy<G.hh&&vx<G.gw)){o.zone=null;o.out=true;}   /* past the edge of a sheet that is cut off */
+  if(S.look.trim&&(S.look.trim.c&&x>=G.x[S.nC]||S.look.trim.r&&y>=yOf(S.nR))&&!(vy<G.hh&&vx<G.gw)){o.zone=null;o.out=true;}   /* past the edge of a sheet that is cut off */
   if(vx>gridEl.clientWidth||vy>gridEl.clientHeight){o.zone=null;o.out=false;}   /* on a scrollbar */
   return o;
 }
 /* follow a drag to its end; near an edge the grid scrolls along */
-function drag(e,onMove,onEnd){
+function drag(e,onMove,onEnd,still){
   if(e.pointerType==="touch")try{gridEl.setPointerCapture(e.pointerId);}catch(_){}   /* the grid is redrawn during a drag: a finger must hold on to something that stays */
   let last=e,t=setInterval(()=>{
+    if(still)return;
     const r=gridEl.getBoundingClientRect(),y=last.clientY,x=last.clientX;let m=false;
-    if(y>r.bottom-24){gridEl.scrollTop+=G.rh/2;m=true;}else if(y<r.top+G.hh+G.hr*G.rh&&gridEl.scrollTop>0){gridEl.scrollTop-=G.rh/2;m=true;}
+    if(y>r.bottom-24){gridEl.scrollTop+=G.rh/2;m=true;}else if(y<r.top+G.hh+yOf(G.hr)&&gridEl.scrollTop>0){gridEl.scrollTop-=G.rh/2;m=true;}
     if(x>r.right-24){gridEl.scrollLeft+=24;m=true;}else if(x<r.left+G.gw+G.sw&&gridEl.scrollLeft>0){gridEl.scrollLeft-=24;m=true;}
     if(m)onMove(last);
   },50);
@@ -4108,7 +4135,7 @@ function tapAt(o,{shift=false,touch=false}={}){
     select(s.full==="col"&&shift?s.ar:0,o.c,{extend:shift,full:"col"});return"col";
   }
   if(o.zone==="row"){
-    if(touch&&s.full==="row"&&o.r>=selR().r1&&o.r<=selR().r2){const g=gridEl.getBoundingClientRect(),y=g.top+topOf(o.r)-gridEl.scrollTop;openCellsMenu({left:g.left+8,right:g.left+60,top:y,bottom:y+G.rh});return"stop";}
+    if(touch&&s.full==="row"&&o.r>=selR().r1&&o.r<=selR().r2){const g=gridEl.getBoundingClientRect(),y=g.top+topOf(o.r)-gridEl.scrollTop;openCellsMenu({left:g.left+8,right:g.left+60,top:y,bottom:y+yOf(o.r+1)-yOf(o.r)});return"stop";}
     select(o.r,shift?s.fc:0,{extend:shift,full:"row"});return"row";
   }
   if(shift)s.full=null;
@@ -4121,6 +4148,7 @@ function wireGrid(){
     if(!S||e.target===cellEd||e.button>0)return;
     const rz=e.target.closest("[data-rz]");
     if(rz){e.preventDefault();resizeCol(+rz.dataset.rz,e);return;}
+    const rr=e.target.closest("[data-rzr]");if(rr){e.preventDefault();resizeRow(+rr.dataset.rzr,e);return;}
     if(e.target.id==="fillDot"){e.preventDefault();dotDrag(e);return;}
     if(e.pointerType==="touch")return;       /* touch: a tap comes as a click, a swipe scrolls */
     const o=hitCell(e);if(!o.zone){if(o.out)deselect();return;}
@@ -4135,7 +4163,7 @@ function wireGrid(){
     drag(e,ev=>{const q=clampHit(ev);if(q.r===S.sel.fr&&q.c===S.sel.fc)return;select(k==="col"?0:q.r,k==="row"?0:q.c,{extend:true,scroll:false,full:k==="cell"?null:k});});
   });
   gridEl.addEventListener("click",e=>{
-    if(!S||e.pointerType==="mouse"||e.pointerType==="pen"||!TOUCH||e.target===cellEd||e.target.closest("[data-rz]")||e.target.id==="fillDot")return;
+    if(!S||e.pointerType==="mouse"||e.pointerType==="pen"||!TOUCH||e.target===cellEd||e.target.closest("[data-rz]")||e.target.id==="fillDot"||Date.now()-ROWZ<300)return;
     const o=hitCell(e),t=performance.now(),q=TAP;TAP=null;if(!o.zone){if(o.out)deselect();return;}
     if(o.zone==="cell"&&!ED){
       if(q&&q.r===o.r&&q.c===o.c&&t-q.t<450){select(o.r,o.c);startEdit("cell");return;}   /* two quick taps */
@@ -4148,6 +4176,7 @@ function wireGrid(){
   gridEl.addEventListener("dblclick",e=>{
     if(!S||TOUCH||e.target===cellEd)return;
     const rz=e.target.closest("[data-rz]");if(rz){const c=+rz.dataset.rz,R=selR();S.sel.full==="col"&&c>=R.c1&&c<=R.c2?autoFit(R.c1,R.c2):autoFit(c,c);return;}
+    const rr=e.target.closest("[data-rzr]");if(rr){const r=+rr.dataset.rzr,R=selR();S.sel.full==="row"&&r>=R.r1&&r<=R.r2?autoFitRows(R.r1,R.r2):autoFitRows(r,r);return;}
     const o=hitCell(e);if(o.zone==="cell"&&!ED){if(!inSel(o)||!oneCell())select(o.r,o.c);startEdit("cell");}
   });
   gridEl.addEventListener("contextmenu",e=>{
@@ -4255,7 +4284,17 @@ function resizeCol(c,e){
   if(ED)commitEdit(0,0);
   drag(e,ev=>{w=Math.max(36,Math.min(900,Math.round(w0+(ev.clientX-x0)/G.z)));set();layout();renderGrid();},()=>{
     S.look=JSON.parse(look);if(w!==w0)edit(set);
-  });
+  },true);
+}
+/* a row's lower edge, dragged. With whole rows selected, all of them */
+let ROWZ=0;
+function resizeRow(r,e){
+  const h0=rowH(r),y0=e.clientY,R=S.sel.none?null:selR(),many=R&&S.sel.full==="row"&&r>=R.r1&&r<=R.r2,look=JSON.stringify(S.look);let h=h0;
+  const set=()=>{for(let i=many?R.r1:r;i<=(many?R.r2:r);i++){if(h===DEF_H())delete S.look.rows[i+1];else S.look.rows[i+1]=h;}};
+  if(ED)commitEdit(0,0);
+  drag(e,ev=>{const to=rowFit(h0+(ev.clientY-y0)/G.z);if(to===h)return;h=to;ROWZ=Date.now();set();layout();renderGrid();},()=>{
+    S.look=JSON.parse(look);if(h!==h0){ROWZ=Date.now();edit(set);}
+  },true);
 }
 /* the dot at the selection's corner. Mouse: fills. Finger: makes the selection bigger. */
 function dotDrag(e){
@@ -4294,19 +4333,30 @@ function sheetHTML(n,title=true){
   const F=look.cells,f=(r,c)=>fmtIn(F,r,c);
   let o=title?`<h1>${esc(titleOf(n))}</h1>`:"";
   if(!h)return o+`<p class="pv-empty">Nothing here yet — switch to Edit.</p>`;
-  o+=`<table>`;
-  const mg=mergeList(look),ln=hasLines(F),sides=(r1,c1,r2,c2)=>{const e=edgesOf(F,mg,r1,c1,r2,c2);if(r2>r1||c2>c1)for(const s of"tlrb")if(mergeSegs(F,mg,{r1,c1,r2,c2},s).length>1)e[s]=null;   /* lines that differ along a merged block are drawn by the cells beside it */
-    return[["top",e.t],["left",e.l],["right",e.r],["bottom",e.b]].map(([k,x])=>{const v=edgeCss(x,"hidden");return v?`border-${k}:${v};`:"";}).join("");};
-  for(let r=0;r<Math.min(h,READ_MAX);r++){
-    const th=r<hN;let q="";
-    for(let c=0;c<w;c++){
+  const mg=mergeList(look),ln=hasLines(F),side=look.side,cw=c=>look.cols[colName(c)]||DEF_W(),rh=r=>look.rows[r+1]||DEF_H(),many=Math.min(h,READ_MAX);
+  /* text too long for its cell runs on over empty ones beside it, as in Edit: to which column? */
+  const runs=(r,c,need,end)=>{let e=c,W=cw(c);while(e+1<end&&W-13<need&&!calc.raw(r,e+1)&&e-c<40&&!mg.some(m=>r>=m.r1&&r<=m.r2&&e+1>=m.c1&&e+1<=m.c2))W+=cw(++e);return{e,W};};
+  const long=(x,c,r)=>x&&x.t&&!x.num&&!x.err&&x.al==="l"&&!(x.f&&x.f.bg)&&!(look.rows[r+1]&&rowLines(r)>1)&&!mg.some(m=>r>=m.r1&&r<=m.r2&&c>=m.c1&&c<=m.c2)&&oneLine(x.t).length*G.ch>cw(c)-13;
+  let w2=w;const last=look.trim&&look.trim.c?Math.max(w,look.trim.c):MAXC;
+  for(let r=0;r<many;r++){let c=w-1;while(c>=0&&!calc.raw(r,c))c--;if(c<side||c<0)continue;const x=cellView(r,c,calc,f(r,c));if(long(x,c,r))w2=Math.max(w2,runs(r,c,oneLine(x.t).length*G.ch,last).e+1);}
+  let total=0,cg="";for(let c=0;c<w2;c++){total+=cw(c);cg+=`<col style="width:${cw(c)}px">`;}
+  o+=`<table style="width:${total}px"><colgroup>${cg}</colgroup>`;
+  const sides=(r1,c1,r2,c2,run)=>{const e=edgesOf(F,mg,r1,c1,r2,c2);if(r2>r1||c2>c1)for(const s of"tlrb")if(mergeSegs(F,mg,{r1,c1,r2,c2},s).length>1)e[s]=null;   /* lines that differ along a merged block are drawn by the cells beside it */
+    return[["top",e.t],["left",e.l],["right",run?null:e.r],["bottom",e.b]].map(([k,x])=>{const v=edgeCss(x,"hidden");return v?`border-${k}:${v};`:"";}).join("");};
+  for(let r=0;r<many;r++){
+    const th=r<hN,nl=look.rows[r+1]?rowLines(r):1;let q="",skip=-1;
+    for(let c=0;c<w2;c++){
       const M=mg.find(m=>r>=m.r1&&r<=m.r2&&c>=m.c1&&c<=m.c2);if(M&&(M.r1!==r||M.c1!==c))continue;
-      const sp=M?` colspan="${Math.min(M.c2,w-1)-c+1}" rowspan="${Math.min(M.r2,h-1,READ_MAX-1)-r+1}"`:"";
-      const x=cellView(r,c,calc,f(r,c)),t=x?x.t:"",tag=th||c<look.side?"th":"td";
-      const body=/^https?:\/\/\S+$/i.test(t)?`<a href="${esc(t)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`:esc(t).replace(/\n/g,"<br>");
-      q+=`<${tag}${sp} class="${x?"a"+x.al+cellCls(x.f)+(x.num||t.length<=24?" n":"")+(x.err?" e":""):""}" style="${cellStyle(x&&x.f)}${ln?sides(r,c,M?M.r2:r,M?M.c2:c):""}">${body}</${tag}>`;
+      const sp=M?` colspan="${Math.min(M.c2,w2-1)-c+1}" rowspan="${Math.min(M.r2,many-1)-r+1}"`:"";
+      const x=cellView(r,c,calc,f(r,c)),tag=th||c<side?"th":"td",words=x&&!x.num&&!x.err;let t=x?x.t:"",k="rv",css="";
+      if(M){k+=" mg";let W=0;for(let i=c;i<=Math.min(M.c2,w2-1);i++)W+=cw(i);if(x&&x.num&&t.length*G.ch>W-13)t="#".repeat(Math.max(1,Math.floor((W-13)/G.ch)));}
+      else if(t&&words&&nl>1){k+=" wr";css=`--n:${nl}`;}
+      else if(t&&words){t=oneLine(t);if(long(x,c,r)){const q=runs(r,c,t.length*G.ch,c<side?side:w2);if(q.e>c){skip=q.e;k+=" run";css=`width:${q.W-1}px`;}}}
+      else if(t&&x.num&&t.length*G.ch>cw(c)-13)t="#".repeat(Math.max(1,Math.floor((cw(c)-13)/G.ch)));
+      const url=x&&/^https?:\/\/\S+$/i.test(x.t),body=url?`<a href="${esc(x.t)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`:esc(t),run=c<skip;
+      q+=`<${tag}${sp} class="${x?"a"+x.al+cellCls(x.f)+(x.err?" e":""):""}" style="${cellStyle(x&&x.f)}${ln?sides(r,c,M?M.r2:r,M?M.c2:c,run):""}${run?"border-right:hidden;":""}">${t?`<div class="${k}${cellCls(x.f)}" style="${css}"><span>${body}</span></div>`:""}</${tag}>`;
     }
-    o+=(r===0&&hN?"<thead>":r===hN?"<tbody>":"")+`<tr>${q}</tr>`+(r===hN-1?"</thead>":"");
+    o+=(r===0&&hN?"<thead>":r===hN?"<tbody>":"")+`<tr style="height:${rh(r)}px">${q}</tr>`+(r===hN-1?"</thead>":"");
   }
   o+=(h>hN?"</tbody>":"")+`</table>`;
   if(h>READ_MAX)o+=`<p class="pv-empty">Showing the first ${READ_MAX} of ${h} rows.</p>`;
@@ -4337,7 +4387,10 @@ function zPoint(x,y){
   if(ui.mode==="read"){const r=$("rd").getBoundingClientRect(),z=zNow();return{x:(x-r.left)/z,y:(y-r.top)/z};}
   const r=gridEl.getBoundingClientRect();return{x:(gridEl.scrollLeft+Math.max(0,x-r.left-G.gw))/G.z,y:(gridEl.scrollTop+Math.max(0,y-r.top-G.hh))/G.z};
 }
-function readZoom(){const z=zClamp(+prefs.zr),rd=$("rd"),s=rd.style;s.transform=z===1?"":`scale(${z})`;s.width=z<1?100/z+"%":"";s.marginBottom=z===1?"":rd.offsetHeight*(z-1)+"px";}
+function readZoom(){const z=zClamp(+prefs.zr),rd=$("rd"),s=rd.style;s.transform=z===1?"":`scale(${z})`;s.width=z<1?100/z+"%":"";
+  /* a page shorter than the window gets room to move, so that the place under the fingers can stay there */
+  const h=rd.offsetHeight,c=getComputedStyle(previewPane),spare=z>1?Math.max(0,previewPane.clientHeight-rd.offsetTop+previewPane.offsetTop*(rd.offsetParent===previewPane.offsetParent)-h-parseFloat(c.paddingBottom)):0;
+  s.marginBottom=z===1?"":h*(z-1)+spare+"px";}
 /* zoom so that the place p comes to lie at x, y */
 let ZAT=null;   /* scrolling comes in small steps: they all keep to the place the first one began at */
 function zHold(x,y){const t=performance.now(),k=zKey()+activeId;if(!ZAT||ZAT.k!==k||t-ZAT.t>400||Math.hypot(x-ZAT.x,y-ZAT.y)>3)ZAT={k,x,y,p:zPoint(x,y)};ZAT.t=t;return ZAT.p;}
