@@ -1,5 +1,12 @@
 # Tabula
 
+**New in v2.0:** **Charts, dashboards, merged cells and a real PDF export.**
+- **Dashboard**, a new tab beside Edit and Read, shows a sheet's charts as cards you can move, resize and colour. There are 12 kinds; see [Charts](#charts).
+- **Filter buttons** narrow every chart made from the same table, for example to one year or quarter.
+- **Merge** joins the selected cells into one, and splits them again.
+- **PDF export** no longer uses the browser's print sheet. Tabula now makes the PDF file itself, with a preview and its own settings.
+- A new guide sheet, **Sales dashboard**, has an example of every kind of chart. If you already use Tabula, add it from **Settings → GitHub**.
+
 A spreadsheet app for iPad, phone and computer, styled like a terminal. It is the sister app of [mdnotes](https://github.com/cemaccarthy/mdnotes2), with the same themes, typefaces, sidebar, settings and GitHub syncing, but for sheets instead of notes.
 
 It's a single `index.html` file. Your sheets live in **a GitHub repository you own**, as plain `.csv` files. The app keeps a working copy, so it opens quickly and works offline.
@@ -43,9 +50,31 @@ As in mdnotes, up to **three** repositories can be linked, and you switch betwee
 | Resize a column | Drag its edge. Double-click the edge to fit the contents. |
 | Keep the first row in view | **Header** |
 | See a clean table | **Read** |
-| Print, or save as PDF | The PDF button or `⌘⇧P`, which opens the browser's print sheet |
+| Merge cells | Select them, then **Merge** (next to Chart). Press it again to split them. Only the first value is kept. |
+| Make a chart | Select a table, or any cell in it, then **Chart** |
+| Export a PDF | The PDF button or `⌘⇧P` |
 
 **What you type is understood** as a number (`12.5`), money (`$5`, `€5`), a percentage (`20%`), a date (`2026-12-31`), a time (`14:30`) or `TRUE`/`FALSE`. Codes such as `007` stay as text. Start with `'` to keep anything as text.
+
+### Charts
+| Kind | Cells it needs |
+|---|---|
+| Columns (grouped, stacked, or against a target) | names, then a column of numbers for each series |
+| Line (straight or smooth, shaded, with numbers in bubbles) | names or dates, then a column of numbers for each series |
+| Bars, Donut, People | names, then numbers |
+| Number (with a small chart behind it and the latest change) | one number, or a column |
+| Progress, Ring, Gauge | one number, and optionally a goal |
+| Timeline | names, starts, ends (numbers or dates) |
+| Compare | names, then two columns |
+| Buttons | a column whose values become filters |
+
+- Charts follow their cells, and keep pointing at them when you insert or delete rows and columns.
+- On a card, the **pencil** opens its settings, the **grip** moves it and the **bottom right corner** resizes it. Point at or tap a mark to see its numbers.
+- Colours come from the app theme. Each card can **glow**, be **filled** or be **plain**.
+- Filter buttons last until you close the app. They change which rows the charts use, not the results of formulas.
+
+### PDF
+Choose the paper, direction, colours (for paper, or the app theme), typeface and text size, and whether to include the dashboard, the table or both. Wide tables shrink to fit or continue on more pages, and the header row repeats on every page. The file is made on your device and works offline. Text can be selected and searched, except in alphabets such as Greek, Cyrillic or Japanese, which are drawn as pictures.
 
 ### Functions
 There are 95, listed with examples in the **Functions** tab:
@@ -61,7 +90,7 @@ There are 95, listed with examples in the **Functions** tab:
 ### Keys
 `⌘` is Ctrl on a PC keyboard.
 
-`⌘K` search · `⌘E` edit/read · `⌘⇧F` full screen · `⌘S` save now · `⌘Z` / `⌘⇧Z` undo/redo · `⌘C` `⌘X` `⌘V` copy, cut, paste · `⌘D` fill down · `⌘A` select all · `⌘B` `⌘I` `⌘U` bold, italic, underline · `⌘⇧X` strikethrough · `⌘⇧P` PDF · `⌘` + arrow jumps · Shift + arrow selects · `F4` switches the dollars in `$A$1`
+`⌘K` search · `⌘E` edit, read, dashboard · `⌘⇧F` full screen · `⌘S` save now · `⌘Z` / `⌘⇧Z` undo/redo · `⌘C` `⌘X` `⌘V` copy, cut, paste · `⌘D` fill down · `⌘A` select all · `⌘B` `⌘I` `⌘U` bold, italic, underline · `⌘⇧X` strikethrough · `⌘⇧P` PDF · `⌘` + arrow jumps · Shift + arrow selects · `F4` switches the dollars in `$A$1`
 
 ---
 
@@ -71,7 +100,7 @@ There are 95, listed with examples in the **Functions** tab:
 |---|---|
 | A folder | A folder. An empty one gets a hidden `.gitkeep` file. |
 | A sheet | A `.csv` file. Formulas are kept as you typed them (`=SUM(A1:A9)`). |
-| Colours, number formats, column widths, header row | `.tabula.json` at the top of the master folder |
+| Colours, number formats, column widths, header row, merged cells, charts | `.tabula.json` at the top of the master folder |
 | Pins, manual order, dates | `.tabula.json` too |
 | Deleting a sheet | The file is removed. It can still be recovered from the repository's history. |
 
@@ -86,8 +115,9 @@ To give someone the results instead of the formulas, use **⋯ → Export as .cs
 
 ## Limits
 
-- One sheet per file, up to 702 columns (`ZZ`) and 100,000 rows. Formulas can't refer to other sheets.
-- No charts, merged cells, filters or `.xlsx` files yet. Export from Excel, Numbers or Google Sheets as CSV to bring data in.
+- One sheet per file, up to 702 columns (`ZZ`) and 100,000 rows. Formulas and charts can't refer to other sheets.
+- A sheet holds up to 60 charts. A chart reads up to 5,000 rows, and a PDF up to 20,000.
+- No filters on the grid itself and no `.xlsx` files. Export from Excel, Numbers or Google Sheets as CSV to bring data in.
 
 ## Privacy
 
