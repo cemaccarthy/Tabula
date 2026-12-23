@@ -1350,7 +1350,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
     <dd><code>#DIV/0!</code> divided by zero · <code>#VALUE!</code> text where a number goes · <code>#REF!</code> the cell is gone · <code>#NAME?</code> no such function · <code>#N/A</code> not found · <code>#NUM!</code> impossible number · <code>#CYCLE!</code> the formula needs itself · <code>#ERROR!</code> can't be read</dd>
     <dt>PDF</dt>
     <dd>The PDF button (<b>⌘⇧P</b>) opens the export page: paper, colours, and how the dashboard and the table share the page. The file is made on the device.</dd>
-    <dd>To arrange the pages yourself, tap the dashboard or the table there. Drag it to move it, also to another page, or drag a corner to change its size. <b>Automatic layout</b> puts everything back.</dd>
+    <dd>To arrange the pages yourself, tap the dashboard or the table there. Drag it to move it, also to another page, or drag a corner to change its size. <b>Automatic layout</b> puts them back, and <b>Reset page</b> also puts the settings back.</dd>
     <dt>Keys</dt>
     <dd>⌘K search · ⌘E edit, read, dashboard · ⌘⇧F full screen · ⌘S save · ⌘Z ⌘⇧Z undo/redo · ⌘C ⌘X ⌘V · ⌘D fill down · ⌘A all · ⌘B ⌘I ⌘U · ⌘⇧X strike · ⌘⇧P PDF · ⌘ + arrow jumps · Shift + arrow selects</dd>
   </dl>
@@ -5483,7 +5483,7 @@ function buildPdfSet(){
   $("pdfSet").innerHTML=`<div id="pdfPlace"></div><p id="pdfHint" hidden>The table is too wide to be read beside the dashboard, so it’s below it.</p>`+(PDFW.any?pick("what","Page",[["both","As in Read"],...Object.keys(PAGES).filter(k=>k!=="board"&&k!=="table").map(k=>[k,PAGES[k]]),["apart","On separate pages"],["board","Dashboard only"],["table","Table only"]]):"")+
     pick("size","Paper",Object.entries(PDF_SIZES).map(([k,v])=>[k,v[0]]))+pick("turn","Direction",[["auto","Automatic"],["tall","Portrait"],["wide","Landscape"]])+
     pick("colours","Colours",[["print","For paper"],["theme","App theme"]])+pick("font","Typeface",Object.entries(PDF_FONTS).map(([k,v])=>[k,v[0]]))+pick("fs","Table text",["7","8","9","10","11","12","14"].map(v=>[v,v+" pt"]))+
-    pick("wide","Wide tables",[["fit","Shrink to fit"],["split","Continue on more pages"]])+sw("lines","Grid lines")+sw("title","Title")+sw("nums","Page numbers");
+    pick("wide","Wide tables",[["fit","Shrink to fit"],["split","Continue on more pages"]])+sw("lines","Grid lines")+sw("title","Title")+sw("nums","Page numbers")+`<div class="pl-b"><button type="button" class="mini" id="pdfReset" title="Everything on this page back to how it was at first">Reset page</button></div>`;
 }
 function drawPdf(){
   if(!PDFW)return;const v=$("pdfView"),st=v.scrollTop;let pages;
@@ -5519,7 +5519,17 @@ function moveBlock(id,k,to){
   if(!A[k])return;PDFW.past.push([id,JSON.stringify(q)]);Object.assign(A[k],to);setPlaces(id,{...q,[kind]:A});PDFW.sel={id,k};redrawPlace();
 }
 function redrawPlace(){const has=document.activeElement,box=has&&has.classList.contains("pv-box"),W=has&&has.id==="plW";drawPdf();const s=PDFW.sel,e=W?$("plW"):box&&s&&[...$("pdfView").querySelectorAll(".pv-box.lead")].find(e=>isSel(e.dataset.id,e.dataset.k));if(e)e.focus({preventScroll:true});}
-function undoPlace(){const x=PDFW&&PDFW.past.pop();if(!x)return;setPlaces(x[0],JSON.parse(x[1]));redrawPlace();sfx("tick");}
+function undoPlace(){
+  const x=PDFW&&PDFW.past.pop();if(!x)return;
+  if(x.o){for(const[id,q]of x.all)if(byId(id))setPlaces(id,JSON.parse(q));PDFW.o=x.o;prefs.pdf=x.kept;markDirty();buildPdfSet();}else setPlaces(x[0],JSON.parse(x[1]));
+  redrawPlace();sfx("tick");
+}
+/* everything on the export page as it was at first: the places, the sizes and the settings. One step to undo */
+function resetPage(){
+  const all=PDFW.ids.map(id=>[id,JSON.stringify(placesOf(id))]).filter(x=>x[1]!=="{}"),kept={...prefs.pdf};
+  PDFW.past.push({all,o:{...PDFW.o},kept});for(const[id]of all)setPlaces(id,{});
+  prefs.pdf={};PDFW.o={...pdfOpt()};PDFW.sel=null;markDirty();buildPdfSet();drawPdf();$("pdfView").scrollTop=0;sfx("toggle");toast("Page reset",{kind:"ok",icon:IC.undo,dur:2000});
+}
 /* a new width in points, from the same corner */
 function sizeBlock(id,k,w){const f=firstBox(id,k);if(f)moveBlock(id,k,{s:f.b.s*Math.max(40,Math.min(f.D.w-2*EDGE,w))/f.b.w});}
 function placeUI(){
@@ -5574,7 +5584,7 @@ function wirePlace(){
     else if(/^[-+=_]$/.test(e.key)){e.preventDefault();sizeBlock(id,k,f.b.w+(/[-_]/.test(e.key)?-.02:.02)*f.D.w);}
     else if(e.key==="Enter"||e.key===" "){e.preventDefault();pickBlock(id,k);}
   });
-  set.addEventListener("click",e=>{const b=e.target.closest("[data-pl]");if(b&&PDFW)placeCmd(b.dataset.pl);});
+  set.addEventListener("click",e=>{if(e.target.closest("#pdfReset")&&PDFW){resetPage();return;}const b=e.target.closest("[data-pl]");if(b&&PDFW)placeCmd(b.dataset.pl);});
   set.addEventListener("change",e=>{if(e.target.id!=="plW"||!PDFW||!PDFW.sel)return;const f=firstBox(PDFW.sel.id,PDFW.sel.k),v=parseFloat(e.target.value);if(f&&v>0)sizeBlock(PDFW.sel.id,PDFW.sel.k,v/100*f.D.w);else placeUI();});
 }
 function wirePdf(){

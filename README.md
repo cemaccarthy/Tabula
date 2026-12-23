@@ -2,6 +2,7 @@
 
 **New in v3.3:** **Cut off the empty cells around a finished sheet.**
 - **Cut off empty cells** hides the unused rows and columns in Edit. **Bring back empty cells** shows them again at any time.
+- **Reset page** on the PDF export page puts its arrangement and settings back to how they were at first.
 - Fixed: the outline around selected cells was hidden behind header rows and footer columns.
 
 **New in v3.2:** **Arrange the PDF by hand, and choose which cell lines to change.**
@@ -143,7 +144,7 @@ Other charts with named rows can have their own labels too. A row goes to the la
 Choose the paper, direction, colours (for paper, or the app theme), typeface and text size, and how the dashboard and the table share the page. **As in Read** uses the layout chosen in Read; you can also pick another, or put them on separate pages. If a table is too wide to be read beside the dashboard, it goes below it. Wide tables shrink to fit or continue on more pages, and header rows and footer columns repeat on every page. The file is made on your device and works offline. Text can be selected and searched, except in alphabets such as Greek, Cyrillic or Japanese, which are drawn as pictures.
 
 **Moving and resizing.** Tap the dashboard or the table on a page to pick it. Drag it to move it, also to another page or onto the **New page** that appears below. Drag a corner to change its size, or type its width as a percentage of the paper. With a keyboard, the arrow keys move it, `+` and `-` resize it, and `⌘Z` undoes.
-- The places are saved with the sheet, separately for each choice under **Page**. **Automatic layout** clears them for the current choice.
+- The places are saved with the sheet, separately for each choice under **Page**. **Automatic layout** clears them for the current choice. **Reset page**, at the end of the settings, clears them for every choice and also resets the paper, colours, text and other settings; **Undo** takes it back.
 - What doesn't fit on a page goes on at the top of the next one. Only its first part can be dragged.
 - Once arranged, the two no longer make room for each other. If the table grows, check that it doesn't cover the dashboard.
 - The dashboard moves as one. To rearrange its charts, use the Dashboard view.
