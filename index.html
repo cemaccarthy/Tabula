@@ -4550,7 +4550,7 @@ const DRAW={
     const xx=v=>x0+(Math.max(lo,Math.min(hi,v))-lo)/((hi-lo)||1)*W,y0=B.y+18,band=(B.h-18)/R.length,bh=Math.min(20*thickOf(ch),band*Math.min(.9,.62*thickOf(ch)));
     if(L){const sw=W/L.length,wide=Math.max(1,...L.map(t=>Math.min(90,D.tw(t,9.5))))+8,k=Math.max(1,Math.ceil(wide/sw));L.forEach((t,i)=>{if(!q.nogrid&&(k===1||i%k===0))D.line(x0+sw*i,y0,x0+sw*i,B.y+B.h,{stroke:q.border,sw:1});if(i%k===0)D.text(D.fit(t,sw*k-4,9.5),x0+sw*(i+.5),B.y+9,{size:9.5,col:q.muted,an:"c"});});if(!q.nogrid)D.line(x0+W,y0,x0+W,B.y+B.h,{stroke:q.border,sw:1});}
     else{const see=thin(T,W,Math.max(...T.map(t=>D.tw(t[1],9.5)))+8);T.forEach(([v,l],i)=>{if(!see(v,i))return;const x=xx(v);if(!q.nogrid)D.line(x,y0,x,B.y+B.h,{stroke:q.border,sw:1});const w=D.tw(l,9.5);D.text(l,Math.max(x0+w/2-4,Math.min(x,B.x+B.w-w/2+2)),B.y+9,{size:9.5,col:q.muted,an:"c"});});}
-    const say=(r,k)=>L?(k?r.le||r.ls||"":r.ls||r.le||""):day?fmtVal(k?r.e:r.s,a.fmt):full(k?r.e:r.s,a.fmt);
+    const say=(r,k)=>L?L[Math.round(k?r.e-1:r.s)]||(k?r.le:r.ls)||"":day?fmtVal(k?r.e:r.s,a.fmt):full(k?r.e:r.s,a.fmt);
     R.forEach((r,k)=>{const y=y0+band*(k+.5),cc=q.ser[ch.many?r.i%6:0];D.text(D.fit(r.c,lw-10,fs),B.x,y+3.6,{size:fs,col:q.text});D.rect(x0,y-bh/2,W,bh,{r:4,fill:mx(q.muted,q.card,.12)});
       if(r.s==null||L&&r.s>=hi)return;const T0=`${r.c}\n${say(r,0)} → ${say(r,1)}${r.p!=null?" · "+fixedPct(r.p)+" done":""}`;if(r.e<lo||r.s>hi||r.e===lo&&r.s<lo)return;
       if(r.s===r.e){const x=xx(r.s),z=bh*.55;D.path([["M",x,y-z],["L",x+z,y],["L",x,y+z],["L",x-z,y],["Z"]],{fill:cc,stroke:q.card,sw:1.5,tip:T0});return;}
