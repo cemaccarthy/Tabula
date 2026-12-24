@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Tabula — a spreadsheet console for iPad  ·  v3.9
+  Tabula — a spreadsheet console for iPad  ·  v4.0
   ─────────────────────────────────────────────────────────────
   INSTALL (GitHub Pages + iPad Home Screen):
   1. Repo → Settings → Pages → Deploy from branch → / root.
@@ -944,6 +944,8 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
 .md a{color:var(--text);text-decoration:underline;text-decoration-color:var(--muted);text-underline-offset:3px;}
 
 /* ---------- merged cells ---------- */
+.hi{padding:.1em 0;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone;}.hi a{color:inherit;}
+#popSize{width:290px;}#popSize .tr-in{text-transform:none;width:74px;}.cm{flex:none;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);}.two-way button:disabled{opacity:.35;}#popColour .sw{box-shadow:0 0 0 1px var(--border);}
 .g-num i{position:absolute;left:0;right:0;bottom:0;height:6px;cursor:row-resize;touch-action:none;}.g-num i:hover{background:linear-gradient(0deg,var(--accent) 2px,transparent 2px);}@media (hover:none){.g-num i{height:10px;}}
 .c.wr{display:flex;align-items:center;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere;}.c.wr>span,.rv.wr>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--n);width:100%;}
 /* Read has the widths and heights of Edit */
@@ -1118,6 +1120,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
 @media (hover:hover){.tr-in{font-size:12px;}}.tr-hint{padding:4px 10px 8px;font-size:11px;line-height:1.5;color:var(--muted);}
 
 .mg-ln{position:absolute;pointer-events:none;}
+#pdfSet .selwrap{min-width:0;flex:0 1 auto;}#pdfSet .selwrap select{max-width:178px;text-overflow:ellipsis;}
 
 /* ---------- responsive ---------- */
 @media (max-width:899.98px){
@@ -1153,7 +1156,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
 <div id="app" data-mode="write" class="sb-closed">
   <aside id="sidebar" aria-label="Sheets and folders">
     <div class="sb-top">
-      <div class="brand"><span class="pr">❯</span>Tabula<span class="cursor">▍</span><span class="ver">v3.9</span></div>
+      <div class="brand"><span class="pr">❯</span>Tabula<span class="cursor">▍</span><span class="ver">v4.0</span></div>
       <button id="sbClose" class="ib" aria-label="Close sidebar"></button>
     </div>
     <div class="sb-tools">
@@ -1240,17 +1243,22 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
         <option value="percent">% Percent</option><option value="sci">1.2E+3</option>
         <option value="date">2026-12-31</option><option value="datelong">31 Dec 2026</option><option value="datetime">Date &amp; time</option><option value="time">Time</option>
       </select></span>
+      <span class="selwrap"><select id="szSel" class="libsel" aria-label="Text size" title="Text size, in points">
+        <option value="">Size</option><option value="6">6 pt</option><option value="7">7 pt</option><option value="8">8 pt</option><option value="9">9 pt</option><option value="10">10 pt</option><option value="11">11 pt</option><option value="12">12 pt</option><option value="14">14 pt</option><option value="16">16 pt</option><option value="18">18 pt</option><option value="20">20 pt</option><option value="24">24 pt</option><option value="28">28 pt</option><option value="32">32 pt</option><option value="36">36 pt</option><option value="48">48 pt</option><option value="60">60 pt</option><option value="72">72 pt</option>
+      </select></span>
       <button class="fb" data-cmd="dp-" title="Fewer decimals" aria-label="Fewer decimals">.0−</button>
       <button class="fb" data-cmd="dp+" title="More decimals" aria-label="More decimals">.0+</button>
       <span class="fb-sep"></span>
       <button class="fb fb-ic" data-cmd="bg" title="Fill colour" aria-label="Fill colour"></button>
       <button class="fb fb-ic" data-cmd="fg" title="Text colour" aria-label="Text colour"></button>
+      <button class="fb fb-ic" data-cmd="hi" title="Highlight the text" aria-label="Highlight the text"></button>
       <button class="fb fb-ic" data-cmd="lines" title="Lines between cells: colour and thickness" aria-label="Cell lines"></button>
       <span class="fb-sep"></span>
       <button class="fb fb-ic" data-cmd="chart" title="Make a chart from the selected cells" aria-label="Make a chart"><span class="fbi"></span><span>Chart</span></button>
       <button class="fb fb-ic" data-cmd="merge" title="Merge the selected cells, or split them again" aria-label="Merge cells"></button>
       <button class="fb fb-ic" data-cmd="cells" title="Insert, delete, sort, fill…" aria-label="Rows, columns and cells"><span class="fbi"></span><span>Cells</span></button>
       <button class="fb fb-ic" data-cmd="head" title="Header rows and footer columns: bold, and always in view" aria-label="Headers and footers"></button>
+      <button class="fb fb-ic" data-cmd="size" title="Column widths and row heights in cm" aria-label="Cell sizes in cm"></button>
       <button class="fb fb-ic" data-cmd="trim" title="Hide empty rows and columns" aria-label="Hide empty cells"></button>
       <button class="fb fb-ic" data-cmd="sum" title="Add up the numbers above" aria-label="Sum"></button>
     </div>
@@ -1437,7 +1445,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
     <button class="menu-row" id="setExportPDF" type="button"><span id="setPdfIco"></span><span class="mlab">Export all sheets as PDF</span></button>
     <div class="pop-div"></div>
     <button class="menu-row" id="setReset" type="button"><span id="setResetIco"></span><span class="mlab">Reset preferences</span></button>
-    <div class="pop-foot" id="setStats">Tabula v3.9 · sheets stored in GitHub</div>
+    <div class="pop-foot" id="setStats">Tabula v4.0 · sheets stored in GitHub</div>
   </div>
 </div>
 <div id="popSheet" class="pop" hidden></div>
@@ -1447,6 +1455,7 @@ body.is-focus #focusExit.show{opacity:1;pointer-events:auto;}
 <div id="popColour" class="pop" hidden></div>
 <div id="popHeads" class="pop" hidden></div>
 <div id="popTrim" class="pop" hidden></div>
+<div id="popSize" class="pop" hidden></div>
 
 <div id="gate" hidden>
   <div id="gateTitle"></div>
@@ -1533,6 +1542,8 @@ const IC={
   image:I('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m21 15-5-5-9 9"/>'),
   pdf:I('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 15.5h6"/>'),
   expand:I('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),
+  marker:I('<path d="m9.500 12.500 7-8 4 3.500-7 8z"/><path d="M9.500 12.500 8 16l2 1.800 3.500-1.800M7.500 16.500 5 19h4"/><path d="M12 20.500h8" stroke-width="2.600"/>'),
+  ruler:I('<rect x="2.500" y="8" width="19" height="8" rx="1.500"/><path d="M6.500 8v3M10 8v4M13.500 8v3M17 8v4"/>'),
   rows:I('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 12h18"/>'),
   chevR:I('<path d="m9 6 6 6-6 6"/>'),
 headCol:I('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 4v16M3 10h7M3 15h7M5 4.500v15M7.500 4.500v15"/>'),  redo:I('<path d="M20 10H9a5 5 0 0 0 0 10h3"/><path d="m16 6 4 4-4 4"/>'),
@@ -1657,7 +1668,7 @@ function ensureWebFonts(){
 }
 
 /* ============================== STATE ============================== */
-const KEY="tabula.v1",VERSION="v3.9";
+const KEY="tabula.v1",VERSION="v4.0";
 const DEF_PREFS={theme:"midnight",mode:"write",fontSize:15,lineNumbers:true,gridLines:true,crt:true,sound:true,type:false,mixAudio:true,sort:"edited",filter:"folder",font:"sf",lastFolder:null,readMargin:3,pdf:{},myCols:[],edW:0,zw:1,zr:1};
 let sheets=[],folders=[],activeId=null,prefs={...DEF_PREFS},storageOK=true;
 const ui={query:"",folderId:null,selectMode:false,selection:new Set(),sbOpen:window.innerWidth>=900,mode:"write",slices:{},fns:false,fnGroup:"Sums & statistics",focus:false,setTab:"appearance"};
@@ -3167,19 +3178,21 @@ const editorPane=$("editorPane"),gridEl=$("grid"),gSize=$("gSize"),gHead=$("gHea
   selBox=$("selBox"),cellEd=$("cellEd"),fx=$("fx"),fxHl=$("fxHl"),fxSug=$("fxSug");
 const HEAD_MAX=20,SIDE_MAX=10;   /* header rows at the top, footer columns on the left */
 const emptyLook=()=>({trim:null,head:0,side:0,cols:{},rows:{},cells:{},merges:{},charts:{},board:{},pdf:{}});
+const CELL_COLS=["yellow","red","orange","green","blue","purple","black","white"];   /* black and white change places between light and dark themes */
 /* a colour of a cell: one of the theme's, by name, or one of the user's own, "#ff8800" */
-const okCol=x=>x===0||HL_ORDER.includes(x)?x:/^#[0-9a-f]{6}$/i.test(x)?x.toLowerCase():null;
+const okCol=x=>x===0||CELL_COLS.includes(x)?x:/^#[0-9a-f]{6}$/i.test(x)?x.toLowerCase():null;
 const own=k=>typeof k==="string"&&k[0]==="#",inkOn=h=>contrast(hx("#ffffff"),hx(h))>=contrast(hx("#16181d"),hx(h))?"#ffffff":"#16181d";
 const hlOf=(H,k)=>own(k)?{bg:k,fg:inkOn(k),ink:k}:H[k];
-const rowFit=h=>Math.min(600,Math.max(16,Math.round(h)));   /* the heights a row can have */
+const COL_CM=[.5,40],ROW_CM=[.3,30],rowFit=h=>Math.min(ROW_CM[1]*96/2.54,Math.max(ROW_CM[0]*96/2.54,Math.round(h*100)/100));   /* the heights a row can have */
+const colFit=w=>Math.min(COL_CM[1]*96/2.54,Math.max(COL_CM[0]*96/2.54,Math.round(w*100)/100));
 function cleanLook(l){
   const o=emptyLook();if(!l||typeof l!=="object")return o;
   const many=(v,m)=>v===true?1:Number.isFinite(+v)?Math.max(0,Math.min(m,Math.floor(+v))):0;o.head=many(l.head,HEAD_MAX);o.side=many(l.side,SIDE_MAX);
   if(l.trim){const t={};if(l.trim.r>=1)t.r=Math.min(MAXR,Math.floor(l.trim.r));if(l.trim.c>=1)t.c=Math.min(MAXC,Math.floor(l.trim.c));if(t.r||t.c)o.trim=t;}
-  for(const k in l.rows||{})if(/^[1-9]\d{0,5}$/.test(k)&&+k<=MAXR&&+l.rows[k]>0)o.rows[k]=rowFit(+l.rows[k]);
-  for(const k in l.cols||{})if(/^[A-Z]{1,3}$/.test(k)&&+l.cols[k]>0)o.cols[k]=Math.min(900,Math.max(36,Math.round(+l.cols[k])));
+  for(const k in l.rows||{})if(/^(\*|[1-9]\d{0,5})$/.test(k)&&(k==="*"||+k<=MAXR)&&+l.rows[k]>0)o.rows[k]=rowFit(+l.rows[k]);
+  for(const k in l.cols||{})if(/^(\*|[A-Z]{1,3})$/.test(k)&&+l.cols[k]>0)o.cols[k]=colFit(+l.cols[k]);
   const okv={b:x=>+!!x,i:x=>+!!x,u:x=>+!!x,s:x=>+!!x,al:x=>["l","c","r"].includes(x)?x:null,nf:x=>NFS[x]?x:null,cur:x=>/^[$€£¥]$/.test(x)?x:null,
-    dp:x=>Number.isInteger(x)&&x>=0&&x<=10?x:null,bg:okCol,fg:okCol,};for(const s of"trbl"){okv["w"+s]=x=>Number.isInteger(x)&&x>=-1&&x<=LW_MAX?x:null;okv["c"+s]=okCol;}
+    dp:x=>Number.isInteger(x)&&x>=0&&x<=10?x:null,bg:okCol,fg:okCol,hi:x=>x==="mark"?x:okCol(x),sz:x=>x===0?0:+x>=5&&+x<=96?Math.round(+x*2)/2:null};for(const s of"trbl"){okv["w"+s]=x=>Number.isInteger(x)&&x>=-1&&x<=LW_MAX?x:null;okv["c"+s]=okCol;}
   for(const k in l.cells||{}){
     if(!/^(\*|[1-9]\d{0,5}|[A-Z]{1,3}([1-9]\d{0,5})?)$/.test(k)||!l.cells[k]||typeof l.cells[k]!=="object")continue;
     const f={};for(const a in okv){const v=l.cells[k][a];if(v==null)continue;const w=okv[a](v);if(w!=null)f[a]=w;}
@@ -3320,20 +3333,29 @@ function syncUndo(){const h=S&&HIST.get(S.id);$("fbUndo").disabled=!h||!h.u.leng
    Only the cells near the visible part are in the page, so long sheets scroll freely. */
 const G={z:1,hr:0,sc:0,sw:0,rh:29,hh:26,gw:44,ch:8,x:[0],y:[0],r1:0,r2:-1,c1:0,c2:-1};
 const DEF_W=()=>Math.round(G.ch*11+14);
-const colW=c=>S.look.cols[colName(c)]||DEF_W();
+const colW=c=>S.look.cols[colName(c)]||S.look.cols["*"]||DEF_W();
 /* heights: a row has the usual one unless it was given its own */
-const DEF_H=()=>(prefs.fontSize||15)+14,rowH=r=>S.look.rows[r+1]||DEF_H();
+const DEF_H=()=>(prefs.fontSize||15)+14,setH=r=>S.look.rows[r+1]||S.look.rows["*"]||0,rowH=r=>setH(r)||S.autoH.rows[r]||S.autoH.all;
+/* text sizes are in points; a cell without one follows the app's own text size. How much bigger is it than that? */
+const basePx=()=>(prefs.fontSize||15)-2,sizeK=f=>f&&f.sz?f.sz*4/3/basePx():1;
+/* a row with bigger text in it is taller, unless it was given a height */
+function autoHeights(){
+  const F=S.look.cells,need=sz=>Math.max(DEF_H(),Math.ceil(sz*4/3*1.3+8)),o={all:DEF_H(),rows:{}};
+  for(const k in F){const sz=F[k].sz;if(!sz)continue;const m=/^([A-Z]*)(\d*)$/.exec(k);if(!m||!m[2]){o.all=Math.max(o.all,need(sz));continue;}
+    const r=+m[2]-1,g=m[1]&&S.mg.find(g=>g.r1===r&&g.c1===colIdx(m[1]));if(!(g&&g.r2>g.r1))o.rows[r]=Math.max(o.rows[r]||0,need(sz));}
+  for(const r in o.rows)if(o.rows[r]<=o.all)delete o.rows[r];S.autoH=o;
+}
 const yOf=r=>r<G.y.length?G.y[r]:G.y[G.y.length-1]+(r-G.y.length+1)*G.rh;   /* where row r begins, below the letters */
 function rowAt(px){let a=0,b=Math.max(0,S.nR-1);while(a<b){const m=(a+b+1)>>1;if(yOf(m)<=px)a=m;else b=m-1;}return a;}
 /* a row tall enough for two lines or more wraps its text */
-const TXT_LH=1.4,rowLines=r=>Math.max(1,Math.floor((rowH(r)-5)/(((prefs.fontSize||15)-2)*TXT_LH)));
+const TXT_LH=1.4,rowLines=(r,k=1)=>setH(r)?Math.max(1,Math.floor((rowH(r)-5)/(basePx()*k*TXT_LH))):1;
 let chCtx=null;
 function measureCh(){
   const fs=(prefs.fontSize||15)-2;
   try{chCtx=chCtx||document.createElement("canvas").getContext("2d");chCtx.font=`${fs}px ${getComputedStyle(document.documentElement).getPropertyValue("--mono")}`;G.ch=chCtx.measureText("0".repeat(50)).width/50||fs*.6;}catch(e){G.ch=fs*.6;}
 }
 function layout(){
-  const z=G.z=zClamp(+prefs.zw);G.rh=Math.round(DEF_H()*z);G.hh=Math.round(26*z);
+  const z=G.z=zClamp(+prefs.zw);autoHeights();G.rh=Math.round((S.look.rows["*"]||S.autoH.all)*z);G.hh=Math.round(26*z);
   /* zoomed out, there is room for more rows and columns */
   if(z<1){
     const T=S.look.trim||{},n=Math.min(MAXR,Math.ceil(gridEl.clientHeight/G.rh)+12);if(!T.r&&S.nR<n)S.nR=S.growR=n;
@@ -3341,7 +3363,7 @@ function layout(){
   }
   G.gw=prefs.lineNumbers?Math.round(Math.max(38,String(S.nR).length*7.2+18)*z):0;
   const x=[0];for(let c=0;c<S.nC;c++)x.push(x[c]+Math.round(colW(c)*z));G.x=x;
-  const y=[0],own=S.look.rows;for(let r=0;r<S.nR;r++){const h=own[r+1];y.push(y[r]+(h?Math.round(h*z):G.rh));}G.y=y;
+  const y=[0],own=S.look.rows,au=own["*"]?{}:S.autoH.rows;for(let r=0;r<S.nR;r++){const h=own[r+1]||au[r];y.push(y[r]+(h?Math.round(h*z):G.rh));}G.y=y;
   gSize.style.width=(G.gw+x[S.nC])+"px";gSize.style.height=(G.hh+y[S.nR]+60)+"px";
   editorPane.style.setProperty("--z",z);editorPane.style.setProperty("--rh",G.rh+"px");editorPane.style.setProperty("--hh",G.hh+"px");editorPane.style.setProperty("--gw",G.gw+"px");
   frozen();
@@ -3391,7 +3413,11 @@ const covered=(r,c)=>{const m=mergeAt(r,c);return!!m&&(m.r1!==r||m.c1!==c);};
 function growR(R){let go=true;while(go){go=false;for(const m of S.mg)if(meets(m,R)&&(m.r1<R.r1||m.r2>R.r2||m.c1<R.c1||m.c2>R.c2)){R={r1:Math.min(R.r1,m.r1),r2:Math.max(R.r2,m.r2),c1:Math.min(R.c1,m.c1),c2:Math.max(R.c2,m.c2)};go=true;}}return R;}
 const unmergeIn=(R,keep)=>{for(const m of mergeList(S.look))if(meets(m,R)&&!(keep&&keep(m)))delete S.look.merges[A1(m.r1,m.c1)];};
 const oneCell=()=>{const s=S.sel;if(s.full||s.box)return false;if(s.ar===s.fr&&s.ac===s.fc)return true;const m=mergeAt(s.ar,s.ac);return!!m&&m===mergeAt(s.fr,s.fc);};
-const cellStyle=f=>{if(!f)return"";let s="";if(f.bg)s+=own(f.bg)?`background:${f.bg};color:${inkOn(f.bg)};`:`background:var(--hlc-${f.bg});color:var(--hlc-${f.bg}-fg);`;if(f.fg)s+=`color:${inkCss(f.fg)};`;return s;};
+const cellStyle=f=>{if(!f)return"";let s="";if(f.bg)s+=own(f.bg)?`background:${f.bg};color:${inkOn(f.bg)};`:`background:var(--hlc-${f.bg});color:var(--hlc-${f.bg}-fg);`;if(f.fg)s+=`color:${inkCss(f.fg)};`;if(f.sz)s+=`font-size:calc(${Math.round(f.sz*400/3)/100}px*var(--z,1));`;return s;};
+/* text marked with a highlighter: the colour lies behind the words only */
+const marked=(f,h)=>!f||!f.hi?h:`<span class="hi" style="background:${own(f.hi)?f.hi:`var(--hlc-${f.hi})`};${f.fg?"":`color:${own(f.hi)?inkOn(f.hi):`var(--hlc-${f.hi}-fg)`};`}">${h}</span>`;
+/* the colour of a cell's text, from a palette */
+const textInk=(H,f,d)=>!f?d:f.fg?hlOf(H,f.fg).ink:f.hi?hlOf(H,f.hi).fg:f.bg?hlOf(H,f.bg).fg:d;
 const inkCss=k=>own(k)?k:`var(--hlc-${k}-ink)`;
 /* ---- the lines between cells ----
    Each side (t, r, b, l) of a cell has a colour, "ct", and a thickness, "wt" (-1: hidden). Two cells share
@@ -3432,14 +3458,14 @@ const roomIn=w=>w/G.z-13+(G.z===1?0:.6);
 function rowHTML(r,top,R,a=G.c1,z=G.c2){
   const s=S.sel;let h="",skip=-1;
   const mg=S.mg.filter(m=>r>=m.r1&&r<=m.r2);
-  const own=S.look.rows[r+1],H=own?yOf(r+1)-yOf(r):0,nl=own?rowLines(r):1,kind=r<S.look.head?" hd":"",end=z<G.sc?G.sc:S.nC;
+  const H=yOf(r+1)-yOf(r)!==G.rh?yOf(r+1)-yOf(r):0,tall=rowLines(r,.3)>1,kind=r<S.look.head?" hd":"",end=z<G.sc?G.sc:S.nC;
   for(let c=a;c<=z;c++){
     const M=mg.find(m=>c>=m.c1&&c<=m.c2);if(M){c=Math.min(M.c2,z);continue;}   /* drawn by mergedHTML */
     const x=cellView(r,c),w=G.x[c+1]-G.x[c];let t=x?x.t:"",cls="c"+kind+(c<S.look.side?" sd":""),span="";
-    const wr=t&&nl>1&&!x.num&&!x.err;if(wr)cls+=" wr";else if(t&&!x.num&&!x.err)t=oneLine(t);
+    const zk=x?sizeK(x.f):1,nl=tall&&t?rowLines(r,zk):1,wr=t&&nl>1&&!x.num&&!x.err;if(wr)cls+=" wr";else if(t&&!x.num&&!x.err)t=oneLine(t);
     if(t){
-      const room=roomIn(w),need=t.length*G.ch;
-      if(need>room&&x.num)t="#".repeat(Math.max(1,Math.floor(room/G.ch)));
+      const room=roomIn(w),need=t.length*G.ch*zk;
+      if(need>room&&x.num)t="#".repeat(Math.max(1,Math.floor(room/G.ch/zk)));
       else if(!wr&&need>room&&x.al==="l"&&!(x.f&&x.f.bg)){   /* long text runs on over empty cells beside it */
         let e=c;while(e+1<end&&roomIn(G.x[e+1]-G.x[c])<need&&!rawAt(r,e+1)&&e-c<40&&!mg.some(m=>e+1>=m.c1&&e+1<=m.c2))e++;
         if(e>c){skip=e;span=` style="width:${G.x[e+1]-G.x[c]-12*G.z-1}px"`;}
@@ -3450,7 +3476,7 @@ function rowHTML(r,top,R,a=G.c1,z=G.c2){
     if(x)cls+=cellCls(x.f);
     if(r>=R.r1&&r<=R.r2&&c>=R.c1&&c<=R.c2)cls+=" sel";
     if(!s.full&&!s.none&&r===s.ar&&c===s.ac)cls+=" cur";
-    h+=`<div class="${cls}" style="left:${G.x[c]}px;top:${top}px;width:${w}px;${H?`height:${H}px;${wr?`--n:${nl};`:`line-height:${H-1}px;`}`:""}${cellStyle(x&&x.f)}${gridEdges(r,c,r,c,c<skip)}">${t?`<span${span}>${esc(t)}</span>`:""}</div>`;
+    h+=`<div class="${cls}" style="left:${G.x[c]}px;top:${top}px;width:${w}px;${wr?`--n:${nl};`:""}${H?`height:${H}px;${wr?"":`line-height:${H-1}px;`}`:""}${cellStyle(x&&x.f)}${gridEdges(r,c,r,c,c<skip)}">${t?`<span${span}>${marked(x.f,esc(t))}</span>`:""}</div>`;
   }
   return h;
 }
@@ -3470,10 +3496,10 @@ function mergedHTML(R,q,top){
   for(const m of S.mg){
     if(!meets(m,q))continue;
     const c2=Math.min(m.c2,S.nC-1),x=cellView(m.r1,m.c1),w=G.x[c2+1]-G.x[m.c1],H=yOf(m.r2+1)-yOf(m.r1);let t=x?x.t:"",cls="c mg"+(m.r1<S.look.head?" hd":"")+(m.c1<S.look.side?" sd":"");
-    if(x&&x.num&&t.length*G.ch>roomIn(w))t="#".repeat(Math.max(1,Math.floor(roomIn(w)/G.ch)));
+    if(x&&x.num&&t.length*G.ch*sizeK(x.f)>roomIn(w))t="#".repeat(Math.max(1,Math.floor(roomIn(w)/G.ch/sizeK(x.f))));
     if(x)cls+=" a"+x.al+(x.err?" e":typeof x.v==="boolean"?" bo":"")+cellCls(x.f);
     const ln=mergedEdges(m,c2);if(meets(m,R))cls+=" sel";if(!s.full&&!s.none&&mergeAt(s.ar,s.ac)===m)cls+=" cur";
-    h+=`<div class="${cls}" style="left:${G.x[m.c1]}px;top:${top(m.r1)}px;width:${w}px;height:${H}px;${cellStyle(x&&x.f)}${ln.css}">${t?`<span>${esc(t)}</span>`:""}${ln.strips}</div>`;
+    h+=`<div class="${cls}" style="left:${G.x[m.c1]}px;top:${top(m.r1)}px;width:${w}px;height:${H}px;${cellStyle(x&&x.f)}${ln.css}">${t?`<span>${marked(x.f,esc(t))}</span>`:""}${ln.strips}</div>`;
   }
   return h;
 }
@@ -3489,7 +3515,7 @@ function renderGrid(){
   const letter=c=>`<div class="g-col${c>=R.c1&&c<=R.c2?" on":""}${S.sel.full==="col"&&c>=R.c1&&c<=R.c2?" full":""}" style="left:${G.gw+G.x[c]}px;width:${G.x[c+1]-G.x[c]}px">${colName(c)}<i data-rz="${c}"></i></div>`;
   for(let c=0;c<sc;c++)h+=letter(c);h+="</div>";for(let c=G.c1;c<=G.c2;c++)h+=letter(c);
   gHead.innerHTML=h;
-  const num=(r,top)=>`<div class="g-num${r>=R.r1&&r<=R.r2?" on":""}${S.sel.full==="row"&&r>=R.r1&&r<=R.r2?" full":""}" style="top:${top}px${S.look.rows[r+1]?`;height:${yOf(r+1)-yOf(r)}px`:""}">${r+1}<i data-rzr="${r}"></i></div>`;
+  const num=(r,top)=>`<div class="g-num${r>=R.r1&&r<=R.r2?" on":""}${S.sel.full==="row"&&r>=R.r1&&r<=R.r2?" full":""}" style="top:${top}px${yOf(r+1)-yOf(r)!==G.rh?`;height:${yOf(r+1)-yOf(r)}px`:""}">${r+1}<i data-rzr="${r}"></i></div>`;
   let nums="",cells="";
   for(let r=G.r1;r<=G.r2;r++){nums+=num(r,yOf(r)-yOf(hr));cells+=rowHTML(r,topOf(r),R);}
   /* the footer columns of rows a…b, in a box of their own that stays at the left */
@@ -3628,10 +3654,9 @@ function startEdit(src,initial){
 }
 function placeEd(){
   const{r,c,val}=ED,M=mergeAt(r,c),at=boxAt(M||{r1:r,r2:r,c1:c,c2:c}),top=at.y,x=at.x,w=G.x[(M?Math.min(M.c2,S.nC-1):c)+1]-G.x[c];
-  const lines=val.split("\n"),need=Math.max(...lines.map(l=>l.length))*G.ch*G.z+(G.z===1?22:12*G.z+12),max=Math.max(w,gridEl.scrollLeft+gridEl.clientWidth-x-8);
-  const ww=Math.min(max,Math.max(w,need)),nl=lines.reduce((a,l)=>a+Math.max(1,Math.ceil((l.length*G.ch*G.z+4)/(ww-12*G.z-4))),0);
-  const f=fmtOf(r,c);
-  cellEd.style.cssText=`left:${x}px;top:${top}px;width:${ww}px;height:${Math.max(Math.min(8,nl)*(G.rh-10*G.z)+8*G.z+(G.z===1?2:4),M?yOf(M.r2+1)-yOf(M.r1):S.look.rows[r+1]?yOf(r+1)-yOf(r):0)}px;z-index:${[0,1,3,5][at.z]};${f&&f.b?"font-weight:700;":""}`;
+  const f=fmtOf(r,c),zk=sizeK(f),lines=val.split("\n"),need=Math.max(...lines.map(l=>l.length))*G.ch*G.z*zk+(G.z===1?22:12*G.z+12),max=Math.max(w,gridEl.scrollLeft+gridEl.clientWidth-x-8);
+  const ww=Math.min(max,Math.max(w,need)),nl=lines.reduce((a,l)=>a+Math.max(1,Math.ceil((l.length*G.ch*G.z*zk+4)/(ww-12*G.z-4))),0);
+  cellEd.style.cssText=`left:${x}px;top:${top}px;width:${ww}px;height:${Math.max(Math.min(8,nl)*(f&&f.sz?Math.round(f.sz*4/3*1.3*G.z):DEF_H()*G.z-10*G.z)+8*G.z+(G.z===1?2:4),M?yOf(M.r2+1)-yOf(M.r1):yOf(r+1)-yOf(r))}px;z-index:${[0,1,3,5][at.z]};${f&&f.b?"font-weight:700;":""}line-height:${f&&f.sz?1.3:(DEF_H()-10)*G.z+"px"};${f&&f.sz?`font-size:${f.sz*4/3*G.z}px;`:""}`;
 }
 function edInput(box){
   if(!ED)startEdit(box===fx?"fx":"cell",box.value);
@@ -3806,8 +3831,8 @@ function structure(dim,at,n){
     const edge=dim==="r"?"head":"side",e=S.look[edge];if(at<e)S.look[edge]=del?e-Math.min(del,e-at):Math.min(edge==="head"?HEAD_MAX:SIDE_MAX,e+n);
     const T=S.look.trim;if(T){const k=dim==="r"?"r":"c";if(at<=T[k])S.look.trim={...T,[k]:Math.max(1,del?T[k]-Math.max(0,Math.min(del,T[k]-at)):Math.min(dim==="r"?MAXR:MAXC,T[k]+n))};}
     S.look.merges=MG;moveRanges(f=>shiftStruct(f,dim,at,n));
-    if(dim==="c"){for(const k in S.look.cols){let c=colIdx(k);if(c>=at){if(del&&c<at+del)continue;c+=n;}if(c<MAXC)W[colName(c)]=S.look.cols[k];}S.look.cols=W;}
-    else{for(const k in S.look.rows){let r=+k-1;if(r>=at){if(del&&r<at+del)continue;r+=n;}if(r<MAXR)W[r+1]=S.look.rows[k];}S.look.rows=W;}
+    if(dim==="c"){for(const k in S.look.cols){if(k==="*"){W[k]=S.look.cols[k];continue;}let c=colIdx(k);if(c>=at){if(del&&c<at+del)continue;c+=n;}if(c<MAXC)W[colName(c)]=S.look.cols[k];}S.look.cols=W;}
+    else{for(const k in S.look.rows){if(k==="*"){W[k]=S.look.rows[k];continue;}let r=+k-1;if(r>=at){if(del&&r<at+del)continue;r+=n;}if(r<MAXR)W[r+1]=S.look.rows[k];}S.look.rows=W;}
   });
 }
 function insertAt(dim,after){
@@ -3910,14 +3935,14 @@ function buildHeadsPop(){
   popHeads.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.k;setHeads(k,b.dataset.to?+b.dataset.to:S.look[k]+ +b.dataset.d);show();}));show();
 }
 function autoFit(c1,c2){
-  edit(()=>{for(let c=c1;c<=c2;c++){let m=0;for(let r=0;r<S.used.h;r++){if(mergeAt(r,c))continue;const x=cellView(r,c);if(x&&x.t)m=Math.max(m,oneLine(x.t).length);}
+  edit(()=>{for(let c=c1;c<=c2;c++){let m=0;for(let r=0;r<S.used.h;r++){if(mergeAt(r,c))continue;const x=cellView(r,c);if(x&&x.t)m=Math.max(m,oneLine(x.t).length*sizeK(x.f));}
     if(m)S.look.cols[colName(c)]=Math.max(36,Math.min(600,Math.ceil(m*G.ch+18)));else delete S.look.cols[colName(c)];}});
 }
 /* as tall as the longest text in the row needs, wrapped; the usual height if one line will do */
 function wrapLines(t,n){let k=0;for(const p of t.split("\n")){let at=0;k++;for(const w of p.split(/(?<= )/)){let l=w.trimEnd().length;if(at&&at+l>n){k++;at=0;}while(l>n){k++;l-=n;at=0;}at+=at||l===w.trimEnd().length?w.length:l;}}return k;}
 function autoFitRows(r1,r2){
-  edit(()=>{for(let r=r1;r<=r2;r++){let m=1;for(let c=0;c<S.used.w;c++){if(mergeAt(r,c))continue;const x=cellView(r,c);if(x&&x.t&&!x.num&&!x.err)m=Math.max(m,wrapLines(x.t,Math.max(1,Math.floor((colW(c)-13)/G.ch))));}
-    if(m>1)S.look.rows[r+1]=rowFit(m*((prefs.fontSize||15)-2)*TXT_LH+7);else delete S.look.rows[r+1];}});
+  edit(()=>{for(let r=r1;r<=r2;r++){let m=0;for(let c=0;c<S.used.w;c++){if(mergeAt(r,c))continue;const x=cellView(r,c);if(x&&x.t&&!x.num&&!x.err){const k=sizeK(x.f),n=wrapLines(x.t,Math.max(1,Math.floor((colW(c)-13)/G.ch/k)));if(n>1)m=Math.max(m,n*k);}}
+    if(m)S.look.rows[r+1]=rowFit(Math.max(S.autoH.rows[r]||S.autoH.all,Math.ceil(m*basePx()*TXT_LH+7)));else delete S.look.rows[r+1];}});
 }
 /* Σ: under a column of numbers (or beside a row of them), its SUM */
 function autoSum(){
@@ -3978,7 +4003,7 @@ function pasteText(text){
 /* make a cell look like f, saying only what its row, column and sheet don't already */
 function putCell(r,c,f){
   const F=S.look.cells,k=A1(r,c),b=baseFmt(F,r,c)||{},o={};f=f||{};
-  for(const a of["b","i","u","s","bg","fg",...LINE_KEYS])if((f[a]||0)!==(b[a]||0))o[a]=f[a]||0;
+  for(const a of["b","i","u","s","bg","fg","hi","sz",...LINE_KEYS])if((f[a]||0)!==(b[a]||0))o[a]=f[a]||0;
   if((f.al||null)!==(b.al||null))o.al=f.al||(cellView(r,c,S.calc,null)||{}).al||"l";
   if(["nf","dp","cur"].some(a=>(f[a]==null?null:f[a])!==(b[a]==null?null:b[a]))){if(f.nf||b.nf)o.nf=f.nf||"auto";if(f.dp!=null)o.dp=f.dp;if(f.cur!=null)o.cur=f.cur;}
   if(Object.keys(o).length)F[k]=o;else delete F[k];
@@ -4004,11 +4029,12 @@ function buildCellsMenu(){
   add(IC.merge,S.mg.some(m=>meets(m,R))?"Unmerge cells":"Merge cells",toggleMerge);
   add(IC.chart,"Make a chart",()=>addChart());
   add(IC.cols,`Fit column width`,()=>{const u=selUsed();autoFit(u.c1,Math.max(u.c1,u.c2));});
-  if(f!=="col")add(IC.rows,`Fit row height`,()=>{const u=selUsed();autoFitRows(u.r1,Math.max(u.r1,u.r2));});line();
+  if(f!=="col")add(IC.rows,`Fit row height`,()=>{const u=selUsed();autoFitRows(u.r1,Math.max(u.r1,u.r2));});
+  add(IC.ruler,"Exact sizes in cm…",()=>openSizePop(document.querySelector('#formatbar [data-cmd="size"]')));line();
   if(f==="col")add(IC.crop,`Hide from column ${colName(R.c1)} on`,()=>setTrim("c",R.c1));else if(f==="row")add(IC.crop,`Hide from row ${R.r1+1} on`,()=>setTrim("r",R.r1));
   else add(IC.crop,"Hide empty cells…",()=>{buildTrimPop();openPop($("popTrim"),document.querySelector('#formatbar [data-cmd="trim"]'),"left");});
   if(S.look.trim)add(IC.undo,"Show hidden cells",showAll);
-  add(IC.undo,"Clear formatting",()=>edit(()=>{putLines({w:0,c:0},{t:1,r:1,b:1,l:1,h:1,v:1});putFmt({b:0,i:0,u:0,s:0,al:null,nf:"auto",cur:null,dp:null,bg:0,fg:0,...NO_LINES});})&&syncBar());
+  add(IC.undo,"Clear formatting",()=>edit(()=>{putLines({w:0,c:0},{t:1,r:1,b:1,l:1,h:1,v:1});putFmt({b:0,i:0,u:0,s:0,al:null,nf:"auto",cur:null,dp:null,bg:0,fg:0,hi:0,sz:null,...NO_LINES});})&&syncBar());
   add(IC.eraser,"Clear contents",clearSel,"⌫");
   if(f!=="col"&&f!=="all")add(IC.trash,`Delete ${many(nr,"row")}`,()=>removeAt("r"),"",true);
   if(f!=="row"&&f!=="all")add(IC.trash,`Delete ${many(nc,"column")}`,()=>removeAt("c"),"",true);
@@ -4019,11 +4045,12 @@ function openCellsMenu(anchor,align){if(!S||needSel())return;if(ED)commitEdit(0,
 /* ---- choosing a colour: the theme's, or one's own ---- */
 let SWRM=false,LNALL=false;const MY_MAX=24;
 /* the user's colours: the ones kept on this device, then any others used in this sheet */
-function myColours(){const L=(Array.isArray(prefs.myCols)?prefs.myCols:[]).filter(own);if(S)for(const k in S.look.cells)for(const a of["bg","fg","ct","cr","cb","cl"]){const v=S.look.cells[k][a];if(own(v)&&!L.includes(v)&&L.length<MY_MAX)L.push(v);}return L;}
+function myColours(){const L=(Array.isArray(prefs.myCols)?prefs.myCols:[]).filter(own);if(S)for(const k in S.look.cells)for(const a of["bg","fg","hi","ct","cr","cb","cl"]){const v=S.look.cells[k][a];if(own(v)&&!L.includes(v)&&L.length<MY_MAX)L.push(v);}return L;}
 const keepColour=(c,not)=>{prefs.myCols=[c,...(prefs.myCols||[]).filter(x=>x!==c&&x!==not)].slice(0,MY_MAX);markDirty();};
-function swatches(cur,ink){
-  const L=myColours(),b=(k,bg,x="")=>`<button class="sw${cur===k?" on":""}${x}" type="button" data-c="${k}" aria-label="${k}" title="${k}" style="background:${bg}"></button>`;
-  return`<div class="sw-row"><button class="sw none${cur?"":" on"}" type="button" data-c="" aria-label="None" title="None">${IC.x}</button>${HL_ORDER.map(k=>b(k,`var(--hlc-${k}${ink?"-ink":""})`)).join("")}</div>
+const COL_NAMES={mark:"Highlighter yellow",black:"Black (white in dark themes)",white:"White (black in dark themes)"};
+function swatches(cur,ink,hi){
+  const L=myColours(),b=(k,bg,x="")=>`<button class="sw${cur===k?" on":""}${x}" type="button" data-c="${k}" aria-label="${COL_NAMES[k]||k}" title="${COL_NAMES[k]||k}" style="background:${bg}"></button>`;
+  return`<div class="sw-row"><button class="sw none${cur?"":" on"}" type="button" data-c="" aria-label="None" title="None">${IC.x}</button>${[...(hi?["mark"]:[]),...CELL_COLS].map(k=>b(k,`var(--hlc-${k}${ink?"-ink":""})`)).join("")}</div>
     <div class="pop-title">YOUR COLOURS${(prefs.myCols||[]).length?`<button type="button" class="sw-ed" data-rm>${SWRM?"Done":"Remove"}</button>`:""}</div>
     <div class="sw-row sw-my${SWRM?" rm":""}">${L.map(k=>b(k,k," my")).join("")}<label class="sw add" title="Choose any colour">${IC.plus}<input type="color" value="${own(cur)?cur:"#ff8800"}" aria-label="Choose any colour"></label></div>
     <div class="sw-hex"><input type="text" value="${own(cur)?cur:""}" placeholder="#ff8800" maxlength="7" aria-label="Colour code" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><button class="mini" type="button" data-hex>Use</button></div>`;
@@ -4041,7 +4068,7 @@ function wireSwatches(el,pick,again){
 }
 function buildColourPop(attr){
   const f=fmtOf(S.sel.ar,S.sel.ac),cur=f&&f[attr]||0;
-  popColour.innerHTML=`<div class="pop-title">${attr==="bg"?"FILL":"TEXT"} COLOUR</div>`+swatches(cur,attr==="fg");
+  popColour.innerHTML=`<div class="pop-title">${{bg:"FILL COLOUR",fg:"TEXT COLOUR",hi:"HIGHLIGHT THE TEXT"}[attr]}</div>`+swatches(cur,attr==="fg",attr==="hi");
   wireSwatches(popColour,(c,shut)=>{setFmt({[attr]:c});sfx("tick");if(shut){closePop();focusGrid();}},()=>buildColourPop(attr));
 }
 /* ---- the lines between cells: which ones, how thick, what colour ---- */
@@ -4071,11 +4098,12 @@ function buildLinesPop(){
 function runCmd(cmd,b){
   if(!S)return;
   if(cmd==="undo"||cmd==="redo"){undo(cmd==="redo");return;}
-  if(!/^(head|trim|chart)$/.test(cmd)&&needSel())return;
+  if(!/^(head|trim|chart|size)$/.test(cmd)&&needSel())return;
   if("bius".includes(cmd)&&cmd.length===1)toggleFmt(cmd);
   else if(/^al-/.test(cmd)){const a=cmd[3],x=cellView(S.sel.ar,S.sel.ac);setFmt({al:x&&x.f&&x.f.al===a?null:a});}
-  else if(cmd==="bg"||cmd==="fg"){if(ED)commitEdit(0,0);SWRM=false;buildColourPop(cmd);openPop(popColour,b,"left");return;}
+  else if(cmd==="bg"||cmd==="fg"||cmd==="hi"){if(ED)commitEdit(0,0);SWRM=false;buildColourPop(cmd);openPop(popColour,b,"left");return;}
   else if(cmd==="lines"){if(ED)commitEdit(0,0);SWRM=false;LNALL=oneCell();LNS="trblhv";buildLinesPop();openPop(popColour,b,"left");return;}
+  else if(cmd==="size"){openSizePop(b);return;}
   else if(cmd==="dp+")stepDp(1);else if(cmd==="dp-")stepDp(-1);
   else if(cmd==="sum"){autoSum();return;}
   else if(cmd==="head"){if(ED)commitEdit(0,0);buildHeadsPop();openPop(popHeads,b,"left");return;}
@@ -4090,8 +4118,9 @@ function syncBar(){
   const f=!S.sel.none&&fmtOf(S.sel.ar,S.sel.ac)||{},on=(c,v)=>{const b=document.querySelector(`#formatbar [data-cmd="${c}"]`);if(b)b.classList.toggle("on",!!v);};
   for(const k of"bius")on(k,f[k]);
   for(const a of"lcr")on("al-"+a,f.al===a);
-  on("bg",f.bg);on("fg",f.fg);on("lines",anyLine(f));on("head",S.look.head||S.look.side);on("trim",S.look.trim);on("merge",!S.sel.full&&!S.sel.none&&mergeAt(S.sel.ar,S.sel.ac));
+  on("bg",f.bg);on("fg",f.fg);on("hi",f.hi);on("lines",anyLine(f));on("head",S.look.head||S.look.side);on("trim",S.look.trim);on("merge",!S.sel.full&&!S.sel.none&&mergeAt(S.sel.ar,S.sel.ac));
   $("nfSel").value=f.nf==="currency"?"currency"+(f.cur||"$"):f.nf||"auto";
+  {const z=$("szSel"),v=f.sz?String(f.sz):"";if(![...z.options].some(o=>o.value===v))z.add(new Option(v+" pt",v));z.value=v;}
   syncUndo();
 }
 
@@ -4282,7 +4311,7 @@ function resizeCol(c,e){
   const w0=colW(c),x0=e.clientX,R=selR(),many=S.sel.full==="col"&&c>=R.c1&&c<=R.c2,look=JSON.stringify(S.look);let w=w0;
   const set=()=>{for(let i=many?R.c1:c;i<=(many?R.c2:c);i++)S.look.cols[colName(i)]=w;};
   if(ED)commitEdit(0,0);
-  drag(e,ev=>{w=Math.max(36,Math.min(900,Math.round(w0+(ev.clientX-x0)/G.z)));set();layout();renderGrid();},()=>{
+  drag(e,ev=>{w=Math.max(24,Math.min(1500,Math.round(w0+(ev.clientX-x0)/G.z)));set();layout();renderGrid();},()=>{
     S.look=JSON.parse(look);if(w!==w0)edit(set);
   },true);
 }
@@ -4290,9 +4319,9 @@ function resizeCol(c,e){
 let ROWZ=0;
 function resizeRow(r,e){
   const h0=rowH(r),y0=e.clientY,R=S.sel.none?null:selR(),many=R&&S.sel.full==="row"&&r>=R.r1&&r<=R.r2,look=JSON.stringify(S.look);let h=h0;
-  const set=()=>{for(let i=many?R.r1:r;i<=(many?R.r2:r);i++){if(h===DEF_H())delete S.look.rows[i+1];else S.look.rows[i+1]=h;}};
+  const set=()=>{for(let i=many?R.r1:r;i<=(many?R.r2:r);i++){if(h===(S.look.rows["*"]||S.autoH.rows[i]||S.autoH.all))delete S.look.rows[i+1];else S.look.rows[i+1]=h;}};
   if(ED)commitEdit(0,0);
-  drag(e,ev=>{const to=rowFit(h0+(ev.clientY-y0)/G.z);if(to===h)return;h=to;ROWZ=Date.now();set();layout();renderGrid();},()=>{
+  drag(e,ev=>{const to=Math.max(16,Math.round(rowFit(h0+(ev.clientY-y0)/G.z)));if(to===h)return;h=to;ROWZ=Date.now();set();layout();renderGrid();},()=>{
     S.look=JSON.parse(look);if(h!==h0){ROWZ=Date.now();edit(set);}
   },true);
 }
@@ -4333,28 +4362,28 @@ function sheetHTML(n,title=true){
   const F=look.cells,f=(r,c)=>fmtIn(F,r,c);
   let o=title?`<h1>${esc(titleOf(n))}</h1>`:"";
   if(!h)return o+`<p class="pv-empty">Nothing here yet — switch to Edit.</p>`;
-  const mg=mergeList(look),ln=hasLines(F),side=look.side,cw=c=>look.cols[colName(c)]||DEF_W(),rh=r=>look.rows[r+1]||DEF_H(),many=Math.min(h,READ_MAX);
+  const mg=mergeList(look),ln=hasLines(F),side=look.side,cw=c=>Math.round(colW(c)),rh=r=>Math.round(rowH(r)),need=x=>oneLine(x.t).length*G.ch*sizeK(x.f),many=Math.min(h,READ_MAX);
   /* text too long for its cell runs on over empty ones beside it, as in Edit: to which column? */
   const runs=(r,c,need,end)=>{let e=c,W=cw(c);while(e+1<end&&W-13<need&&!calc.raw(r,e+1)&&e-c<40&&!mg.some(m=>r>=m.r1&&r<=m.r2&&e+1>=m.c1&&e+1<=m.c2))W+=cw(++e);return{e,W};};
-  const long=(x,c,r)=>x&&x.t&&!x.num&&!x.err&&x.al==="l"&&!(x.f&&x.f.bg)&&!(look.rows[r+1]&&rowLines(r)>1)&&!mg.some(m=>r>=m.r1&&r<=m.r2&&c>=m.c1&&c<=m.c2)&&oneLine(x.t).length*G.ch>cw(c)-13;
+  const long=(x,c,r)=>x&&x.t&&!x.num&&!x.err&&x.al==="l"&&!(x.f&&x.f.bg)&&!(rowLines(r,sizeK(x.f))>1)&&!mg.some(m=>r>=m.r1&&r<=m.r2&&c>=m.c1&&c<=m.c2)&&need(x)>cw(c)-13;
   let w2=w;const last=look.trim&&look.trim.c?Math.max(w,look.trim.c):MAXC;
-  for(let r=0;r<many;r++){let c=w-1;while(c>=0&&!calc.raw(r,c))c--;if(c<side||c<0)continue;const x=cellView(r,c,calc,f(r,c));if(long(x,c,r))w2=Math.max(w2,runs(r,c,oneLine(x.t).length*G.ch,last).e+1);}
+  for(let r=0;r<many;r++){let c=w-1;while(c>=0&&!calc.raw(r,c))c--;if(c<side||c<0)continue;const x=cellView(r,c,calc,f(r,c));if(long(x,c,r))w2=Math.max(w2,runs(r,c,need(x),last).e+1);}
   let total=0,cg="";for(let c=0;c<w2;c++){total+=cw(c);cg+=`<col style="width:${cw(c)}px">`;}
   o+=`<table style="width:${total}px"><colgroup>${cg}</colgroup>`;
   const sides=(r1,c1,r2,c2,run)=>{const e=edgesOf(F,mg,r1,c1,r2,c2);if(r2>r1||c2>c1)for(const s of"tlrb")if(mergeSegs(F,mg,{r1,c1,r2,c2},s).length>1)e[s]=null;   /* lines that differ along a merged block are drawn by the cells beside it */
     return[["top",e.t],["left",e.l],["right",run?null:e.r],["bottom",e.b]].map(([k,x])=>{const v=edgeCss(x,"hidden");return v?`border-${k}:${v};`:"";}).join("");};
   for(let r=0;r<many;r++){
-    const th=r<hN,nl=look.rows[r+1]?rowLines(r):1;let q="",skip=-1;
+    const th=r<hN;let q="",skip=-1;
     for(let c=0;c<w2;c++){
       const M=mg.find(m=>r>=m.r1&&r<=m.r2&&c>=m.c1&&c<=m.c2);if(M&&(M.r1!==r||M.c1!==c))continue;
       const sp=M?` colspan="${Math.min(M.c2,w2-1)-c+1}" rowspan="${Math.min(M.r2,many-1)-r+1}"`:"";
-      const x=cellView(r,c,calc,f(r,c)),tag=th||c<side?"th":"td",words=x&&!x.num&&!x.err;let t=x?x.t:"",k="rv",css="";
-      if(M){k+=" mg";let W=0;for(let i=c;i<=Math.min(M.c2,w2-1);i++)W+=cw(i);if(x&&x.num&&t.length*G.ch>W-13)t="#".repeat(Math.max(1,Math.floor((W-13)/G.ch)));}
+      const x=cellView(r,c,calc,f(r,c)),tag=th||c<side?"th":"td",words=x&&!x.num&&!x.err,zk=x?sizeK(x.f):1,nl=rowLines(r,zk),chw=G.ch*zk;let t=x?x.t:"",k="rv",css="";
+      if(M){k+=" mg";let W=0;for(let i=c;i<=Math.min(M.c2,w2-1);i++)W+=cw(i);if(x&&x.num&&t.length*chw>W-13)t="#".repeat(Math.max(1,Math.floor((W-13)/chw)));}
       else if(t&&words&&nl>1){k+=" wr";css=`--n:${nl}`;}
-      else if(t&&words){t=oneLine(t);if(long(x,c,r)){const q=runs(r,c,t.length*G.ch,c<side?side:w2);if(q.e>c){skip=q.e;k+=" run";css=`width:${q.W-1}px`;}}}
-      else if(t&&x.num&&t.length*G.ch>cw(c)-13)t="#".repeat(Math.max(1,Math.floor((cw(c)-13)/G.ch)));
+      else if(t&&words){t=oneLine(t);if(long(x,c,r)){const q=runs(r,c,t.length*chw,c<side?side:w2);if(q.e>c){skip=q.e;k+=" run";css=`width:${q.W-1}px`;}}}
+      else if(t&&x.num&&t.length*chw>cw(c)-13)t="#".repeat(Math.max(1,Math.floor((cw(c)-13)/chw)));
       const url=x&&/^https?:\/\/\S+$/i.test(x.t),body=url?`<a href="${esc(x.t)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`:esc(t),run=c<skip;
-      q+=`<${tag}${sp} class="${x?"a"+x.al+cellCls(x.f)+(x.err?" e":""):""}" style="${cellStyle(x&&x.f)}${ln?sides(r,c,M?M.r2:r,M?M.c2:c,run):""}${run?"border-right:hidden;":""}">${t?`<div class="${k}${cellCls(x.f)}" style="${css}"><span>${body}</span></div>`:""}</${tag}>`;
+      q+=`<${tag}${sp} class="${x?"a"+x.al+cellCls(x.f)+(x.err?" e":""):""}" style="${cellStyle(x&&x.f)}${ln?sides(r,c,M?M.r2:r,M?M.c2:c,run):""}${run?"border-right:hidden;":""}">${t?`<div class="${k}${cellCls(x.f)}" style="${css}"><span>${marked(x.f,body)}</span></div>`:""}</${tag}>`;
     }
     o+=(r===0&&hN?"<thead>":r===hN?"<tbody>":"")+`<tr style="height:${rh(r)}px">${q}</tr>`+(r===hN-1?"</thead>":"");
   }
@@ -4373,6 +4402,34 @@ function renderPreview(){
 }
 let readW=0;
 function paintRead(){if(S&&ui.mode==="read")readW=paintCards($("rdBoard"),chartsOf(S.look),false);}
+
+/* ============================== EXACT SIZES ==============================
+   Column widths and row heights in centimetres, as they come out on paper: for what is selected, or the whole sheet */
+const PX_CM=96/2.54,cmOf=px=>(Math.round(px/PX_CM*100)/100).toFixed(2);
+let SZALL=false;
+function buildSizePop(){
+  const none=S.sel.none,all=SZALL||none,R=none?{r1:0,r2:0,c1:0,c2:0}:selR(),f=S.sel.full,pop=$("popSize");
+  const whole={c:all||f==="row"||f==="all",r:all||f==="col"||f==="all"};
+  const val=k=>{const own=k==="c"?S.look.cols:S.look.rows,of=k==="c"?colW:rowH;
+    if(whole[k]){const n=k==="c"?S.used.w:S.used.h,L=Object.keys(own).filter(x=>x!=="*"),d=own["*"]||(k==="c"?DEF_W():DEF_H());return L.some(x=>cmOf(own[x])!==cmOf(d))||k==="r"&&!own["*"]&&Object.keys(S.autoH.rows).length&&n?null:d;}
+    const a=k==="c"?R.c1:R.r1,z=Math.min(k==="c"?R.c2:R.r2,a+5000),v=of(a);for(let i=a+1;i<=z;i++)if(cmOf(of(i))!==cmOf(v))return null;return v;};
+  const names={c:whole.c?"every column":R.c1===R.c2?"column "+colName(R.c1):`columns ${colName(R.c1)} to ${colName(R.c2)}`,r:whole.r?"every row":R.r1===R.r2?"row "+(R.r1+1):`rows ${R.r1+1} to ${R.r2+1}`};
+  const row=(k,l)=>{const v=val(k);return`<div class="set-row"><span class="slab">${l}<small>${names[k]}</small></span><span class="cm"><input class="tr-in" type="text" data-k="${k}" value="${v==null?"":cmOf(v)}" placeholder="mixed" inputmode="decimal" maxlength="6" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="${l} in centimetres">cm</span></div>`;};
+  pop.innerHTML=`<div class="pop-title">CELL SIZES</div><div class="two-way ln-of"><button type="button" data-all="0" class="${all?"":"on"}" aria-pressed="${!all}"${none?" disabled":""}>Selected cells</button><button type="button" data-all="1" class="${all?"on":""}" aria-pressed="${all}">Whole sheet</button></div>${row("c","Column width")}${row("r","Row height")}
+    <p class="tr-hint">${all?"This changes every cell, also the ones that had a size of their own.":"A width belongs to a whole column, and a height to a whole row."}</p><div class="pop-div"></div><button class="menu-row" type="button" data-usual>${IC.undo}<span class="mlab">Back to usual sizes</span></button>`;
+  const put=(k,px)=>{const F=k==="c"?"cols":"rows",a=k==="c"?R.c1:R.r1,z=k==="c"?R.c2:R.r2;
+    if(whole[k])S.look[F]=px==null?{}:{"*":px};else{for(let i=a;i<=z;i++){const n=k==="c"?colName(i):i+1;if(px==null)delete S.look[F][n];else S.look[F][n]=px;}}};
+  const go=k=>{
+    const x=pop.querySelector(`.tr-in[data-k=${k}]`),t=x.value.trim().replace(",",".").replace(/\s*cm$/i,"");if(!t)return;
+    const cm=/^\d*\.?\d+$|^\d+\.$/.test(t)?+t:NaN,[a,b]=k==="c"?COL_CM:ROW_CM;if(!(cm>0)){toast("Write a length in cm, like 2.5",{kind:"danger",icon:IC.warn,dur:2600});sfx("error");return;}
+    if(cm<a||cm>b)toast(`${k==="c"?"Columns":"Rows"} can be from ${a} to ${b} cm`,{icon:IC.info,dur:2800});
+    const px=(k==="c"?colFit:rowFit)(cm*PX_CM),was=val(k);if(was==null||cmOf(was)!==cmOf(px)){edit(()=>put(k,px));sfx("tick");}buildSizePop();};
+  pop.querySelectorAll("[data-all]").forEach(b=>b.addEventListener("click",()=>{SZALL=b.dataset.all==="1";buildSizePop();sfx("tick");}));
+  pop.querySelectorAll(".tr-in").forEach(x=>{const k=x.dataset.k;x.addEventListener("focus",()=>x.select());x.addEventListener("change",()=>go(k));
+    x.addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Enter"){e.preventDefault();go(k);const n=pop.querySelector(`.tr-in[data-k=${k}]`);n.focus();}else if(e.key==="Escape"){closePop();focusGrid();}});});
+  pop.querySelector("[data-usual]").addEventListener("click",()=>{edit(()=>{put("c",null);put("r",null);});buildSizePop();sfx("tick");});
+}
+function openSizePop(b){if(ED)commitEdit(0,0);SZALL=!!S.sel.none||S.sel.full==="all";buildSizePop();openPop($("popSize"),b,"left");}
 
 /* ============================== ZOOM ==============================
    Edit and Read each have a zoom of their own, kept on this device. Pinch with two fingers (or on a trackpad),
@@ -4549,7 +4606,7 @@ function readPalette(){
   const P={bg:g("bg","#ffffff"),panel:g("panel","#ffffff"),raised:g("raised","#f4f4f4"),border:g("border","#dddddd"),text:g("text","#222222"),muted:g("muted","#777777"),accent:g("accent","#3366cc"),group:document.documentElement.dataset.group,c:{},hl:{}};
   P.c.accent=P.accent;for(const k of HL_ORDER)P.c[k]=g("hlc-"+k+"-ink",P.accent);
   P.extra=[g("accent2",P.accent),g("cyan",P.accent)];
-  for(const k of HL_ORDER)P.hl[k]={bg:g("hlc-"+k,"#ffee88"),fg:g("hlc-"+k+"-fg","#222222"),ink:g("hlc-"+k+"-ink","#aa8800")};
+  for(const k of[...CELL_COLS,"mark"])P.hl[k]={bg:g("hlc-"+k,"#ffee88"),fg:g("hlc-"+k+"-fg","#222222"),ink:g("hlc-"+k+"-ink","#aa8800")};
   return P;
 }
 /* the colours of another theme, without showing it */
@@ -5116,7 +5173,7 @@ function drawTable(D,ch,B,q,X,say){
   const wOf=(a,b)=>sum(W.slice(a,b+1)),line=mx(q.muted,q.card,.3);
   for(let i=0;i<n;i++){let x=B.x;const y=B.y+i*rh;if(i<hd)D.rect(B.x,y,sum(W),rh,{fill:mx(q.main,q.card,.2)});else if(ch.zebra&&(i-hd)%2)D.rect(B.x,y,sum(W),rh,{fill:mx(q.muted,q.card,.09)});
     for(let j=0;j<W.length;j++){const c=R.c1+j,m=at(rows[i],c),v=V[i][j];let w=W[j],h=rh;if(m){if(rows[i]!==Math.max(m.r1,R.r1)||c!==Math.max(m.c1,R.c1)){x+=W[j];continue;}w=wOf(j,Math.min(W.length-1,m.c2-R.c1));h=rh*Math.max(1,Math.min(n-i,m.r2-m.r1+1));}
-      const f=v&&v.f;if(f&&f.bg)D.rect(x,y,w,h,{fill:hlOf(q.hl,f.bg).bg});if(v&&v.t){const t=D.fit(v.t.replace(/\s*\n\s*/g," "),w-10*k,fs,bold(i,j)),al=v.al,tx=al==="r"?x+w-7*k:al==="c"?x+w/2:x+7*k,ty=y+h/2+fs*.35,co=v.err?q.rag.red:f&&f.fg?hlOf(q.hl,f.fg).ink:f&&f.bg?hlOf(q.hl,f.bg).fg:q.text;D.text(t,tx,ty,{size:fs,b:bold(i,j),i:!!(f&&f.i),col:co,an:al==="r"?"r":al==="c"?"c":"l"});}
+      const f=v&&v.f;if(f&&f.bg)D.rect(x,y,w,h,{fill:hlOf(q.hl,f.bg).bg});if(v&&v.t){const t=D.fit(v.t.replace(/\s*\n\s*/g," "),w-10*k,fs,bold(i,j)),al=v.al,tx=al==="r"?x+w-7*k:al==="c"?x+w/2:x+7*k,ty=y+h/2+fs*.35,co=v.err?q.rag.red:textInk(q.hl,f,q.text);if(f&&f.hi){const wd=D.tw(t,fs,bold(i,j),!!f.i);D.rect(al==="r"?tx-wd:al==="c"?tx-wd/2:tx,ty-fs*.95,wd,fs*1.25,{fill:hlOf(q.hl,f.hi).bg});}D.text(t,tx,ty,{size:fs,b:bold(i,j),i:!!(f&&f.i),col:co,an:al==="r"?"r":al==="c"?"c":"l"});}
       x+=W[j];}
     if(!ch.nolines&&(i<n-1))D.line(B.x,y+rh,B.x+sum(W),y+rh,{stroke:i===hd-1?mx(q.main,q.card,.7):line,sw:i===hd-1?1.4:.7});}
   if(left>0||drop>0)D.text([left>0?`+ ${left} more ${left===1?"row":"rows"}`:"",drop>0?`${left>0?"":"+ "}${drop} more ${drop===1?"column":"columns"}`:""].filter(Boolean).join(", "),B.x+B.w,B.y+B.h+2,{size:9,col:q.muted,an:"r"});
@@ -5536,12 +5593,82 @@ function sizeCard(el,e){
   },()=>{el.classList.remove("moving");if(w!==ch.w||h!==ch.h){setChart(id,{w,h});if(CHED===id)buildChartEd();sfx("tick");}else renderBoard();});
 }
 
+/* ---- typefaces in the PDF ----
+   Three are built into every PDF reader. Any other one, a system font or one from the web, is drawn by the browser
+   letter by letter, and the outlines go into the file as a font of its own: sharp at any size, and still real text */
+const PDF_STD={sans:["Helvetica",'Helvetica,Arial,"Liberation Sans",sans-serif',["Helvetica","Helvetica-Bold","Helvetica-Oblique","Helvetica-BoldOblique"]],
+  serif:["Times",'"Times New Roman",Times,"Liberation Serif",serif',["Times-Roman","Times-Bold","Times-Italic","Times-BoldItalic"]],
+  mono:["Courier",'"Courier New",Courier,"Liberation Mono",monospace',["Courier","Courier-Bold","Courier-Oblique","Courier-BoldOblique"]]};
+const appFont=()=>FONTS.find(f=>f.id===prefs.font)||FONTS[0];
+function pdfFont(k){
+  if(PDF_STD[k])return{css:PDF_STD[k][1],std:PDF_STD[k][2]};
+  const f=k==="app"?appFont():FONTS.find(f=>"f:"+f.id===k);return f?{css:f.stack,f}:{css:PDF_STD.sans[1],std:PDF_STD.sans[2]};
+}
+const pdfFontList=()=>[["",[["app","Same as the app: "+appFont().name]]],["In every PDF reader",Object.entries(PDF_STD).map(([k,v])=>[k,v[0]])],["On this device",FONTS.filter(f=>!f.web).map(f=>["f:"+f.id,f.name])],["From the web",FONTS.filter(f=>f.web).map(f=>["f:"+f.id,f.name])]];
+/* a web font has to be here before anything is measured or drawn with it */
+const FREADY={};
+const forgetWidths=()=>{for(const k in TW)delete TW[k];};
+function fontReady(f){
+  if(!f||!f.web)return Promise.resolve(true);
+  return FREADY[f.id]=FREADY[f.id]||(async()=>{
+    ensureWebFonts();const l=[...document.querySelectorAll('link[rel="stylesheet"]')].find(l=>new RegExp("family="+f.gf.replace(/\+/g,"\\+")+"[:&]").test(l.href)),wait=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(r,ms))]);
+    if(l&&!l.sheet)await wait(new Promise(r=>{l.addEventListener("load",r);l.addEventListener("error",r);}),8000);
+    const name=/"([^"]+)"/.exec(f.stack)[1];await wait(Promise.all([400,700].map(w=>document.fonts.load(`${w} 40px "${name}"`,"Aa1").catch(()=>0))),8000);
+    forgetWidths();const ok=[...document.fonts].some(x=>x.family.replace(/["']/g,"")===name&&x.status==="loaded");if(!ok)delete FREADY[f.id];return ok;
+  })();
+}
+/* writing that joins or stacks its letters, and coloured emoji, can't be taken apart: those stay pictures */
+const JOINED=/\p{Emoji_Presentation}|\p{M}|[\u200d\ufe0f\u0590-\u109f\u1700-\u18af\u1a00-\u1cff\ufb1d-\ufdff\ufe70-\ufefe]/u;
+/* the outline of one letter, in thousandths of its size */
+const TRACE=200;let trCv=null;
+function traceLetter(ch,font){
+  trCv=trCv||document.createElement("canvas");const g=trCv.getContext("2d",{willReadFrequently:true}),set=()=>{g.font=font;g.textBaseline="alphabetic";g.fillStyle="#000";};set();
+  const m=g.measureText(ch),pad=3,L=Math.ceil(Math.max(0,m.actualBoundingBoxLeft))+pad,U=Math.ceil(Math.max(0,m.actualBoundingBoxAscent))+pad,w=L+Math.ceil(Math.max(0,m.actualBoundingBoxRight))+pad,h=U+Math.ceil(Math.max(0,m.actualBoundingBoxDescent))+pad;
+  trCv.width=w;trCv.height=h;set();g.fillText(ch,L,U);const px=g.getImageData(0,0,w,h).data,at=(x,y)=>px[(y*w+x)*4+3];
+  /* along the edge of the ink: from each square of four dots to the next */
+  const next=new Map(),H=(x,y)=>2*(y*w+x),V=(x,y)=>2*(y*w+x)+1,T=128;
+  for(let y=0;y<h-1;y++)for(let x=0;x<w-1;x++){
+    const k=(at(x,y)>=T?8:0)|(at(x+1,y)>=T?4:0)|(at(x+1,y+1)>=T?2:0)|(at(x,y+1)>=T?1:0);if(!k||k===15)continue;
+    const t=H(x,y),b=H(x,y+1),l=V(x,y),r=V(x+1,y),go=(a,z)=>next.set(a,z);
+    switch(k){case 1:go(l,b);break;case 2:go(b,r);break;case 3:go(l,r);break;case 4:go(r,t);break;case 5:go(l,t);go(r,b);break;case 6:go(b,t);break;case 7:go(l,t);break;
+      case 8:go(t,l);break;case 9:go(t,b);break;case 10:go(t,r);go(b,l);break;case 11:go(t,r);break;case 12:go(r,l);break;case 13:go(r,b);break;case 14:go(b,l);break;}
+  }
+  const pt=e=>{const v=e&1,i=e>>1,x=i%w,y=(i-x)/w,a=at(x,y),z=v?at(x,y+1):at(x+1,y),t=(T-.5-a)/(z-a);return v?[x,y+t]:[x+t,y];};
+  /* leaves out the points that hardly change the shape */
+  const thin=(P,a,b,keep)=>{const st=[[a,b]];while(st.length){const[a,b]=st.pop();let best=.13,at=-1;const[x1,y1]=P[a],[x2,y2]=P[b],dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy)||1e-9;for(let i=a+1;i<b;i++){const d=Math.abs((P[i][0]-x1)*dy-(P[i][1]-y1)*dx)/len;if(d>best){best=d;at=i;}}if(at>=0){keep[at]=1;st.push([a,at],[at,b]);}}};
+  const out=[],k=1000/TRACE,n=v=>String(Math.round(v*10)/10);
+  while(next.size){
+    const s=next.keys().next().value,P=[];let e=s;do{P.push(pt(e));const z=next.get(e);next.delete(e);e=z;}while(e!=null&&e!==s);if(P.length<3)continue;
+    let far=0,fd=-1;P.forEach((q,i)=>{const d=Math.hypot(q[0]-P[0][0],q[1]-P[0][1]);if(d>fd){fd=d;far=i;}});P.push(P[0]);const keep=[];keep[0]=keep[far]=1;thin(P,0,far,keep);thin(P,far,P.length-1,keep);
+    out.push(P.filter((_,i)=>keep[i]).map(([x,y],i)=>`${n((x+.5-L)*k)} ${n((U-y-.5)*k)} ${i?"l":"m"}`).join(" ")+" h");
+  }
+  return{d:out.length?out.join(" ")+" f*":"",box:[-L*k,(U-h)*k,(w-L)*k,U*k].map(n).join(" ")};
+}
+/* the letters used, collected into fonts of up to 256 */
+function letterFonts(css,tw,add,stream){
+  const V=[0,1,2,3].map(()=>({at:new Map(),sets:[]})),all=[];
+  const code=(v,ch)=>{const q=V[v];let c=q.at.get(ch);if(c)return c;let s=q.sets[q.sets.length-1];if(!s||s.L.length>255){s={id:add(null),name:"T"+all.length,L:[],v};q.sets.push(s);all.push(s);}c={s,n:s.L.length};s.L.push(ch);q.at.set(ch,c);return c;};
+  return{
+    text(s,v,size){let o="",cur=null,hex="";const flush=()=>{if(hex)o+=`<${hex}> Tj `;hex="";};for(const ch of s){const c=code(v,ch);if(c.s!==cur){flush();cur=c.s;o+=`/${cur.name} ${nn(size)} Tf `;}hex+=c.n.toString(16).padStart(2,"0");}flush();return o;},
+    dict:()=>all.map(s=>`/${s.name} ${s.id} 0 R`).join(""),
+    async finish(objs){
+      for(const s of all){
+        const font=`${s.v&2?"italic ":""}${s.v&1?700:400} ${TRACE}px ${css}`,wd=s.L.map(ch=>nn(tw(ch,1000,s.v&1,s.v&2))),procs=[];
+        for(let i=0;i<s.L.length;i++){const g=traceLetter(s.L[i],font);procs.push(await stream("",latin(`${wd[i]} 0 ${g.box} d1 ${g.d}`)));if(i%40===39)await new Promise(r=>setTimeout(r));}
+        const u=ch=>[...Array(ch.length)].map((_,i)=>ch.charCodeAt(i).toString(16).padStart(4,"0")).join("");let map="";
+        for(let i=0;i<s.L.length;i+=100){const q=s.L.slice(i,i+100);map+=`${q.length} beginbfchar\n${q.map((ch,j)=>`<${(i+j).toString(16).padStart(2,"0")}> <${u(ch)}>`).join("\n")}\nendbfchar\n`;}
+        const cm=await stream("",latin(`/CIDInit /ProcSet findresource begin 12 dict begin begincmap /CMapName /T def /CMapType 2 def 1 begincodespacerange <00> <ff> endcodespacerange\n${map}endcmap CMapName currentdict /CMap defineresource pop end end`));
+        objs[s.id]=`<</Type/Font/Subtype/Type3/Name/${s.name}/FontBBox[-200 -400 1400 1200]/FontMatrix[.001 0 0 .001 0 0]/Resources<<>>/CharProcs<<${procs.map((p,i)=>`/g${i} ${p} 0 R`).join("")}>>/Encoding<</Type/Encoding/Differences[0 ${procs.map((_,i)=>"/g"+i).join("")}]>>/FirstChar 0/LastChar ${procs.length-1}/Widths[${wd.join(" ")}]/ToUnicode ${cm} 0 R>>`;
+      }
+    }
+  };
+}
+
 /* ============================== PDF ==============================
    Tabula writes the PDF itself: vector tables and charts, text that can be selected and searched,
    and nothing to download. The page on the right shows the same drawing before it's exported. */
 const PDF_SIZES={a4:["A4",595.28,841.89],letter:["US Letter",612,792],a3:["A3",841.89,1190.55],legal:["US Legal",612,1008]};
-const PDF_FONTS={mono:["Mono","Courier",'"Courier New",Courier,"Liberation Mono",monospace'],sans:["Sans serif","Helvetica",'Helvetica,Arial,"Liberation Sans",sans-serif'],serif:["Serif","Times",'"Times New Roman",Times,"Liberation Serif",serif']};
-const PDF_DEF={what:"both",size:"a4",turn:"auto",font:"sans",colours:"print",wide:"fit",lines:true,title:true,nums:true,fs:9};
+const PDF_DEF={what:"both",size:"a4",turn:"auto",font:"sans",colours:"print",wide:"fit",lines:true,title:true,nums:true,sizes:true,fs:9};
 const PDF_ROWS=20000;
 let PDFW=null;
 const pdfOpt=()=>({...PDF_DEF,...(prefs.pdf||{})});
@@ -5576,7 +5703,7 @@ function cleanPdf(q){
   return o;
 }
 function pdfPages(ids,o){
-  const P=paletteOf(o.colours==="print"?"snow":null),fam=PDF_FONTS[o.font]||PDF_FONTS.sans,tw=widthOf(fam[2]),[,pw0,ph0]=PDF_SIZES[o.size]||PDF_SIZES.a4,M=36,pages=[];
+  const P=paletteOf(o.colours==="print"?"snow":null),fam=pdfFont(o.font),tw=widthOf(fam.css),[,pw0,ph0]=PDF_SIZES[o.size]||PDF_SIZES.a4,M=36,pages=[];
   if(o.colours==="print"){P.bg="#ffffff";P.raised="#f3f4f6";P.panel="#ffffff";}
   const mk=(land,n)=>{const[w,h]=land?[ph0,pw0]:[pw0,ph0],D=new Draw(w,h,tw);D.links=[];D.sheet=n;D.boxes=[];if(P.bg!=="#ffffff")D.rect(0,0,w,h,{fill:P.bg});pages.push(D);return D;};
   for(const id of ids){
@@ -5633,8 +5760,10 @@ function pdfTable(n,X,o,P,tw,F,x0,room,at0,ask,fix){
   const bold=(r,x,c)=>!!(x&&x.f&&x.f.b)||r<hd||c<sd,page=turn=>turn==="wide"?[ph0,pw0]:[pw0,ph0];
   /* each column as wide as what's in it, within reason */
   const nat=Array(w).fill(0);
-  for(let r=0;r<h;r++)for(let c=0;c<w;c++){const x=V[r][c];const m=byRow.size&&at(r,c);if(!x||!x.t||(m&&m.c1!==m.c2))continue;for(const l of x.t.split("\n")){const k=tw(tidy(l),FS,bold(r,x,c));if(k>nat[c])nat[c]=k;}}
-  let W=nat.map(v=>Math.max(16,Math.min(v,230)+PX*2+.5)),total=sum(W);
+  for(let r=0;r<h;r++)for(let c=0;c<w;c++){const x=V[r][c];const m=byRow.size&&at(r,c);if(!x||!x.t||(m&&m.c1!==m.c2))continue;for(const l of x.t.split("\n")){const k=tw(tidy(l),FS*sizeK(x.f),bold(r,x,c));if(k>nat[c])nat[c]=k;}}
+  /* columns and rows that were given a size have it here too. A row still grows when its text needs more */
+  const colS=o.sizes?X.look.cols:{},rowS=o.sizes?X.look.rows:{};
+  let W=nat.map((v,c)=>{const z=colS[colName(c)]||colS["*"];return z?z*.75:Math.max(16,Math.min(v,Math.max(230,nat[c]>230&&V.some(q=>q[c]&&q[c].num&&q[c].f&&q[c].f.sz)?v:0))+PX*2+.5);}),total=sum(W);
   if(!room&&!(fix&&F.land!==null))F.land=o.turn!=="auto"?o.turn==="wide":total>pw0-2*M;const pw=F.land?ph0:pw0,ph=F.land?pw0:ph0,low=o.wide==="fit"?.45:1;
   let cw=room||pw-2*M;if(ask)return cw/total>=.6;let k=Math.min(1,Math.max(low,cw/total));
   if(fix){k=o.wide==="fit"?Math.min(fix.s,(pw-2*EDGE)/total):fix.s;const full=total*k;x0=Math.max(EDGE,Math.min(fix.x,pw-EDGE-Math.min(full,pw-2*M)));if(full<=pw-2*EDGE)x0=Math.min(x0,pw-EDGE-full);cw=full<=pw-EDGE-x0+.5?full+.5:Math.max(60,pw-M-x0);}
@@ -5644,9 +5773,9 @@ function pdfTable(n,X,o,P,tw,F,x0,room,at0,ask,fix){
   const bands=[];let b=[0,0],bw=0;for(let c=0;c<w;c++){if(bw+W[c]>cw+.5&&c>b[0]&&!mg.some(m=>m.c1<c&&m.c2>=c&&m.c1>b[0])){bands.push(b);b=[c,c];bw=c>=sd?sW:0;}b[1]=c;bw+=W[c];}bands.push(b);
   const wOf=(a,z)=>{let s=0;for(let c=a;c<=z;c++)s+=W[c];return s;};
   /* the lines in every cell, and so the rows' heights */
-  const L=V.map(()=>[]),H=[];
-  for(let r=0;r<h;r++){let most=1;for(let c=0;c<w;c++){const x=V[r][c];if(!x||!x.t){L[r].push(null);continue;}const m=byRow.size&&at(r,c),inner=(m?wOf(m.c1,m.c2):W[c])-px*2+.6;const t=x.num?[tidy(x.t)]:wrapText(x.t,inner,tw,fs,bold(r,x,c));if(t.length>400)t.length=400;L[r].push(t);if(!m||m.r1===m.r2)most=Math.max(most,t.length);}H.push(most*lh+py*2);}
-  for(const m of mg)if(m.r2>m.r1&&L[m.r1][m.c1]){let s=0;for(let r=m.r1;r<=m.r2;r++)s+=H[r];const need=L[m.r1][m.c1].length*lh+py*2;if(need>s)H[m.r2]+=need-s;}
+  const L=V.map(()=>[]),K=V.map(()=>[]),H=[];
+  for(let r=0;r<h;r++){let most=lh;for(let c=0;c<w;c++){const x=V[r][c];if(!x||!x.t){L[r].push(null);continue;}const m=byRow.size&&at(r,c),inner=(m?wOf(m.c1,m.c2):W[c])-px*2+.6;let z=sizeK(x.f);if(x.num){const wd=tw(tidy(x.t),fs*z,bold(r,x,c));if(wd>inner)z=Math.max(z*.3,z*inner/wd);}K[r][c]=z;const t=x.num?[tidy(x.t)]:wrapText(x.t,inner,tw,fs*z,bold(r,x,c));if(t.length>400)t.length=400;L[r].push(t);if(!m||m.r1===m.r2)most=Math.max(most,t.length*lh*z);}H.push(Math.max(most+py*2,(rowS[r+1]||rowS["*"]||0)*.75*k));}
+  for(const m of mg)if(m.r2>m.r1&&L[m.r1][m.c1]){let s=0;for(let r=m.r1;r<=m.r2;r++)s+=H[r];const need=L[m.r1][m.c1].length*lh*K[m.r1][m.c1]+py*2;if(need>s)H[m.r2]+=need-s;}
   let hH=0;for(let r=0;r<hd;r++)hH+=H[r];const again=hd&&hH<(ph-2*M)*.5;
   const joined=r=>r+1<h&&(byRow.get(r)||[]).some(m=>m.r2>r);   /* a page never ends inside a merged cell, if it can be helped */
   /* lines of one's own are drawn over a finished page, the plain ones first */
@@ -5658,12 +5787,12 @@ function pdfTable(n,X,o,P,tw,F,x0,room,at0,ask,fix){
   if(at0&&y+Math.min(lead,(bot-M)*.6)>bot&&y>F.page(pg).top+1){pg++;y=M;}
   for(const[c1,c2]of bands){
     if(c1!==bands[0][0]){pg++;y=M;}D=F.page(pg);const top=y,fresh=r=>{ruled();mark();D=F.page(++pg);from=y=M;if(again&&r>=hd)for(let i=0;i<hd;i++)y+=row(i,y);},cols=[];if(c1>=sd&&c1>0&&sW)for(let c=0;c<sd;c++)cols.push(c);for(let c=c1;c<=c2;c++)cols.push(c);from=top;wide=0;for(const c of cols)wide+=W[c];
-    const row=(r,y)=>{let x=x0;for(const c of cols){const m=byRow.size&&at(r,c);let cwid=W[c],hh=H[r];
+    const fs0=fs,lh0=lh,row=(r,y)=>{let x=x0;for(const c of cols){const m=byRow.size&&at(r,c);let cwid=W[c],hh=H[r];
         if(m){if(m.r1!==r||m.c1!==c){x+=W[c];continue;}cwid=wOf(c,Math.min(m.c2,c<c1?sd-1:c2));hh=0;for(let i=m.r1;i<=m.r2;i++)hh+=H[i];}
         const v=V[r][c],f=v&&v.f,bg=f&&f.bg?hlOf(P.hl,f.bg).bg:r<hd||c<sd?P.raised:fix?P.bg:null,ln=L[r][c];
         if(!LN){if(bg||o.lines)D.rect(x,y,cwid,hh,{fill:bg,stroke:o.lines?P.border:null,sw:.6});}else{if(bg)D.rect(x,y,cwid,hh,{fill:bg});const z=m||{r2:r,c2:c},e=edgesOf(X.look.cells,mg,r,c,z.r2,z.c2),X2=x+cwid,Y2=y+hh;if(m){let yy=y;for(const g of mergeSegs(X.look.cells,mg,m,"r")){let q=yy;for(let i=g.a;i<=g.b;i++)q+=H[i];EQ.push([X2,yy,X2,q,g.e]);yy=q;}for(const g of mergeSegs(X.look.cells,mg,m,"b")){const a=x+(g.a>c?wOf(c,g.a-1):0),b=Math.min(X2,x+wOf(c,g.b));if(a<X2)EQ.push([a,Y2,b,Y2,g.e]);}}else EQ.push([X2,y,X2,Y2,e.r],[x,Y2,X2,Y2,e.b]);if(c===cols[0])EQ.push([x,y,x,Y2,e.l]);if(r===0||y<=M+.1||y===top)EQ.push([x,y,X2,y,e.t]);}
-        if(ln){const at=bg||P.bg,cc=v.err?P.c.red:f&&f.fg?hlOf(P.hl,f.fg).ink:f&&f.bg?hlOf(P.hl,f.bg).fg:P.text,col=f&&own(f.fg)&&contrast(hx(cc),hx(at))<1.35?inkOn(at):cc,bd=bold(r,v,c),it=!!(f&&f.i);let yy=y+(hh-ln.length*lh)/2+fs*.98;const url=/^https?:\/\/\S+$/i.test(v.t)?v.t:null;if(url)D.links.push([x,y,cwid,hh,url]);
-          for(const s of ln){const wd=tw(s,fs,bd,it),tx=v.al==="r"?x+cwid-px-wd:v.al==="c"?x+(cwid-wd)/2:x+px;D.text(s,tx,yy,{size:fs,b:bd,i:it,col});
+        if(ln){const at=f&&f.hi?hlOf(P.hl,f.hi).bg:bg||P.bg,cc=v.err?P.c.red:textInk(P.hl,f,P.text),col=f&&own(f.fg)&&contrast(hx(cc),hx(at))<1.35?inkOn(at):cc,bd=bold(r,v,c),it=!!(f&&f.i);const Z=K[r][c],fs=fs0*Z,lh=lh0*Z;let yy=y+(hh-ln.length*lh)/2+fs*.98;const url=/^https?:\/\/\S+$/i.test(v.t)?v.t:null;if(url)D.links.push([x,y,cwid,hh,url]);
+          for(const s of ln){const wd=tw(s,fs,bd,it),tx=v.al==="r"?x+cwid-px-wd:v.al==="c"?x+(cwid-wd)/2:x+px;if(f&&f.hi&&s.trim())D.rect(tx,yy-fs*.95,wd,fs*1.24,{fill:at});D.text(s,tx,yy,{size:fs,b:bd,i:it,col});
             if(f&&f.u||url)D.line(tx,yy+fs*.14,tx+wd,yy+fs*.14,{stroke:col,sw:fs*.06});if(f&&f.s)D.line(tx,yy-fs*.28,tx+wd,yy-fs*.28,{stroke:col,sw:fs*.06});yy+=lh;}}
         x+=W[c];}return H[r];};
     for(let r=0;r<h;){let e=r,sH=H[r];while(joined(e)){e++;sH+=H[e];}
@@ -5679,13 +5808,13 @@ async function deflate(u){if(!window.CompressionStream)return null;try{return ne
 const nn=v=>{const s=(Math.abs(v)<5e-4?0:v).toFixed(3);return s.replace(/\.?0+$/,"")||"0";};
 const rgb=c=>hx(c).map(v=>nn(v/255)).join(" ");
 async function pdfFile(pages,o,title){
-  const objs=[null],add=b=>{objs.push(b);return objs.length-1;},fam=PDF_FONTS[o.font]||PDF_FONTS.sans,FN4={Helvetica:["Helvetica","Helvetica-Bold","Helvetica-Oblique","Helvetica-BoldOblique"],Courier:["Courier","Courier-Bold","Courier-Oblique","Courier-BoldOblique"],Times:["Times-Roman","Times-Bold","Times-Italic","Times-BoldItalic"]}[fam[1]];
+  const objs=[null],add=b=>{objs.push(b);return objs.length-1;},fam=pdfFont(o.font);
   const stream=async(dict,u)=>{const z=u.length>200?await deflate(u):null,d=z||u;return add([latin(`<<${dict}${z?"/Filter/FlateDecode":""}/Length ${d.length}>>\nstream\n`),d,latin("\nendstream")]);};
-  const cat=add(null),tree=add(null),fonts=FN4.map(n=>add(`<</Type/Font/Subtype/Type1/BaseFont/${n}/Encoding/WinAnsiEncoding>>`)),kids=[],pics=new Map();
+  const cat=add(null),tree=add(null),fonts=(fam.std||[]).map(n=>add(`<</Type/Font/Subtype/Type1/BaseFont/${n}/Encoding/WinAnsiEncoding>>`)),kids=[],pics=new Map(),fontDict=add(null),letters=letterFonts(fam.css,widthOf(fam.css),add,stream);
   /* text in other alphabets: drawn sharp, as a picture */
   const picture=async(t)=>{
     const key=[t.s,t.col,t.b?1:0,t.i?1:0].join("|");if(pics.has(key))return pics.get(key);
-    const z=48,cv=document.createElement("canvas"),g=cv.getContext("2d"),f=`${t.i?"italic ":""}${t.b?700:400} ${z}px ${fam[2]}`;g.font=f;const w=Math.min(8000,Math.ceil(g.measureText(t.s).width)+8),h=Math.ceil(z*1.5);cv.width=w;cv.height=h;g.font=f;g.fillStyle=t.col;g.textBaseline="alphabetic";g.fillText(t.s,4,z*1.1);
+    const z=48,cv=document.createElement("canvas"),g=cv.getContext("2d"),f=`${t.i?"italic ":""}${t.b?700:400} ${z}px ${fam.css}`;g.font=f;const w=Math.min(8000,Math.ceil(g.measureText(t.s).width)+8),h=Math.ceil(z*1.5);cv.width=w;cv.height=h;g.font=f;g.fillStyle=t.col;g.textBaseline="alphabetic";g.fillText(t.s,4,z*1.1);
     const px=g.getImageData(0,0,w,h).data,c=new Uint8Array(w*h*3),a=new Uint8Array(w*h);for(let i=0,j=0,k=0;i<px.length;i+=4){c[j++]=px[i];c[j++]=px[i+1];c[j++]=px[i+2];a[k++]=px[i+3];}
     const m=await stream(`/Type/XObject/Subtype/Image/Width ${w}/Height ${h}/ColorSpace/DeviceGray/BitsPerComponent 8`,a),id=await stream(`/Type/XObject/Subtype/Image/Width ${w}/Height ${h}/ColorSpace/DeviceRGB/BitsPerComponent 8/SMask ${m} 0 R`,c),r={id,w:w/z,h:h/z,base:1.1};pics.set(key,r);return r;
   };
@@ -5701,13 +5830,15 @@ async function pdfFile(pages,o,title){
         if(q.stroke)out.push(`q ${rgb(q.stroke)} RG ${nn(q.sw||1)} w ${q.cap==="round"?1:0} J${q.dash?` [${q.dash.map(nn).join(" ")}] 0 d`:""} ${p} S Q`);
       }else if(q.k==="t"){
         const s=tidy(q.s),wd=q.an==="l"?0:D.tw(s,q.size,q.b,q.i),x=q.an==="r"?q.x-wd:q.an==="c"?q.x-wd/2:q.x,codes=[...s].map(ansi);if(!s.trim())continue;
-        if(codes.includes(-1)){const t={...q,s},m=await picture(t);im.set(m.id,1);out.push(`q ${nn(m.w*q.size)} 0 0 ${nn(-m.h*q.size)} ${nn(x-4/48*q.size)} ${nn(q.y+(m.h-m.base)*q.size)} cm /I${m.id} Do Q`);}
+        if(JOINED.test(s)){const t={...q,s},m=await picture(t);im.set(m.id,1);out.push(`q ${nn(m.w*q.size)} 0 0 ${nn(-m.h*q.size)} ${nn(x-4/48*q.size)} ${nn(q.y+(m.h-m.base)*q.size)} cm /I${m.id} Do Q`);}
+        else if(!fam.std||codes.includes(-1))out.push(`BT ${rgb(q.col)} rg 1 0 0 -1 ${nn(x)} ${nn(q.y)} Tm ${letters.text(s,(q.b?1:0)+(q.i?2:0),q.size)}ET`);
         else out.push(`BT /F${(q.b?1:0)+(q.i?2:0)} ${nn(q.size)} Tf ${rgb(q.col)} rg 1 0 0 -1 ${nn(x)} ${nn(q.y)} Tm (${codes.map(c=>c===40||c===41||c===92?"\\"+String.fromCharCode(c):String.fromCharCode(c)).join("")}) Tj ET`);
       }
     }
     const c=await stream("",latin(out.join("\n"))),an=(D.links||[]).slice(0,2000).map(([x,y,w,h,u])=>add(`<</Type/Annot/Subtype/Link/Border[0 0 0]/Rect[${[x,D.h-y-h,x+w,D.h-y].map(nn).join(" ")}]/A<</S/URI/URI(${encodeURI(u).replace(/%25/g,"%").replace(/[\\()]/g,"\\$&")})>>>>`));
-    kids.push(add(`<</Type/Page/Parent ${tree} 0 R/MediaBox[0 0 ${nn(D.w)} ${nn(D.h)}]/Contents ${c} 0 R/Resources<</Font<<${fonts.map((f,i)=>`/F${i} ${f} 0 R`).join("")}>>/Shading<<${sh.map(i=>`/S${i} ${i} 0 R`).join("")}>>/XObject<<${[...im.keys()].map(i=>`/I${i} ${i} 0 R`).join("")}>>>>${an.length?`/Annots[${an.map(i=>i+" 0 R").join(" ")}]`:""}>>`));
+    kids.push(add(`<</Type/Page/Parent ${tree} 0 R/MediaBox[0 0 ${nn(D.w)} ${nn(D.h)}]/Contents ${c} 0 R/Resources<</Font ${fontDict} 0 R/Shading<<${sh.map(i=>`/S${i} ${i} 0 R`).join("")}>>/XObject<<${[...im.keys()].map(i=>`/I${i} ${i} 0 R`).join("")}>>>>${an.length?`/Annots[${an.map(i=>i+" 0 R").join(" ")}]`:""}>>`));
   }
+  await letters.finish(objs);objs[fontDict]=`<<${fonts.map((f,i)=>`/F${i} ${f} 0 R`).join("")}${letters.dict()}>>`;
   objs[cat]=`<</Type/Catalog/Pages ${tree} 0 R>>`;objs[tree]=`<</Type/Pages/Kids[${kids.map(i=>i+" 0 R").join(" ")}]/Count ${kids.length}>>`;
   const info=add(`<</Title<FEFF${[...Array(title.length)].map((_,i)=>title.charCodeAt(i).toString(16).padStart(4,"0")).join("")}>/Producer(Tabula)>>`);
   const parts=[];let len=0;const w=u=>{u=typeof u==="string"?latin(u):u;parts.push(u);len+=u.length;},off=[];w("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
@@ -5724,19 +5855,26 @@ function openPdf(ids,what){
 function closePdf(){if(!PDFW)return;const b=PDFW.back;PDFW=null;$("pdfWrap").hidden=true;$("pdfView").innerHTML="";if(b&&b.focus)b.focus({preventScroll:true});sfx("tap");}
 function buildPdfSet(){
   const o=PDFW.o,pick=(k,l,opts)=>`<div class="set-row"><span class="slab">${l}</span><span class="selwrap"><select class="libsel" data-k="${k}" aria-label="${l}">${opts.map(([a,b])=>`<option value="${a}"${String(o[k])===a?" selected":""}>${b}</option>`).join("")}</select></span></div>`,sw=(k,l)=>`<div class="set-row"><span class="slab">${l}</span><label class="switch"><input type="checkbox" data-k="${k}" aria-label="${l}"${o[k]?" checked":""}><i></i></label></div>`;
-  $("pdfSet").innerHTML=`<div id="pdfPlace"></div><p id="pdfHint" hidden>The table is too wide to be read beside the dashboard, so it’s below it.</p>`+(PDFW.any?pick("what","Page",[["both","As in Read"],...Object.keys(PAGES).filter(k=>k!=="board"&&k!=="table").map(k=>[k,PAGES[k]]),["apart","On separate pages"],["board","Dashboard only"],["table","Table only"]]):"")+
+  const theme=(THEMES.find(t=>t.id===prefs.theme)||THEMES[0]).name,font=`<div class="set-row"><span class="slab">Typeface</span><span class="selwrap"><select class="libsel" data-k="font" aria-label="Typeface">${pdfFontList().map(([g,L])=>{const h=L.map(([a,b])=>`<option value="${a}"${o.font===a?" selected":""}>${esc(b)}</option>`).join("");return g?`<optgroup label="${g}">${h}</optgroup>`:h;}).join("")}</select></span></div>`;
+  $("pdfSet").innerHTML=`<div id="pdfPlace"></div><div class="set-row pdf-col"><span class="slab">Colours</span><span class="two-way">${[["print","For paper"],["theme","Theme: "+theme]].map(([v,l])=>`<button type="button" data-col="${v}" class="${o.colours===v?"on":""}" aria-pressed="${o.colours===v}">${esc(l)}</button>`).join("")}</span></div>${font}<p id="pdfHint" hidden>The table is too wide to be read beside the dashboard, so it’s below it.</p>`+(PDFW.any?pick("what","Page",[["both","As in Read"],...Object.keys(PAGES).filter(k=>k!=="board"&&k!=="table").map(k=>[k,PAGES[k]]),["apart","On separate pages"],["board","Dashboard only"],["table","Table only"]]):"")+
     pick("size","Paper",Object.entries(PDF_SIZES).map(([k,v])=>[k,v[0]]))+pick("turn","Direction",[["auto","Automatic"],["tall","Portrait"],["wide","Landscape"]])+
-    pick("colours","Colours",[["print","For paper"],["theme","App theme"]])+pick("font","Typeface",Object.entries(PDF_FONTS).map(([k,v])=>[k,v[0]]))+pick("fs","Table text",["7","8","9","10","11","12","14"].map(v=>[v,v+" pt"]))+
-    pick("wide","Wide tables",[["fit","Shrink to fit"],["split","Continue on more pages"]])+sw("lines","Grid lines")+sw("title","Title")+sw("nums","Page numbers")+`<div class="pl-b"><button type="button" class="mini" id="pdfReset" title="Everything on this page back to how it was at first">Reset page</button></div>`;
+    pick("fs","Table text",["7","8","9","10","11","12","14"].map(v=>[v,v+" pt"]))+
+    pick("wide","Wide tables",[["fit","Shrink to fit"],["split","Continue on more pages"]])+sw("sizes","Cell sizes from the sheet")+sw("lines","Grid lines")+sw("title","Title")+sw("nums","Page numbers")+`<div class="pl-b"><button type="button" class="mini" id="pdfReset" title="Everything on this page back to how it was at first">Reset page</button></div>`;
 }
 function drawPdf(){
   if(!PDFW)return;const v=$("pdfView"),st=v.scrollTop;let pages;
   try{pages=pdfPages(PDFW.ids,PDFW.o);}catch(e){console.error(e);v.innerHTML=`<p class="pv-empty">The preview couldn't be drawn.</p>`;return;}
-  PDFW.pages=pages;const fam=(PDF_FONTS[PDFW.o.font]||PDF_FONTS.sans)[2],shown=pages.slice(0,24);
+  PDFW.pages=pages;const ft=pdfFont(PDFW.o.font),fam=ft.css,shown=pages.slice(0,24);
   v.innerHTML=shown.map((D,i)=>`<div class="pdf-pg" data-i="${i}" style="aspect-ratio:${D.w}/${D.h};--pw:${D.w}">${svgOf(D,{font:fam})}${boxesOf(D,i)}</div>`).join("")+(pages.length>24?`<p class="pv-empty">and ${pages.length-24} more pages</p>`:"");
+  /* a web font that isn't here yet: drawn again once it is */
+  if(ft.f&&ft.f.web&&!ft.f.ok)fontReady(ft.f).then(ok=>{if(ok){ft.f.ok=true;if(PDFW&&pdfFont(PDFW.o.font).f===ft.f)drawPdf();}else if(PDFW&&PDFW.miss!==ft.f){PDFW.miss=ft.f;toast(`${ft.f.name} couldn't be loaded. Check the connection`,{icon:IC.warn,dur:3600});}});
   v.scrollTop=st;$("pdfCount").textContent=plural(pages.length,"page");$("pdfHint").hidden=!pages.note;placeUI();
 }
-async function makePdf(ids,o){const list=ids.map(byId).filter(Boolean),title=list.length===1?titleOf(list[0]):"Tabula sheets";return{blob:await pdfFile(pdfPages(ids,o),o,title),name:title.replace(/[\/\\:*?"<>|]/g,"-")+".pdf"};}
+async function makePdf(ids,o){const list=ids.map(byId).filter(Boolean),title=list.length===1?titleOf(list[0]):"Tabula sheets",ft=pdfFont(o.font);await fontReady(ft.f);let pages=pdfPages(ids,o);
+  if(ft.f&&ft.f.web){   /* the rarer letters of a web font come in parts of their own */
+    const T=[new Set(),new Set()];for(const D of pages)for(const q of D.ops)if(q.k==="t")for(const ch of q.s)T[q.b?1:0].add(ch);
+    await Promise.race([Promise.all(T.map((t,i)=>t.size?document.fonts.load(`${i?700:400} 40px ${ft.css}`,[...t].join("")).catch(()=>0):0)),new Promise(r=>setTimeout(r,8000))]);forgetWidths();pages=pdfPages(ids,o);}
+  return{blob:await pdfFile(pages,o,title),name:title.replace(/[\/\\:*?"<>|]/g,"-")+".pdf"};}
 async function goPdf(){
   if(!PDFW||PDFW.busy)return;PDFW.busy=true;const b=$("pdfGo");b.disabled=true;
   try{const r=await makePdf(PDFW.ids,PDFW.o);downloadBlob(r.name,r.blob);toast(`Exported ${r.name}`,{kind:"ok",icon:IC.dl,dur:2600});}
@@ -5834,6 +5972,7 @@ function wirePlace(){
 function wirePdf(){
   wirePlace();
   $("pdfX").addEventListener("click",closePdf);$("pdfGo").addEventListener("click",goPdf);
+  $("pdfSet").addEventListener("click",e=>{const b=e.target.closest("[data-col]");if(!b||!PDFW)return;PDFW.o.colours=b.dataset.col;prefs.pdf={...pdfOpt(),colours:b.dataset.col};markDirty();buildPdfSet();drawPdf();sfx("tick");});
   $("pdfSet").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k||!PDFW)return;PDFW.o[k]=e.target.type==="checkbox"?e.target.checked:e.target.value;prefs.pdf={...pdfOpt(),[k]:PDFW.o[k]};markDirty();drawPdf();sfx("tick");});
 }
 
@@ -6228,6 +6367,12 @@ const toHex=a=>"#"+a.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16)
 const mixC=(a,b,t)=>a.map((v,i)=>v*t+b[i]*(1-t));   /* t of a, rest b */
 function lum(a){const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);};return .2126*f(a[0])+.7152*f(a[1])+.0722*f(a[2]);}
 const contrast=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
+/* the highlighter's yellow, and a black and a white that change places in dark themes, each leaning to its theme */
+function extraShades(o,group,bg,text,cs){
+  const W=[255,255,255],K=[0,0,0];
+  if(group==="crt"){const acc=hx(cs.getPropertyValue("--accent"))||text;o.mark=acc;o.black=mixC(W,acc,.72);o.white=mixC(K,bg,.6);return;}
+  o.mark=[255,232,64];const dark=group==="dark";o.black=mixC(dark?W:K,text,.6);o.white=mixC(dark?K:W,bg,dark?.55:.7);
+}
 function applyHighlightPalette(group){
   const root=document.documentElement,cs=getComputedStyle(root);
   const bg=hx(cs.getPropertyValue("--bg")),text=hx(cs.getPropertyValue("--text"));
@@ -6244,7 +6389,8 @@ function applyHighlightPalette(group){
       shades[k]=group==="light"?mixC(c,bg,.3):mixC(c,bg,.9);
     }
   }
-  for(const k of HL_ORDER){
+  extraShades(shades,group,bg,text,cs);
+  for(const k of Object.keys(shades)){
     const b=shades[k],fg=contrast(b,bg)>=contrast(b,text)?bg:text;
     const ink=group==="crt"?b:(hx(cs.getPropertyValue("--"+k))||b);
     root.style.setProperty("--hlc-"+k,toHex(b));
@@ -6275,7 +6421,7 @@ function setFont(id,silent){
   if(!silent)markDirty();
 }
 
-function fontChanged(){measureCh();if(S){layout();renderMode();}moveThumb();}
+function fontChanged(){forgetWidths();measureCh();if(S){layout();renderMode();}moveThumb();}
 function setEditorFontSize(px){
   prefs.fontSize=px;document.documentElement.style.setProperty("--fs",px+"px");fontChanged();
 }
@@ -6401,7 +6547,7 @@ function setIcons(){
   for(const[id,svg]of Object.entries(map)){const el=$(id);if(el)el.innerHTML=svg;}
   segBtns.forEach(b=>{b.querySelector(".sgi").innerHTML=b.dataset.mode==="read"?IC.eye:b.dataset.mode==="board"?IC.chart:IC.pen;});
   document.querySelector("#btnFns .sgi").innerHTML=IC.fx;
-  const bar={undo:IC.undo,redo:IC.redo,"al-l":IC.alL,"al-c":IC.alC,"al-r":IC.alR,bg:IC.fill,fg:IC.ink,lines:IC.lines,sum:IC.sigma,head:IC.headRow,trim:IC.crop,cells:IC.grid,merge:IC.merge,chart:IC.chart};
+  const bar={undo:IC.undo,redo:IC.redo,"al-l":IC.alL,"al-c":IC.alC,"al-r":IC.alR,bg:IC.fill,fg:IC.ink,lines:IC.lines,hi:IC.marker,size:IC.ruler,sum:IC.sigma,head:IC.headRow,trim:IC.crop,cells:IC.grid,merge:IC.merge,chart:IC.chart};
   for(const k in bar){const b=document.querySelector(`#formatbar [data-cmd="${k}"]`);(b.querySelector(".fbi")||b).innerHTML=bar[k];}
 }
 
@@ -6580,6 +6726,7 @@ function wire(){
     ensureAudio();runCmd(b.dataset.cmd,b);
   });
   $("nfSel").addEventListener("change",e=>{setNf(e.target.value);sfx("tick");focusGrid();});
+  $("szSel").addEventListener("change",e=>{setFmt({sz:+e.target.value||null});sfx("tick");focusGrid();});
   wireGrid();wireZoom();
 
   /* drag & drop files anywhere */

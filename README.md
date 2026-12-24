@@ -1,5 +1,13 @@
 # Tabula
 
+**New in v4.0:** **Exact sizes in cm, text sizes, a highlighter, black and white, and every typeface in the PDF.**
+- **The ruler button** sets column widths and row heights in centimetres, for the selected columns and rows or for the whole sheet.
+- **Size**, next to the number format, sets the text size of the selected cells in points. Rows grow to fit, unless they have a height of their own.
+- **The highlighter button** puts a colour behind the text only: a typical yellow, the theme's colours, black and white, or your own.
+- **Black and white** are now with the theme's colours, for fills, text, highlights and cell lines. They change places in dark themes, so what is black in a light theme is white in a dark one. In the terminal themes they are shades of the terminal's colour, and so is the highlighter's yellow.
+- **PDF export** has all 32 of the app's typefaces, and a button for the colours of the theme you are using. Sizes you gave to columns and rows are used there too; **Cell sizes from the sheet** turns that off.
+- Update Tabula on every device before you use these. An older version removes text sizes, highlights, whole-sheet sizes and the new black and white when it saves.
+
 **New in v3.9:** **Row heights.**
 - Drag the lower edge of a row number to make the row taller or shorter. In a taller row, long text wraps.
 - Read now shows the same column widths and row heights as Edit, at every zoom.
@@ -111,6 +119,9 @@ As in mdnotes, up to **three** repositories can be linked, and you switch betwee
 | Insert, delete or sort | The **Cells** button, or right-click. |
 | Resize a column | Drag its edge. Double-click the edge to fit the contents. |
 | Resize a row | Drag the lower edge of its number. Double-click the edge to fit the text, or use **Cells** → **Fit row height**. Select several whole rows to resize them together |
+| Give columns or rows an exact size | The ruler button, then a **Column width** or **Row height** in cm. Choose **Selected cells** or **Whole sheet**. Columns can be 0.5 to 40 cm wide, rows 0.3 to 30 cm high |
+| Change the text size | **Size** in the bar, in points. A cell without a size follows the text size in Settings |
+| Highlight text | The highlighter button. The colour goes behind the words; the fill button colours the whole cell |
 | Keep rows at the top in view | The **Headers & footers** button (a table with a filled top), then set **Header rows** |
 | Keep columns on the left in view | The same button, then set **Footer columns** |
 | See a clean table, with its dashboard | **Read**. The small buttons at the top choose where each goes |
